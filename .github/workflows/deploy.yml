@@ -1,4 +1,4 @@
-name: Deploy ZERO WEB : ZAKOV to GitHub Pages
+name: "Deploy ZERO WEB : ZAKOV to GitHub Pages"
 
 on:
   push:

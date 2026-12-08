@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --zk-bg: #0d0f0c;
+  --zk-panel: rgba(20, 24, 18, 0.92);
+  --zk-border: #4a5a3a;
+  --zk-accent: #c8b45a;
+  --zk-red: #c0473a;
+  --zk-green: #6fa35a;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--zk-bg);
+  font-family: 'Segoe UI', 'Malgun Gothic', system-ui, sans-serif;
+  color: #e4e2d6;
+  user-select: none;
+}
+
+.zk-panel {
+  background: var(--zk-panel);
+  border: 1px solid var(--zk-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+.zk-btn {
+  background: #2a3324;
+  border: 1px solid var(--zk-border);
+  padding: 6px 12px;
+  color: #e4e2d6;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.zk-btn:hover:not(:disabled) {
+  background: #3d4a33;
+}
+.zk-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.zk-btn-accent {
+  background: #5a4d1e;
+  border-color: var(--zk-accent);
+}
+.zk-btn-accent:hover:not(:disabled) {
+  background: #7a6828;
+}
+
+.zk-title {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.zk-cell {
+  width: 44px;
+  height: 44px;
+}
+
+.zk-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.zk-scroll::-webkit-scrollbar-thumb {
+  background: #4a5a3a;
+}

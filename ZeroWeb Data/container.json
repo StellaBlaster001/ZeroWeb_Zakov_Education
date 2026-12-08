@@ -1,0 +1,911 @@
+{
+  "data": {
+    "ammo_pack_12x70": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 12x70mm BUCKSHOT",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_12x70",
+        "sprite_inv": "s_item_ammo_pack_12x70",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_12x70"
+      }
+    },
+    "ammo_pack_12x70_buckshot_ap": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 12x70mm AP BUCKSHOT",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_12x70_buckshot_ap",
+        "sprite_inv": "s_item_ammo_pack_12x70_buckshot_ap",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_12x70_buckshot_ap"
+      }
+    },
+    "ammo_pack_12x70_slug": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 12x70mm SLUG",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_12x70_slug",
+        "sprite_inv": "s_item_ammo_pack_12x70_slug",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_12x70_slug"
+      }
+    },
+    "ammo_pack_12x70_slug_ap": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 12x70mm AP SLUG",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_12x70_slug_ap",
+        "sprite_inv": "s_item_ammo_pack_12x70_slug_ap",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_12x70_slug_ap"
+      }
+    },
+    "ammo_pack_127x55_bp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 12.7x55mm BP round",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_127x55_bp",
+        "sprite_inv": "s_item_ammo_pack_127x55_bp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_127x55_bp"
+      }
+    },
+    "ammo_pack_127x55_hp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 12.7x55mm HP round",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_127x55_hp",
+        "sprite_inv": "s_item_ammo_pack_127x55_hp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_127x55_hp"
+      }
+    },
+    "ammo_pack_127x55_ps": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 12.7x55mm PS round",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_127x55_ps",
+        "sprite_inv": "s_item_ammo_pack_127x55_ps",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_127x55_ps"
+      }
+    },
+    "ammo_pack_45": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - .45 acp",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_45",
+        "sprite_inv": "s_item_ammo_pack_45",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_45"
+      }
+    },
+    "ammo_pack_45_ap": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - .45 acp AP",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_45_ap",
+        "sprite_inv": "s_item_ammo_pack_45_ap",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_45_ap"
+      }
+    },
+    "ammo_pack_45_sub": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - .45 acp Subsonic",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_45_sub",
+        "sprite_inv": "s_item_ammo_pack_45_sub",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_45_sub"
+      }
+    },
+    "ammo_pack_545x39": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.45x39mm PS",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_545x39",
+        "sprite_inv": "s_item_ammo_pack_545x39",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_545x39"
+      }
+    },
+    "ammo_pack_545x39_bt": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.45x39mm BT",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_545x39_bt",
+        "sprite_inv": "s_item_ammo_pack_545x39_bt",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_545x39_bt"
+      }
+    },
+    "ammo_pack_545x39_bp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.45x39mm BP",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_545x39_bp",
+        "sprite_inv": "s_item_ammo_pack_545x39_bp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_545x39_bp"
+      }
+    },
+    "ammo_pack_545x39_horizon": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.45x39mm Horizon",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_545x39_horizon",
+        "sprite_inv": "s_item_ammo_pack_545x39_horizon",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_545x39_horizon"
+      }
+    },
+    "ammo_pack_545x39_hp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.45x39mm HP",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_545x39_hp",
+        "sprite_inv": "s_item_ammo_pack_545x39_hp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_545x39_hp"
+      }
+    },
+    "ammo_pack_545x39_sub": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.45x39mm Subsonic",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_545x39_sub",
+        "sprite_inv": "s_item_ammo_pack_545x39_sub",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_545x39_sub"
+      }
+    },
+    "ammo_pack_556x45": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.56x45mm M855",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_556x45",
+        "sprite_inv": "s_item_ammo_pack_556x45",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_556x45"
+      }
+    },
+    "ammo_pack_556x45_hp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.56x45mm HP",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_556x45_hp",
+        "sprite_inv": "s_item_ammo_pack_556x45_hp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_556x45_hp"
+      }
+    },
+    "ammo_pack_556x45_m856a1": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.56x45mm M856A1",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_556x45_m856a1",
+        "sprite_inv": "s_item_ammo_pack_556x45_m856a1",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_556x45_m856a1"
+      }
+    },
+    "ammo_pack_556x45_m995": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.56x45mm M995",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_556x45_m995",
+        "sprite_inv": "s_item_ammo_pack_556x45_m995",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_556x45_m995"
+      }
+    },
+    "ammo_pack_556x45_sub": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.56x45mm Subsonic",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_556x45_sub",
+        "sprite_inv": "s_item_ammo_pack_556x45_sub",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_556x45_sub"
+      }
+    },
+    "ammo_pack_57x28": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.7x28mm R37",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_57x28",
+        "sprite_inv": "s_item_ammo_pack_57x28",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_57x28"
+      }
+    },
+    "ammo_pack_57x28_ss190": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.7x28mm SS190",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_57x28_ss190",
+        "sprite_inv": "s_item_ammo_pack_57x28_ss190",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_57x28_ss190"
+      }
+    },
+    "ammo_pack_57x28_sub": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 5.7x28mm Subsonic",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_57x28_sub",
+        "sprite_inv": "s_item_ammo_pack_57x28_sub",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_57x28_sub"
+      }
+    },
+    "ammo_pack_762x25": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x25mm FMJ",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x25",
+        "sprite_inv": "s_item_ammo_pack_762x25",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x25"
+      }
+    },
+    "ammo_pack_762x25_pst": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x25mm PST",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x25_pst",
+        "sprite_inv": "s_item_ammo_pack_762x25_pst",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x25_pst"
+      }
+    },
+    "ammo_pack_762x25_chemical": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x25mm Chemical",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x25_chemical",
+        "sprite_inv": "s_item_ammo_pack_762x25_chemical",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x25_chemical"
+      }
+    },
+    "ammo_pack_762x39": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x39mm PS",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x39",
+        "sprite_inv": "s_item_ammo_pack_762x39",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x39"
+      }
+    },
+    "ammo_pack_762x39_bp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x39mm BP",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x39_bp",
+        "sprite_inv": "s_item_ammo_pack_762x39_bp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x39_bp"
+      }
+    },
+    "ammo_pack_762x39_hp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x39mm HP",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x39_hp",
+        "sprite_inv": "s_item_ammo_pack_762x39_hp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x39_hp"
+      }
+    },
+    "ammo_pack_762x39_sub": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x39mm Subsonic",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x39_sub",
+        "sprite_inv": "s_item_ammo_pack_762x39_sub",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x39_sub"
+      }
+    },
+    "ammo_pack_762x51": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x51mm M80",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x51",
+        "sprite_inv": "s_item_ammo_pack_762x51",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x51"
+      }
+    },
+    "ammo_pack_762x51_hp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x51mm FMJ",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x51_hp",
+        "sprite_inv": "s_item_ammo_pack_762x51_hp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x51_hp"
+      }
+    },
+    "ammo_pack_762x51_m61": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x51mm M61",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x51_m61",
+        "sprite_inv": "s_item_ammo_pack_762x51_m61",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x51_m61"
+      }
+    },
+    "ammo_pack_762x54R": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x54R mm PS",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x54R",
+        "sprite_inv": "s_item_ammo_pack_762x54R",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x54R"
+      }
+    },
+    "ammo_pack_762x54R_snb": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 7.62x54Rmm SNB",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_762x54R_snb",
+        "sprite_inv": "s_item_ammo_pack_762x54R_snb",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_762x54R_snb"
+      }
+    },
+    "ammo_pack_9x18": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 9x18mm PS",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_9x18",
+        "sprite_inv": "s_item_ammo_pack_9x18",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_9x18"
+      }
+    },
+    "ammo_pack_9x18_pbm": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 9x18mm PBM",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_9x18_pbm",
+        "sprite_inv": "s_item_ammo_pack_9x18_pbm",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_9x18_pbm"
+      }
+    },
+    "ammo_pack_9x19": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 9x19mm PSO",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_9x19",
+        "sprite_inv": "s_item_ammo_pack_9x19",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_9x19"
+      }
+    },
+    "ammo_pack_9x19_ap": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 9x19mm AP",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_9x19_ap",
+        "sprite_inv": "s_item_ammo_pack_9x19_ap",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_9x19_ap"
+      }
+    },
+    "ammo_pack_9x19_sub": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 9x19mm Subsonic",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_9x19_sub",
+        "sprite_inv": "s_item_ammo_pack_9x19_sub",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_9x19_sub"
+      }
+    },
+    "ammo_pack_9x39": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 9x39mm SP-5",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_9x39",
+        "sprite_inv": "s_item_ammo_pack_9x39",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_9x39"
+      }
+    },
+    "ammo_pack_9x39_bp": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - 9x39mm BP",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_9x39_bp",
+        "sprite_inv": "s_item_ammo_pack_9x39_bp",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_9x39_bp"
+      }
+    },
+	"ammo_pack_50_bmg": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - .50 bmg",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_ammo_pack_50_bmg",
+        "sprite_inv": "s_item_ammo_pack_50_bmg",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "ammo_50bmg_standard"
+      }
+    },
+    "container_scrap_ammo": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - Scrap Ammo",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_container_scrap_ammo",
+        "sprite_inv": "s_item_container_scrap_ammo",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "scrap_ammo"
+      }
+    },
+    "container_scrap_armor": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - Scrap Armor",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_container_scrap_armor",
+        "sprite_inv": "s_item_container_scrap_armor",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "scrap_armor"
+      }
+    },
+    "container_scrap_food": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - Scrap Food",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_container_scrap_food",
+        "sprite_inv": "s_item_container_scrap_food",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "scrap_food"
+      }
+    },
+    "container_scrap_material": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - Scrap Material",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_container_scrap_material",
+        "sprite_inv": "s_item_container_scrap_material",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "scrap_material"
+      }
+    },
+    "container_scrap_med": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - Scrap Meds",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_container_scrap_med",
+        "sprite_inv": "s_item_container_scrap_med",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "scrap_med"
+      }
+    },
+    "container_scrap_weapon": {
+      "basic": {
+        "category": "container",
+        "description": "",
+        "name": "Container - Scrap Weapon",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_container_scrap_weapon",
+        "sprite_inv": "s_item_container_scrap_weapon",
+        "stack_max": 1,
+        "value": 0,
+        "weight": 0
+      },
+      "container": {
+        "item_id": "scrap_weapon"
+      }
+    }
+  },
+  "metadata": {
+    "author": "Luca",
+    "description": "Container items generated from ammo definitions",
+    "project": "ZERO Sievert"
+  },
+  "usage": "item",
+  "version": 0
+}

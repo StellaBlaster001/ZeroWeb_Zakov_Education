@@ -1,0 +1,105 @@
+# Required paths (relative to project root). Extended phase by phase.
+# --- Step 0 ---
+CodeFirst_Rule.txt
+zero_web_zakov.md
+LOG.md
+package.json
+tsconfig.json
+vite.config.ts
+index.html
+Tools/env.ps1
+Tools/verify_compile.ps1
+Tools/sync_txt.ps1
+Tools/check_integrity.ps1
+Tools/beep.ps1
+src/main.tsx
+src/App.tsx
+src/index.css
+
+# --- ExportReady Assets & Shaders ---
+src/ExportReady/manifest.ts
+src/ExportReady/Materials.ts
+src/ExportReady/Prefabs.ts
+src/ExportReady/Sprites.ts
+src/ExportReady/Shaders.ts
+
+# --- SOAP Data Catalogs ---
+src/Data/items.ts
+src/Data/factions.ts
+src/Data/maps.ts
+
+# --- CoreEngine Modules ---
+src/CoreEngine/Types.ts
+src/CoreEngine/Rng.ts
+src/CoreEngine/CollisionWorld.ts
+src/CoreEngine/BallisticsEngine.ts
+src/CoreEngine/FoVSystem.ts
+src/CoreEngine/GameStore.ts
+src/CoreEngine/AudioEngine.ts
+src/CoreEngine/MapGenerator.ts
+src/CoreEngine/AIController.ts
+src/CoreEngine/WorldRenderer25D.tsx
+src/CoreEngine/BunkerAndUI.tsx
+
+# --- Tests ---
+tests/core.test.ts
+
+# --- Run Scripts & Guides ---
+Server_Run_Guide.txt
+MULTI_PC_WORK_GUIDE.md
+게임실행.bat
+start_game.bat
+처음설치_셋업.bat
+프로젝트_압축하기.bat
+Tools/pack_project.ps1
+
+# --- Legacy Asset Catalog .txt Files (Archived in _BinVer/ at Step 13.8) ---
+_BinVer/README.md
+_BinVer/Weapons.txt
+_BinVer/Ammo.txt
+_BinVer/Armor.txt
+_BinVer/Consumable.txt
+_BinVer/Attachment.txt
+_BinVer/Grip.txt
+_BinVer/Stock.txt
+_BinVer/Barrel.txt
+_BinVer/HandGuard.txt
+_BinVer/Magazine.txt
+_BinVer/Muzzle.txt
+
+# --- Step 10: Worker Manual & PLM 6-Stage Baseline ---
+Readme_Worker.md
+docs/PLM/01_PRD_Requirements.md
+docs/PLM/02_Architecture_BOM.md
+docs/PLM/03_Release_Roadmap.md
+docs/PLM/04_ECR_ECO_AI_Log.md
+docs/PLM/05_Verification_QA_Matrix.md
+docs/PLM/06_GitHub_Pages_Deploy_Guide.md
+
+# --- Step 11: ZeroWeb Data 46+1 Compiler & Generated Catalog (v0.2.0) ---
+Tools/compile_gamedata.mjs
+src/Data/generated/gamedata_all.json
+src/Data/generated/compile_report.json
+src/Data/generated/vanilla_catalog.ts
+tests/gamedata.test.ts
+
+# --- Step 12: Cropped Sprite Pipeline & Audit Viewer (v0.2.5) ---
+Tools/crop_sprites.ps1
+Tools/weapon_verified_map.json
+Tools/mod_verified_map.json
+Tools/build_mod_verified_map.mjs
+Tools/map_vanilla_mods.mjs
+Tools/build_sprite_audit.mjs
+_Archive_Hold/mod_parts_dummy_hold.json
+src/Data/generated/sprite_manifest.json
+src/Data/generated/sprite_catalog.ts
+public/sprite_audit.html
+
+# --- Step 13: Armory Workbench 11-Slot Drag & Drop Modding (v0.3.0) ---
+src/CoreEngine/WorkbenchEngine.ts
+src/CoreEngine/ArmoryWorkbench.tsx
+tests/workbench.test.ts
+
+# --- Step 14: GitHub Pages Release & Final Documentation (v1.0.0) ---
+README.md
+.github/workflows/deploy.yml

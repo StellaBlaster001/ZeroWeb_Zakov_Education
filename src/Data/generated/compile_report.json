@@ -1,0 +1,672 @@
+{
+  "generatedAt": "2026-12-08T05:57:19.921Z",
+  "sourceDir": "ZeroWeb Data",
+  "totalFiles": 47,
+  "rootJsonFiles": 46,
+  "parsedOk": 47,
+  "failed": 0,
+  "standardJsonFailuresFixed": 15,
+  "totalTrailingCommasRemoved": 116,
+  "totalCommentsRemoved": 43,
+  "totalEntries": 1662,
+  "bundleBytes": 849967,
+  "vanillaWeapons": {
+    "count": 66,
+    "rawKeysCount": 68,
+    "excludedPlaceholders": [
+      "no_item",
+      "no_weapon"
+    ],
+    "firstId": "aa12",
+    "lastId": "vintar_bc",
+    "ids": [
+      "aa12",
+      "adar",
+      "ak_101",
+      "ak_12",
+      "ak_15",
+      "ak_308",
+      "ak_74",
+      "ak_74_voss",
+      "ak_74u_1",
+      "akm",
+      "aps",
+      "as_val",
+      "ash12",
+      "aug",
+      "aug_9x19",
+      "avt_40",
+      "barret_m82",
+      "dvl",
+      "famas",
+      "fn57",
+      "g36",
+      "glock_17_1",
+      "groza_1",
+      "groza_4",
+      "m1a",
+      "m45a1",
+      "m4a1",
+      "makarov",
+      "mk47",
+      "mosin",
+      "mp_133",
+      "mp153",
+      "mp5",
+      "mp9_45",
+      "mp9_9x19",
+      "p90",
+      "pistol_50bmg",
+      "pkm",
+      "pp19_bizon",
+      "pp19_bizon_9x19",
+      "pp91",
+      "ppsh_41_1",
+      "ppsh_41_rot",
+      "protecta_1",
+      "r700_1",
+      "r700_modern",
+      "rpk",
+      "saiga12",
+      "santa_ak",
+      "sawed_off_double_shotgun",
+      "scar_h_1",
+      "scar_l",
+      "skorpion",
+      "sks",
+      "spas_12_1",
+      "sr_25",
+      "sv98_1",
+      "svd",
+      "svt_40",
+      "tapco",
+      "toz34",
+      "tt_tokarev",
+      "ump_1",
+      "vector",
+      "vector_9x19",
+      "vintar_bc"
+    ]
+  },
+  "categoryCounts": {
+    "weapons": 66,
+    "weaponMods": 251,
+    "ammo": 45,
+    "armor": 52,
+    "backpacks": 24,
+    "consumables": 49,
+    "medications": 11,
+    "injectors": 7,
+    "grenades": 7,
+    "barter": 222,
+    "keys": 18,
+    "npcs": 126,
+    "traders": 14
+  },
+  "files": [
+    {
+      "key": "ai_barks",
+      "relPath": "ai_barks.json",
+      "bytes": 12397,
+      "entryCount": 2,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "ai_profiles",
+      "relPath": "ai_profiles.json",
+      "bytes": 86119,
+      "entryCount": 17,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "ammo",
+      "relPath": "ammo.json",
+      "bytes": 26306,
+      "entryCount": 45,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "armor",
+      "relPath": "armor.json",
+      "bytes": 34189,
+      "entryCount": 52,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 1
+      }
+    },
+    {
+      "key": "backpack",
+      "relPath": "backpack.json",
+      "bytes": 14267,
+      "entryCount": 24,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "barter",
+      "relPath": "barter.json",
+      "bytes": 81809,
+      "entryCount": 222,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "base_storage_use",
+      "relPath": "base_storage_use.json",
+      "bytes": 624,
+      "entryCount": 1,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "book_r",
+      "relPath": "book_r.json",
+      "bytes": 3492,
+      "entryCount": 7,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "book",
+      "relPath": "book.json",
+      "bytes": 4217,
+      "entryCount": 10,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "caliber",
+      "relPath": "caliber.json",
+      "bytes": 1167,
+      "entryCount": 16,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "cassette_radio",
+      "relPath": "cassette_radio.json",
+      "bytes": 10244,
+      "entryCount": 20,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "chest_sound",
+      "relPath": "chest_sound.json",
+      "bytes": 1079,
+      "entryCount": 8,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "chest",
+      "relPath": "chest.json",
+      "bytes": 182781,
+      "entryCount": 232,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 8
+      }
+    },
+    {
+      "key": "consumable",
+      "relPath": "consumable.json",
+      "bytes": 26361,
+      "entryCount": 49,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "container",
+      "relPath": "container.json",
+      "bytes": 25346,
+      "entryCount": 50,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "documents",
+      "relPath": "documents.json",
+      "bytes": 2260,
+      "entryCount": 4,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "gamepad",
+      "relPath": "gamepad.json",
+      "bytes": 904,
+      "entryCount": 1,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "grenade",
+      "relPath": "grenade.json",
+      "bytes": 5958,
+      "entryCount": 7,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 7
+      }
+    },
+    {
+      "key": "headset",
+      "relPath": "headset.json",
+      "bytes": 3349,
+      "entryCount": 6,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "injector",
+      "relPath": "injector.json",
+      "bytes": 5182,
+      "entryCount": 7,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "item_category",
+      "relPath": "item_category.json",
+      "bytes": 1526,
+      "entryCount": 22,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "key",
+      "relPath": "key.json",
+      "bytes": 9235,
+      "entryCount": 18,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "languages",
+      "relPath": "languages.json",
+      "bytes": 7484,
+      "entryCount": 1,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "loadout",
+      "relPath": "loadout.json",
+      "bytes": 5954,
+      "entryCount": 6,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "medication",
+      "relPath": "medication.json",
+      "bytes": 7231,
+      "entryCount": 11,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "mod_positions",
+      "relPath": "mod_positions.json",
+      "bytes": 857,
+      "entryCount": 11,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "mod_types",
+      "relPath": "mod_types.json",
+      "bytes": 411,
+      "entryCount": 12,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "npc_preset",
+      "relPath": "npc_preset.json",
+      "bytes": 78568,
+      "entryCount": 32,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "npc",
+      "relPath": "npc.json",
+      "bytes": 131342,
+      "entryCount": 126,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "radio_music",
+      "relPath": "radio_music.json",
+      "bytes": 4963,
+      "entryCount": 20,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "repair_armor",
+      "relPath": "repair_armor.json",
+      "bytes": 4030,
+      "entryCount": 6,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 1
+      }
+    },
+    {
+      "key": "repair_weapon",
+      "relPath": "repair_weapon.json",
+      "bytes": 4666,
+      "entryCount": 6,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "roaming",
+      "relPath": "roaming.json",
+      "bytes": 27121,
+      "entryCount": 2,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "skills_gun_passives",
+      "relPath": "skills_gun_passives.json",
+      "bytes": 3392,
+      "entryCount": 2,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 15
+      }
+    },
+    {
+      "key": "skills_hunter",
+      "relPath": "skills_hunter.json",
+      "bytes": 7437,
+      "entryCount": 27,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 5,
+        "trailingCommasRemoved": 10
+      }
+    },
+    {
+      "key": "skills_masteries",
+      "relPath": "skills_masteries.json",
+      "bytes": 6956,
+      "entryCount": 3,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 2
+      }
+    },
+    {
+      "key": "skills",
+      "relPath": "skills.json",
+      "bytes": 10733,
+      "entryCount": 36,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 38,
+        "trailingCommasRemoved": 37
+      }
+    },
+    {
+      "key": "speaker",
+      "relPath": "speaker.json",
+      "bytes": 1745,
+      "entryCount": 39,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "stat",
+      "relPath": "stat.json",
+      "bytes": 5057,
+      "entryCount": 65,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 2
+      }
+    },
+    {
+      "key": "trader_pages",
+      "relPath": "trader_pages.json",
+      "bytes": 1722,
+      "entryCount": 12,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 14
+      }
+    },
+    {
+      "key": "trader",
+      "relPath": "trader.json",
+      "bytes": 27490,
+      "entryCount": 14,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 1
+      }
+    },
+    {
+      "key": "upgrade_base_kit",
+      "relPath": "upgrade_base_kit.json",
+      "bytes": 14836,
+      "entryCount": 32,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "w_mod",
+      "relPath": "w_mod.json",
+      "bytes": 200239,
+      "entryCount": 251,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 10
+      }
+    },
+    {
+      "key": "weapon_glance_stat",
+      "relPath": "weapon_glance_stat.json",
+      "bytes": 5138,
+      "entryCount": 8,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 3
+      }
+    },
+    {
+      "key": "weapon_types",
+      "relPath": "weapon_types.json",
+      "bytes": 296,
+      "entryCount": 6,
+      "standardJsonOk": true,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 0
+      }
+    },
+    {
+      "key": "weapon",
+      "relPath": "weapon.json",
+      "bytes": 122150,
+      "entryCount": 68,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 4
+      }
+    },
+    {
+      "key": "_gamedata_order",
+      "relPath": "_game/gamedata_order.json",
+      "bytes": 1669,
+      "entryCount": 46,
+      "standardJsonOk": false,
+      "quirksFixed": {
+        "bomRemoved": false,
+        "commentsRemoved": 0,
+        "trailingCommasRemoved": 1
+      }
+    }
+  ]
+}

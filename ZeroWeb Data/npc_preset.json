@@ -1,0 +1,2780 @@
+{
+  "metadata": {
+    "author": "Luca",
+    "description": "Base gamedata for ZERO Sievert",
+    "project": "ZERO Sievert"
+  },
+  "usage": "npc_preset",
+  "version": 1,
+  "data": {
+    "general": {
+      "aliases": {
+        "hp": {
+          "{human_very_low}": 45,
+          "{human_low}": 55,
+          "{human_medium}": 65,
+          "{human_high}": 75,
+          "{human_very_high}": 100,
+          "{mutant}": 0
+        },
+        "spd_alerted": {
+          "{human_slow}": 0.65,
+          "{human_medium}": 0.75,
+          "{human_fast}": 1,
+          "{human_very_fast}": 1.3
+        },
+        "rotating_angle": {
+          "{rookie}": 5,
+          "{intermediate}": 6,
+          "{skilled}": 7,
+          "{expert}": 8,
+          "{veteran}": 10,
+          "{master}": 15,
+          "{boss}": 25
+        },
+        "alert_min_distance": {
+          "{human_close}": 45,
+          "{human_medium}": 85,
+          "{human_far}": 120,
+          "{human_boss}": 180,
+          "{mutant_close}": 60,
+          "{mutant_medium}": 85,
+          "{mutant_far}": 110
+        },
+        "alert_radius": {
+          "{human_small}": 45,
+          "{human_medium}": 70,
+          "{human_wide}": 130
+        },
+        "alert_visual_distance": {
+          "{human_close}": 220,
+          "{human_medium}": 250,
+          "{human_far}": 300,
+          "{mutant_very_close}": 60,
+          "{mutant_close}": 110,
+          "{mutant_medium}": 170,
+          "{mutant_far}": 220
+        },
+        "reflexes_minimum": {
+          "{rookie}": 20,
+          "{intermediate}": 18,
+          "{skilled}": 15,
+          "{expert}": 12,
+          "{veteran}": 9,
+          "{master}": 4,
+          "{boss}": 1
+        },
+        "reflexes_distance_min": {
+          "{rookie}": 15,
+          "{intermediate}": 12,
+          "{skilled}": 10,
+          "{expert}": 7,
+          "{veteran}": 4,
+          "{master}": 3,
+          "{boss}": 1
+        },
+        "reflexes_distance_max": {
+          "{rookie}": 25,
+          "{intermediate}": 20,
+          "{skilled}": 18,
+          "{expert}": 12,
+          "{veteran}": 10,
+          "{master}": 7,
+          "{boss}": 2
+        },
+        "reflexes_angle_min": {
+          "{rookie}": 15,
+          "{intermediate}": 12,
+          "{skilled}": 9,
+          "{expert}": 5,
+          "{veteran}": 4,
+          "{master}": 2,
+          "{boss}": 1
+        },
+        "reflexes_angle_max": {
+          "{rookie}": 35,
+          "{intermediate}": 30,
+          "{skilled}": 20,
+          "{expert}": 15,
+          "{veteran}": 8,
+          "{master}": 5,
+          "{boss}": 2
+        },
+        "recoil_crosshair_delay": {
+          "{rookie}": 0.07,
+          "{intermediate}": 0.09,
+          "{skilled}": 0.12,
+          "{expert}": 0.15,
+          "{veteran}": 0.18,
+          "{master}": 0.22,
+          "{boss}": 0.25
+        },
+        "recoil_radius_min": {
+          "{rookie}": 18,
+          "{intermediate}": 15,
+          "{skilled}": 12,
+          "{expert}": 9,
+          "{veteran}": 7,
+          "{master}": 5,
+          "{boss}": 5
+        },
+        "recoil_radius_max": {
+          "{rookie}": 28,
+          "{intermediate}": 25,
+          "{skilled}": 22,
+          "{expert}": 19,
+          "{veteran}": 17,
+          "{master}": 14,
+          "{boss}": 13
+        },
+        "sweet_angle": {
+          "{human_low}": 25,
+          "{human_medium}": 45,
+          "{human_high}": 55,
+          "{mutant_low}": 30,
+          "{mutant_medium}": 55,
+          "{mutant_high}": 80
+        },
+        "sweet_angle_chance_min": {
+          "{rookie}": 40,
+          "{intermediate}": 50,
+          "{skilled}": 65,
+          "{expert}": 80,
+          "{veteran}": 90,
+          "{master}": 99
+        },
+        "sweet_angle_chance_max": {
+          "{rookie}": 0.75,
+          "{intermediate}": 0.8,
+          "{skilled}": 0.85,
+          "{expert}": 0.92,
+          "{veteran}": 0.98,
+          "{master}": 1
+        },
+        "prob_attack": {
+          "{rookie}": 2.1,
+          "{intermediate}": 1.9,
+          "{skilled}": 1.7,
+          "{expert}": 1.5,
+          "{veteran}": 1.2,
+          "{master}": 1.05,
+          "{boss}": 1
+        },
+        "arma": {
+          "{bandit_rookie}": [
+            "sawed_off_double_shotgun",
+            "mp_133",
+            "makarov",
+            "skorpion",
+            "tt_tokarev",
+            "pp91",
+            "m45a1",
+            "ak_74u_1",
+            "adar",
+            "mp9_9x19",
+            "ppsh_41_1"
+          ],
+          "{bandit_skilled}": [
+            "pp91",
+            "ak_74u_1",
+            "adar",
+            "ak_74",
+            "aps",
+            "pp19_bizon",
+            "toz34",
+            "mp_133",
+            "sks",
+            "mp9_9x19",
+            "mosin"
+          ],
+          "{bandit_veteran}": [
+            "ak_74",
+            "akm",
+            "sks",
+            "sv98_1",
+            "svt_40",
+            "mp9_45",
+            "saiga12"
+          ],
+          "{green_army_rookie}": [
+            "mp_133",
+            "pp91",
+            "adar",
+            "adar",
+            "pp19_bizon",
+            "ak_74u_1",
+            "ak_74u_1",
+            "ak_74"
+          ],
+          "{green_army_skilled}": [
+            "ak_74u_1",
+            "ak_74u_1",
+            "ak_74",
+            "ak_74",
+            "adar",
+            "adar",
+            "akm",
+            "svt_40",
+            "mosin",
+            "fn57",
+            "groza_4",
+            "p90",
+            "mp153",
+            "mp_133",
+            "saiga12"
+          ],
+          "{green_army_veteran}": [
+            "ak_12",
+            "ak_12",
+            "ak_15",
+            "akm",
+            "avt_40",
+            "ak_101",
+            "sv98_1",
+            "groza_4",
+            "groza_1",
+            "tapco",
+            "mp153",
+            "saiga12"
+          ],
+          "{green_army_master}": [
+            "ak_12",
+            "ak_15",
+            "ak_15",
+            "ak_308",
+            "groza_4",
+            "groza_1",
+            "ak_101",
+            "svd",
+            "as_val",
+            "protecta_1",
+            "ash12"
+          ],
+          "{crimson_rookie}": [
+            "mp5",
+            "pp19_bizon_9x19",
+            "ump_1",
+            "aug_9x19",
+            "r700_1",
+            "mp9_9x19",
+            "aug_9x19"
+          ],
+          "{crimson_skilled}": [
+            "mp5",
+            "famas",
+            "g36",
+            "scar_l",
+            "m4a1",
+            "m4a1",
+            "r700_1",
+            "ump_1",
+            "vector_9x19",
+            "spas_12_1",
+            "spas_12_1",
+            "aug_9x19",
+            "aug_9x19",
+            "mp9_9x19",
+            "mp9_45",
+            "aug"
+          ],
+          "{crimson_veteran}": [
+            "famas",
+            "g36",
+            "aug",
+            "m4a1",
+            "m4a1",
+            "r700_1",
+            "scar_l",
+            "scar_h_1",
+            "sr_25",
+            "mp9_45",
+            "dvl",
+            "vector"
+          ],
+          "{crimson_master}": [
+            "famas",
+            "g36",
+            "aug",
+            "m4a1",
+            "m4a1",
+            "ak_308",
+            "vector",
+            "r700_modern",
+            "scar_h_1",
+            "mk47",
+            "mk47",
+            "aa12",
+            "sr_25",
+            "dvl"
+          ],
+          "{horizon_contractor}": [
+            "famas",
+            "g36",
+            "aug",
+            "m4a1",
+            "m4a1",
+            "ak_308",
+            "ak_308",
+            "vector",
+            "r700_modern",
+            "scar_h_1",
+            "scar_h_1",
+            "mk47",
+            "mk47",
+            "sr_25",
+            "ak_15",
+            "ak_15",
+            "groza_4",
+            "groza_1",
+            "ash12",
+            "ash12",
+            "ash12",
+            "as_val",
+            "as_val"
+          ],
+          "{hunter_rookie}": [
+            "mp_133",
+            "mp_133",
+            "skorpion",
+            "tt_tokarev",
+            "adar",
+            "pp91",
+            "ppsh_41_1",
+            "pp91",
+            "pp19_bizon",
+            "ak_74u_1",
+            "ak_74u_1",
+            "ak_74u_1",
+            "mp9_9x19",
+            "ak_74"
+          ],
+          "{hunter_skilled}": [
+            "pp19_bizon",
+            "pp19_bizon_9x19",
+            "ak_74u_1",
+            "ak_74u_1",
+            "ak_74",
+            "ak_74",
+            "ak_74",
+            "ak_12",
+            "ak_101",
+            "adar",
+            "akm",
+            "sks",
+            "sks",
+            "tapco",
+            "mp153",
+            "mp153",
+            "spas_12_1",
+            "mosin",
+            "mosin",
+            "sv98_1",
+            "svt_40",
+            "fn57",
+            "p90",
+            "mp5",
+            "mp5",
+            "ump_1",
+            "ump_1",
+            "famas",
+            "g36",
+            "scar_l",
+            "m4a1",
+            "r700_1",
+            "vector_9x19",
+            "saiga12",
+            "aug_9x19",
+            "aug",
+            "mp9_9x19",
+            "mp9_45"
+          ],
+          "{hunter_veteran}": [
+            "ak_74",
+            "ak_12",
+            "ak_15",
+            "akm",
+            "akm",
+            "ak_101",
+            "ak_101",
+            "tapco",
+            "mp153",
+            "spas_12_1",
+            "sv98_1",
+            "avt_40",
+            "p90",
+            "mp5",
+            "ump_1",
+            "famas",
+            "g36",
+            "scar_l",
+            "sr_25",
+            "m4a1",
+            "svd",
+            "groza_1",
+            "groza_4",
+            "saiga12",
+            "mp9_45",
+            "aug"
+          ],
+          "{hunter_master}": [
+            "ak_12",
+            "ak_15",
+            "ak_15",
+            "ak_101",
+            "ak_308",
+            "tapco",
+            "famas",
+            "g36",
+            "scar_l",
+            "scar_h_1",
+            "m4a1",
+            "svd",
+            "groza_1",
+            "groza_4",
+            "as_val",
+            "sr_25",
+            "mk47",
+            "protecta_1",
+            "vector",
+            "ak_101",
+            "saiga12",
+            "aug"
+          ]
+        },
+        "backpack": {
+          "{no_backpack}": [
+            "no_item"
+          ],
+          "{bandit_1}": [
+            "backpack2",
+            "backpack3",
+            "backpack4",
+            "backpack8",
+            "backpack9"
+          ],
+          "{bandit_2}": [
+            "backpack10",
+            "backpack13",
+            "backpack2",
+            "backpack3",
+            "backpack5",
+            "backpack8",
+            "backpack9"
+          ],
+          "{bandit_3}": [
+            "backpack10",
+            "backpack13",
+            "backpack14",
+            "backpack2",
+            "backpack3",
+            "backpack4",
+            "backpack5",
+            "backpack6",
+            "backpack7",
+            "backpack8"
+          ],
+          "{hunter_1}": [
+            "backpack10",
+            "backpack13",
+            "backpack2",
+            "backpack3",
+            "backpack4",
+            "backpack7",
+            "backpack8",
+            "backpack9"
+          ],
+          "{hunter_2}": [
+            "backpack10",
+            "backpack13",
+            "backpack14",
+            "backpack3",
+            "backpack4",
+            "backpack5",
+            "backpack6",
+            "backpack7",
+            "backpack8"
+          ],
+          "{hunter_3}": [
+            "backpack10",
+            "backpack13",
+            "backpack14",
+            "backpack15",
+            "backpack11",
+            "backpack5",
+            "backpack6",
+            "backpack7",
+            "backpack8"
+          ],
+          "{green_army_1}": [
+            "backpack_ga_1",
+            "backpack_ga_1",
+            "backpack_ga_2"
+          ],
+          "{green_army_2}": [
+            "backpack_ga_1",
+            "backpack_ga_2",
+            "backpack_ga_2",
+            "backpack_ga_3"
+          ],
+          "{green_army_3}": [
+            "backpack_ga_3"
+          ],
+          "{crimson_1}": [
+            "backpack_cc_1",
+            "backpack_cc_1",
+            "backpack_cc_2"
+          ],
+          "{crimson_2}": [
+            "backpack_cc_1",
+            "backpack_cc_2",
+            "backpack_cc_2",
+            "backpack_cc_3"
+          ],
+          "{crimson_3}": [
+            "backpack_cc_3"
+          ]
+        },
+        "grenade_amount": {
+          "{human_zero}": 0,
+          "{human_low}": [
+            0,
+            1
+          ],
+          "{human_medium}": [
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "{human_high}": [
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "{human_very_high}": 10
+        },
+        "prob_grenade_throw": {
+          "{human_low}": 3,
+          "{human_medium}": 5,
+          "{human_high}": 10,
+          "{mutant}": 0
+        },
+        "prob_grenade_immune_flash": {
+          "{human_zero}": 0,
+          "{human_very_low}": 15,
+          "{human_low}": 25,
+          "{human_medium}": 35,
+          "{human_high}": 45,
+          "{human_very_high}": 66,
+          "{human_max}": 100,
+          "{mutant}": 0
+        },
+        "experience": {
+          "{human_very_low}": 10,
+          "{human_low}": 15,
+          "{human_medium}": 20,
+          "{human_high}": 27,
+          "{human_very_high}": 35
+        },
+        "chest_dropped": {
+          "{human_rookie}": [
+            "human_rookie_low",
+            "human_rookie_normal",
+            "human_rookie_normal",
+            "human_rookie_high"
+          ],
+          "{human_intermediate}": [
+            "human_intermediate_low",
+            "human_intermediate_normal",
+            "human_intermediate_normal",
+            "human_intermediate_high"
+          ],
+          "{human_skilled}": [
+            "human_skilled_low",
+            "human_skilled_normal",
+            "human_skilled_normal",
+            "human_skilled_high"
+          ],
+          "{human_expert}": [
+            "human_expert_low",
+            "human_expert_normal",
+            "human_expert_normal",
+            "human_expert_high"
+          ],
+          "{human_veteran}": [
+            "human_veteran_low",
+            "human_veteran_normal",
+            "human_veteran_normal",
+            "human_veteran_high"
+          ],
+          "{human_master}": [
+            "human_master_low",
+            "human_master_normal",
+            "human_master_normal",
+            "human_master_high"
+          ],
+          "{human_hunter_rookie}": [
+            "human_rookie_low",
+            "human_rookie_low",
+            "human_rookie_normal",
+            "human_rookie_normal",
+            "human_rookie_normal",
+            "human_rookie_normal",
+            "human_rookie_high",
+            "human_rookie_high",
+            "human_rookie_very_high"
+          ],
+          "{human_hunter_intermediate}": [
+            "human_intermediate_low",
+            "human_intermediate_low",
+            "human_intermediate_normal",
+            "human_intermediate_normal",
+            "human_intermediate_normal",
+            "human_intermediate_normal",
+            "human_intermediate_high",
+            "human_intermediate_high",
+            "human_intermediate_very_high"
+          ],
+          "{human_hunter_skilled}": [
+            "human_skilled_low",
+            "human_skilled_low",
+            "human_skilled_normal",
+            "human_skilled_normal",
+            "human_skilled_normal",
+            "human_skilled_normal",
+            "human_skilled_high",
+            "human_skilled_high",
+            "human_skilled_very_high"
+          ],
+          "{human_hunter_expert}": [
+            "human_expert_low",
+            "human_expert_low",
+            "human_expert_normal",
+            "human_expert_normal",
+            "human_expert_normal",
+            "human_expert_normal",
+            "human_expert_high",
+            "human_expert_high",
+            "human_expert_very_high"
+          ],
+          "{human_hunter_veteran}": [
+            "human_veteran_low",
+            "human_veteran_low",
+            "human_veteran_normal",
+            "human_veteran_normal",
+            "human_veteran_normal",
+            "human_veteran_normal",
+            "human_veteran_high",
+            "human_veteran_high",
+            "human_veteran_very_high"
+          ],
+          "{human_hunter_master}": [
+            "human_master_low",
+            "human_master_low",
+            "human_master_normal",
+            "human_master_normal",
+            "human_master_normal",
+            "human_master_normal",
+            "human_master_high",
+            "human_master_high",
+            "human_master_very_high"
+          ]
+        },
+        "prob_grenade_cover": {
+          "{human_low}": 25,
+          "{human_medium}": 50,
+          "{human_high}": 75,
+          "{human_very_high}": 90,
+          "{human_max}": 100,
+          "{mutant}": 0
+        }
+      },
+      "shared": {
+        "alert_visual_distance_h": 140,
+        "recoil_crosshair_speed": 2,
+        "recoil_crosshair_speed_max": 4,
+        "recoil_radius_decrease": 0.1
+      }
+    },
+
+    "bandit_rookie": {
+      "name": "Bandit {bandit}",
+      "faction": "Bandits",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_very_low}",
+      "damage_melee": 0,
+      "power": 10,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{rookie}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{rookie}",
+      "reflexes_distance_min": "{rookie}",
+      "reflexes_distance_max": "{rookie}",
+      "reflexes_angle_min": "{rookie}",
+      "reflexes_angle_max": "{rookie}",
+
+      "aim_factor": 2.7,
+      "recoil_crosshair_delay": "{rookie}",
+      "recoil_radius_min": "{rookie}",
+      "recoil_radius_max": "{rookie}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{rookie}",
+      "sweet_angle_chance_max": "{rookie}",
+
+      "prob_attack": "{rookie}",
+
+      "arma": "{bandit_rookie}",
+      "armor": "armor_bandit_1",
+      "backpack": "{bandit_1}",
+      "ammo_value": 0,
+      "attachment_value": 0,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_zero}",
+
+      "experience": "{human_very_low}",
+      "chest_dropped": "{human_rookie}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.3,
+      "prob_move": 0.2,
+      "prob_grenade_cover": "{human_low}",
+
+      "ai": {"profile": "bandit", "training": "rookie"}
+    },
+
+    "bandit_intermediate": {
+      "name": "Bandit {bandit}",
+      "faction": "Bandits",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_very_low}",
+      "damage_melee": 0,
+      "power": 16,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{rookie}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{rookie}",
+      "reflexes_distance_min": "{rookie}",
+      "reflexes_distance_max": "{rookie}",
+      "reflexes_angle_min": "{rookie}",
+      "reflexes_angle_max": "{rookie}",
+
+      "aim_factor": 2.5,
+      "recoil_crosshair_delay": "{rookie}",
+      "recoil_radius_min": "{rookie}",
+      "recoil_radius_max": "{rookie}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{rookie}",
+      "sweet_angle_chance_max": "{rookie}",
+
+      "prob_attack": "{rookie}",
+
+      "arma": "{bandit_rookie}",
+      "armor": "armor_bandit_2",
+      "backpack": "{bandit_1}",
+      "ammo_value": 0,
+      "attachment_value": 0,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_zero}",
+
+      "experience": "{human_very_low}",
+      "chest_dropped": "{human_rookie}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.3,
+      "prob_move": 0.2,
+      "prob_grenade_cover": "{human_low}",
+
+      "ai": {"profile": "bandit", "training": "intermediate"}
+    },
+
+    "bandit_skilled": {
+      "name": "Bandit {bandit}",
+      "faction": "Bandits",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_low}",
+      "damage_melee": 0,
+      "power": 16,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{intermediate}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{intermediate}",
+      "reflexes_distance_min": "{intermediate}",
+      "reflexes_distance_max": "{intermediate}",
+      "reflexes_angle_min": "{intermediate}",
+      "reflexes_angle_max": "{intermediate}",
+
+      "aim_factor": 2,
+      "recoil_crosshair_delay": "{intermediate}",
+      "recoil_radius_min": "{intermediate}",
+      "recoil_radius_max": "{intermediate}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{intermediate}",
+      "sweet_angle_chance_max": "{intermediate}",
+
+      "prob_attack": "{intermediate}",
+
+      "arma": "{bandit_skilled}",
+      "armor": "armor_bandit_2",
+      "backpack": "{bandit_2}",
+      "ammo_value": 1,
+      "attachment_value": 1,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_low}",
+
+      "experience": "{human_low}",
+      "chest_dropped": "{human_intermediate}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.3,
+      "prob_move": 0.2,
+      "prob_grenade_cover": "{human_low}",
+
+      "ai": {"profile": "bandit", "training": "skilled"}
+    },
+
+    "bandit_expert": {
+      "name": "Bandit {bandit}",
+      "faction": "Bandits",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_low}",
+      "damage_melee": 0,
+      "power": 16,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{skilled}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{skilled}",
+      "reflexes_distance_min": "{skilled}",
+      "reflexes_distance_max": "{skilled}",
+      "reflexes_angle_min": "{skilled}",
+      "reflexes_angle_max": "{skilled}",
+
+      "aim_factor": 1.6,
+      "recoil_crosshair_delay": "{skilled}",
+      "recoil_radius_min": "{skilled}",
+      "recoil_radius_max": "{skilled}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{intermediate}",
+      "sweet_angle_chance_max": "{intermediate}",
+
+      "prob_attack": "{skilled}",
+
+      "arma": "{bandit_skilled}",
+      "armor": "armor_bandit_3",
+      "backpack": "{bandit_2}",
+      "ammo_value": 2,
+      "attachment_value": 2,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_low}",
+
+      "experience": "{human_low}",
+      "chest_dropped": "{human_expert}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.3,
+      "prob_move": 0.2,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "bandit", "training": "expert"}
+    },
+
+    "bandit_veteran": {
+      "name": "Bandit {bandit}",
+      "faction": "Bandits",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 16,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{expert}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{expert}",
+      "reflexes_distance_min": "{expert}",
+      "reflexes_distance_max": "{expert}",
+      "reflexes_angle_min": "{expert}",
+      "reflexes_angle_max": "{expert}",
+
+      "aim_factor": 1.3,
+      "recoil_crosshair_delay": "{expert}",
+      "recoil_radius_min": "{expert}",
+      "recoil_radius_max": "{expert}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{skilled}",
+      "sweet_angle_chance_max": "{skilled}",
+
+      "prob_attack": "{expert}",
+
+      "arma": "{bandit_veteran}",
+      "armor": "armor_bandit_3",
+      "backpack": "{bandit_3}",
+      "ammo_value": 2,
+      "attachment_value": 2,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_low}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_expert}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.3,
+      "prob_move": 0.2,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "bandit", "training": "veteran"}
+    },
+
+    "bandit_master": {
+      "name": "Bandit {bandit}",
+      "faction": "Bandits",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 16,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{veteran}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{veteran}",
+      "reflexes_distance_min": "{veteran}",
+      "reflexes_distance_max": "{veteran}",
+      "reflexes_angle_min": "{veteran}",
+      "reflexes_angle_max": "{veteran}",
+
+      "aim_factor": 1,
+      "recoil_crosshair_delay": "{veteran}",
+      "recoil_radius_min": "{veteran}",
+      "recoil_radius_max": "{veteran}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{veteran}",
+      "sweet_angle_chance_max": "{veteran}",
+
+      "prob_attack": "{veteran}",
+
+      "arma": "{bandit_veteran}",
+      "armor": "armor_bandit_4",
+      "backpack": "{bandit_3}",
+      "ammo_value": 3,
+      "attachment_value": 3,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_medium}",
+
+      "experience": "{human_high}",
+      "chest_dropped": "{human_veteran}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.3,
+      "prob_move": 0.2,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "bandit", "training": "master"}
+    },
+
+    "crimson_rookie": {
+      "name": "Crimson {english}",
+      "faction": "Crimson Corporation",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_low}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{rookie}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{rookie}",
+      "reflexes_distance_min": "{rookie}",
+      "reflexes_distance_max": "{rookie}",
+      "reflexes_angle_min": "{rookie}",
+      "reflexes_angle_max": "{rookie}",
+
+      "aim_factor": 2,
+      "recoil_crosshair_delay": "{rookie}",
+      "recoil_radius_min": "{rookie}",
+      "recoil_radius_max": "{rookie}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{rookie}",
+      "sweet_angle_chance_max": "{rookie}",
+
+      "prob_attack": "{rookie}",
+
+      "arma": "{crimson_rookie}",
+      "armor": "armor_faction2_standard_0",
+      "backpack": "{crimson_1}",
+      "ammo_value": 0,
+      "attachment_value": 0,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_zero}",
+
+      "experience": "{human_very_low}",
+      "chest_dropped": "{human_rookie}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_low}",
+
+      "ai": {"profile": "crimson_corp", "training": "rookie"}
+    },
+
+    "crimson_intermediate": {
+      "name": "Crimson {english}",
+      "faction": "Crimson Corporation",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_low}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{intermediate}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{intermediate}",
+      "reflexes_distance_min": "{intermediate}",
+      "reflexes_distance_max": "{intermediate}",
+      "reflexes_angle_min": "{intermediate}",
+      "reflexes_angle_max": "{intermediate}",
+
+      "aim_factor": 1.75,
+      "recoil_crosshair_delay": "{intermediate}",
+      "recoil_radius_min": "{intermediate}",
+      "recoil_radius_max": "{intermediate}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{intermediate}",
+      "sweet_angle_chance_max": "{intermediate}",
+
+      "prob_attack": "{intermediate}",
+
+      "arma": "{crimson_rookie}",
+      "armor": "armor_faction2_0",
+      "backpack": "{crimson_1}",
+      "ammo_value": 1,
+      "attachment_value": 1,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_low}",
+
+      "experience": "{human_low}",
+      "chest_dropped": "{human_intermediate}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "crimson_corp", "training": "intermediate"}
+    },
+
+    "crimson_skilled": {
+      "name": "Crimson {english}",
+      "faction": "Crimson Corporation",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{skilled}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{skilled}",
+      "reflexes_distance_min": "{skilled}",
+      "reflexes_distance_max": "{skilled}",
+      "reflexes_angle_min": "{skilled}",
+      "reflexes_angle_max": "{skilled}",
+
+      "aim_factor": 1.3,
+      "recoil_crosshair_delay": "{skilled}",
+      "recoil_radius_min": "{skilled}",
+      "recoil_radius_max": "{skilled}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{skilled}",
+      "sweet_angle_chance_max": "{skilled}",
+
+      "prob_attack": "{skilled}",
+
+      "arma": "{crimson_skilled}",
+      "armor": "armor_faction2_1",
+      "backpack": "{crimson_2}",
+      "ammo_value": 2,
+      "attachment_value": 2,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_low}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_skilled}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "crimson_corp", "training": "skilled"}
+    },
+
+    "crimson_expert": {
+      "name": "Crimson {english}",
+      "faction": "Crimson Corporation",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{expert}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{expert}",
+      "reflexes_distance_min": "{expert}",
+      "reflexes_distance_max": "{expert}",
+      "reflexes_angle_min": "{expert}",
+      "reflexes_angle_max": "{expert}",
+
+      "aim_factor": 1,
+      "recoil_crosshair_delay": "{expert}",
+      "recoil_radius_min": "{expert}",
+      "recoil_radius_max": "{expert}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{expert}",
+      "sweet_angle_chance_max": "{expert}",
+
+      "prob_attack": "{expert}",
+
+      "arma": "{crimson_skilled}",
+      "armor": "armor_faction2_1",
+      "backpack": "{crimson_2}",
+      "ammo_value": 3,
+      "attachment_value": 3,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_medium}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_expert}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_high}",
+
+      "ai": {"profile": "crimson_corp", "training": "expert"}
+    },
+
+    "crimson_veteran": {
+      "name": "Crimson {english}",
+      "faction": "Crimson Corporation",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_high}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{veteran}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{veteran}",
+      "reflexes_distance_min": "{veteran}",
+      "reflexes_distance_max": "{veteran}",
+      "reflexes_angle_min": "{veteran}",
+      "reflexes_angle_max": "{veteran}",
+
+      "aim_factor": 1,
+      "recoil_crosshair_delay": "{veteran}",
+      "recoil_radius_min": "{veteran}",
+      "recoil_radius_max": "{veteran}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{veteran}",
+      "sweet_angle_chance_max": "{veteran}",
+
+      "prob_attack": "{veteran}",
+
+      "arma": "{crimson_veteran}",
+      "armor": "armor_faction2_2",
+      "backpack": "{crimson_3}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_high}",
+
+      "experience": "{human_high}",
+      "chest_dropped": "{human_veteran}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_very_high}",
+
+      "ai": {"profile": "crimson_corp", "training": "veteran"}
+    },
+
+    "crimson_master": {
+      "name": "Crimson {english}",
+      "faction": "Crimson Corporation",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_very_high}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{master}",
+
+      "alert_min_distance": "{human_far}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{master}",
+      "reflexes_distance_min": "{master}",
+      "reflexes_distance_max": "{master}",
+      "reflexes_angle_min": "{master}",
+      "reflexes_angle_max": "{master}",
+
+      "aim_factor": 0.75,
+      "recoil_crosshair_delay": "{master}",
+      "recoil_radius_min": "{master}",
+      "recoil_radius_max": "{master}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{master}",
+      "sweet_angle_chance_max": "{master}",
+
+      "prob_attack": "{master}",
+
+      "arma": "{crimson_master}",
+      "armor": "armor_faction2_2",
+      "backpack": "{crimson_3}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_high}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_high}",
+
+      "experience": "{human_very_high}",
+      "chest_dropped": "{human_master}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_very_high}",
+
+      "ai": {"profile": "crimson_corp", "training": "master"}
+    },
+
+    "green_army_rookie": {
+      "name": "Soldier {bandit}",
+      "faction": "Green Army",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_low}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{rookie}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{rookie}",
+      "reflexes_distance_min": "{rookie}",
+      "reflexes_distance_max": "{rookie}",
+      "reflexes_angle_min": "{rookie}",
+      "reflexes_angle_max": "{rookie}",
+
+      "aim_factor": 2,
+      "recoil_crosshair_delay": "{rookie}",
+      "recoil_radius_min": "{rookie}",
+      "recoil_radius_max": "{rookie}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{rookie}",
+      "sweet_angle_chance_max": "{rookie}",
+
+      "prob_attack": "{rookie}",
+
+      "arma": "{green_army_rookie}",
+      "armor": "armor_faction1_standard_0",
+      "backpack": "{green_army_1}",
+      "ammo_value": 0,
+      "attachment_value": 0,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_zero}",
+
+      "experience": "{human_very_low}",
+      "chest_dropped": "{human_rookie}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_low}",
+
+      "ai": {"profile": "green_army", "training": "rookie"}
+    },
+
+    "green_army_intermediate": {
+      "name": "Soldier {bandit}",
+      "faction": "Green Army",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_low}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{intermediate}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{intermediate}",
+      "reflexes_distance_min": "{intermediate}",
+      "reflexes_distance_max": "{intermediate}",
+      "reflexes_angle_min": "{intermediate}",
+      "reflexes_angle_max": "{intermediate}",
+
+      "aim_factor": 1.75,
+      "recoil_crosshair_delay": "{intermediate}",
+      "recoil_radius_min": "{intermediate}",
+      "recoil_radius_max": "{intermediate}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{intermediate}",
+      "sweet_angle_chance_max": "{intermediate}",
+
+      "prob_attack": "{intermediate}",
+
+      "arma": "{green_army_rookie}",
+      "armor": "armor_faction1_0",
+      "backpack": "{green_army_1}",
+      "ammo_value": 1,
+      "attachment_value": 1,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_low}",
+
+      "experience": "{human_low}",
+      "chest_dropped": "{human_intermediate}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "green_army", "training": "intermediate"}
+    },
+
+    "green_army_skilled": {
+      "name": "Soldier {bandit}",
+      "faction": "Green Army",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{skilled}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{skilled}",
+      "reflexes_distance_min": "{skilled}",
+      "reflexes_distance_max": "{skilled}",
+      "reflexes_angle_min": "{skilled}",
+      "reflexes_angle_max": "{skilled}",
+
+      "aim_factor": 1.3,
+      "recoil_crosshair_delay": "{skilled}",
+      "recoil_radius_min": "{skilled}",
+      "recoil_radius_max": "{skilled}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{skilled}",
+      "sweet_angle_chance_max": "{skilled}",
+
+      "prob_attack": "{skilled}",
+
+      "arma": "{green_army_skilled}",
+      "armor": "armor_faction1_0",
+      "backpack": "{green_army_2}",
+      "ammo_value": 2,
+      "attachment_value": 2,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_low}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_skilled}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "green_army", "training": "skilled"}
+    },
+
+    "green_army_expert": {
+      "name": "Soldier {bandit}",
+      "faction": "Green Army",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{expert}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{expert}",
+      "reflexes_distance_min": "{expert}",
+      "reflexes_distance_max": "{expert}",
+      "reflexes_angle_min": "{expert}",
+      "reflexes_angle_max": "{expert}",
+
+      "aim_factor": 1,
+      "recoil_crosshair_delay": "{expert}",
+      "recoil_radius_min": "{expert}",
+      "recoil_radius_max": "{expert}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{expert}",
+      "sweet_angle_chance_max": "{expert}",
+
+      "prob_attack": "{expert}",
+
+      "arma": "{green_army_skilled}",
+      "armor": "armor_faction1_0",
+      "backpack": "{green_army_2}",
+      "ammo_value": 3,
+      "attachment_value": 3,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_medium}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_expert}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_high}",
+
+      "ai": {"profile": "green_army", "training": "expert"}
+    },
+
+    "green_army_veteran": {
+      "name": "Soldier {bandit}",
+      "faction": "Green Army",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_high}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{veteran}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{veteran}",
+      "reflexes_distance_min": "{veteran}",
+      "reflexes_distance_max": "{veteran}",
+      "reflexes_angle_min": "{veteran}",
+      "reflexes_angle_max": "{veteran}",
+
+      "aim_factor": 1,
+      "recoil_crosshair_delay": "{veteran}",
+      "recoil_radius_min": "{veteran}",
+      "recoil_radius_max": "{veteran}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{veteran}",
+      "sweet_angle_chance_max": "{veteran}",
+
+      "prob_attack": "{veteran}",
+
+      "arma": "{green_army_veteran}",
+      "armor": "armor_faction1_2",
+      "backpack": "{green_army_3}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_high}",
+
+      "experience": "{human_high}",
+      "chest_dropped": "{human_veteran}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_very_high}",
+
+      "ai": {"profile": "green_army", "training": "veteran"}
+    },
+
+    "green_army_master": {
+      "name": "Soldier {bandit}",
+      "faction": "Green Army",
+      "speaker_id": "standard_no_question",
+      "trader_id": "no_trader",
+
+      "hp": "{human_very_high}",
+      "damage_melee": 0,
+      "power": 28,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{master}",
+
+      "alert_min_distance": "{human_far}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{master}",
+      "reflexes_distance_min": "{master}",
+      "reflexes_distance_max": "{master}",
+      "reflexes_angle_min": "{master}",
+      "reflexes_angle_max": "{master}",
+
+      "aim_factor": 0.75,
+      "recoil_crosshair_delay": "{master}",
+      "recoil_radius_min": "{master}",
+      "recoil_radius_max": "{master}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{master}",
+      "sweet_angle_chance_max": "{master}",
+
+      "prob_attack": "{master}",
+
+      "arma": "{green_army_master}",
+      "armor": "armor_faction1_2",
+      "backpack": "{green_army_3}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_high}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_high}",
+
+      "experience": "{human_very_high}",
+      "chest_dropped": "{human_master}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_very_high}",
+
+      "ai": {"profile": "green_army", "training": "master"}
+    },
+
+    "horizon_contractor": {
+      "name": "Horizon {english}",
+      "faction": "Horizon",
+      "speaker_id": "guy",
+      "trader_id": "no_trader",
+
+      "hp": "{human_very_high}",
+      "damage_melee": 0,
+      "power": 80,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 1,
+      "rotating_angle": "{boss}",
+
+      "alert_min_distance": "{human_far}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_far}",
+
+      "reflexes_minimum": "{master}",
+      "reflexes_distance_min": "{master}",
+      "reflexes_distance_max": "{master}",
+      "reflexes_angle_min": "{master}",
+      "reflexes_angle_max": "{master}",
+
+      "aim_factor": 0.75,
+      "recoil_crosshair_delay": "{boss}",
+      "recoil_radius_min": "{boss}",
+      "recoil_radius_max": "{boss}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{master}",
+      "sweet_angle_chance_max": "{master}",
+
+      "prob_attack": "{master}",
+
+      "arma": "{horizon_contractor}",
+      "armor": "armor_horizon",
+      "backpack": "{no_backpack}",
+      "ammo_value": 4,
+      "attachment_value": 5,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_high}",
+      "prob_grenade_f1": 1,
+      "prob_grenade_rgd": 0,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_high}",
+
+      "experience": "{human_very_high}",
+      "chest_dropped": "{human_hunter_master}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_very_high}",
+
+      "ai": {"profile": "green_army", "training": "skilled", "pursuit": {"tracking_skilled_scale": 1}}
+    },
+
+    "hunter_rookie": {
+      "name": "Hunter {bandit}",
+      "faction": "All Enemy",
+      "speaker_id": "guy",
+      "trader_id": "no_trader",
+
+      "hp": "{human_low}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{rookie}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{rookie}",
+      "reflexes_distance_min": "{rookie}",
+      "reflexes_distance_max": "{rookie}",
+      "reflexes_angle_min": "{rookie}",
+      "reflexes_angle_max": "{rookie}",
+
+      "aim_factor": 2,
+      "recoil_crosshair_delay": "{rookie}",
+      "recoil_radius_min": "{rookie}",
+      "recoil_radius_max": "{rookie}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{rookie}",
+      "sweet_angle_chance_max": "{rookie}",
+
+      "prob_attack": "{rookie}",
+
+      "arma": "{hunter_rookie}",
+      "armor": "armor_loner_0",
+      "backpack": "{hunter_1}",
+      "ammo_value": 1,
+      "attachment_value": 1,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_zero}",
+
+      "experience": "{human_very_low}",
+      "chest_dropped": "{human_hunter_rookie}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_low}",
+
+      "ai": {"profile": "hunter", "training": "rookie"}
+    },
+
+    "hunter_intermediate": {
+      "name": "Hunter {bandit}",
+      "faction": "All Enemy",
+      "speaker_id": "guy",
+      "trader_id": "no_trader",
+
+      "hp": "{human_low}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{intermediate}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{intermediate}",
+      "reflexes_distance_min": "{intermediate}",
+      "reflexes_distance_max": "{intermediate}",
+      "reflexes_angle_min": "{intermediate}",
+      "reflexes_angle_max": "{intermediate}",
+
+      "aim_factor": 1.75,
+      "recoil_crosshair_delay": "{intermediate}",
+      "recoil_radius_min": "{intermediate}",
+      "recoil_radius_max": "{intermediate}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{intermediate}",
+      "sweet_angle_chance_max": "{intermediate}",
+
+      "prob_attack": "{intermediate}",
+
+      "arma": "{hunter_rookie}",
+      "armor": "armor_loner_1",
+      "backpack": "{hunter_1}",
+      "ammo_value": 1,
+      "attachment_value": 1,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_low}",
+
+      "experience": "{human_low}",
+      "chest_dropped": "{human_hunter_intermediate}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "hunter", "training": "intermediate"}
+    },
+
+    "hunter_skilled": {
+      "name": "Hunter {bandit}",
+      "faction": "All Enemy",
+      "speaker_id": "guy",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{skilled}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{skilled}",
+      "reflexes_distance_min": "{skilled}",
+      "reflexes_distance_max": "{skilled}",
+      "reflexes_angle_min": "{skilled}",
+      "reflexes_angle_max": "{skilled}",
+
+      "aim_factor": 1.3,
+      "recoil_crosshair_delay": "{skilled}",
+      "recoil_radius_min": "{skilled}",
+      "recoil_radius_max": "{skilled}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{skilled}",
+      "sweet_angle_chance_max": "{skilled}",
+
+      "prob_attack": "{skilled}",
+
+      "arma": "{hunter_skilled}",
+      "armor": "armor_loner_2",
+      "backpack": "{hunter_2}",
+      "ammo_value": 2,
+      "attachment_value": 2,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_low}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_hunter_skilled}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "hunter", "training": "skilled"}
+    },
+
+    "hunter_expert": {
+      "name": "Hunter {bandit}",
+      "faction": "All Enemy",
+      "speaker_id": "guy",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{expert}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{expert}",
+      "reflexes_distance_min": "{expert}",
+      "reflexes_distance_max": "{expert}",
+      "reflexes_angle_min": "{expert}",
+      "reflexes_angle_max": "{expert}",
+
+      "aim_factor": 1,
+      "recoil_crosshair_delay": "{expert}",
+      "recoil_radius_min": "{expert}",
+      "recoil_radius_max": "{expert}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{expert}",
+      "sweet_angle_chance_max": "{expert}",
+
+      "prob_attack": "{expert}",
+
+      "arma": "{hunter_skilled}",
+      "armor": "armor_loner_2",
+      "backpack": "{hunter_2}",
+      "ammo_value": 3,
+      "attachment_value": 3,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_high}",
+      "prob_grenade_f1": 1,
+      "prob_grenade_rgd": 0,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_medium}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_hunter_expert}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_high}",
+
+      "ai": {"profile": "hunter", "training": "expert"}
+    },
+
+    "hunter_veteran": {
+      "name": "Hunter {bandit}",
+      "faction": "All Enemy",
+      "speaker_id": "guy",
+      "trader_id": "no_trader",
+
+      "hp": "{human_high}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{veteran}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{veteran}",
+      "reflexes_distance_min": "{veteran}",
+      "reflexes_distance_max": "{veteran}",
+      "reflexes_angle_min": "{veteran}",
+      "reflexes_angle_max": "{veteran}",
+
+      "aim_factor": 1,
+      "recoil_crosshair_delay": "{veteran}",
+      "recoil_radius_min": "{veteran}",
+      "recoil_radius_max": "{veteran}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{veteran}",
+      "sweet_angle_chance_max": "{veteran}",
+
+      "prob_attack": "{veteran}",
+
+      "arma": "{hunter_veteran}",
+      "armor": "armor_loner_3",
+      "backpack": "{hunter_3}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_high}",
+      "prob_grenade_f1": 1,
+      "prob_grenade_rgd": 0,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_high}",
+
+      "experience": "{human_high}",
+      "chest_dropped": "{human_hunter_veteran}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_very_high}",
+
+      "ai": {"profile": "hunter", "training": "veteran"}
+    },
+
+    "hunter_master": {
+      "name": "Hunter {bandit}",
+      "faction": "All Enemy",
+      "speaker_id": "guy",
+      "trader_id": "no_trader",
+
+      "hp": "{human_very_high}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{master}",
+
+      "alert_min_distance": "{human_far}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{master}",
+      "reflexes_distance_min": "{master}",
+      "reflexes_distance_max": "{master}",
+      "reflexes_angle_min": "{master}",
+      "reflexes_angle_max": "{master}",
+
+      "aim_factor": 0.75,
+      "recoil_crosshair_delay": "{master}",
+      "recoil_radius_min": "{master}",
+      "recoil_radius_max": "{master}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{master}",
+      "sweet_angle_chance_max": "{master}",
+
+      "prob_attack": "{master}",
+
+      "arma": "{hunter_master}",
+      "armor": "armor_loner_3",
+      "backpack": "{hunter_3}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_high}",
+      "prob_grenade_f1": 1,
+      "prob_grenade_rgd": 0,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_high}",
+
+      "experience": "{human_very_high}",
+      "chest_dropped": "{human_hunter_master}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_very_high}",
+
+      "ai": {"profile": "hunter", "training": "master"}
+    },
+
+    "watcher_rookie": {
+      "name": "Watcher {Watcher}",
+      "faction": "Watcher",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{intermediate}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{intermediate}",
+      "reflexes_distance_min": "{intermediate}",
+      "reflexes_distance_max": "{intermediate}",
+      "reflexes_angle_min": "{intermediate}",
+      "reflexes_angle_max": "{intermediate}",
+
+      "aim_factor": 1.75,
+      "recoil_crosshair_delay": "{intermediate}",
+      "recoil_radius_min": "{intermediate}",
+      "recoil_radius_max": "{intermediate}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{intermediate}",
+      "sweet_angle_chance_max": "{intermediate}",
+
+      "prob_attack": "{intermediate}",
+
+      "arma": "{hunter_rookie}",
+      "armor": "armor_watcher_0",
+      "backpack": "{no_backpack}",
+      "ammo_value": 2,
+      "attachment_value": 2,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_low}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_low}",
+
+      "experience": "{human_low}",
+      "chest_dropped": "{human_skilled}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "watcher", "training": "rookie"}
+    },
+
+    "watcher_intermediate": {
+      "name": "Watcher {Watcher}",
+      "faction": "Watcher",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{skilled}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{skilled}",
+      "reflexes_distance_min": "{skilled}",
+      "reflexes_distance_max": "{skilled}",
+      "reflexes_angle_min": "{skilled}",
+      "reflexes_angle_max": "{skilled}",
+
+      "aim_factor": 1.3,
+      "recoil_crosshair_delay": "{skilled}",
+      "recoil_radius_min": "{skilled}",
+      "recoil_radius_max": "{skilled}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{skilled}",
+      "sweet_angle_chance_max": "{skilled}",
+
+      "prob_attack": "{skilled}",
+
+      "arma": "{hunter_skilled}",
+      "armor": "armor_watcher_1",
+      "backpack": "{no_backpack}",
+      "ammo_value": 2,
+      "attachment_value": 2,
+      "grenade_amount": "{human_low}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_low}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_expert}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_medium}",
+
+      "ai": {"profile": "watcher", "training": "intermediate"}
+    },
+
+    "watcher_skilled": {
+      "name": "Watcher {Watcher}",
+      "faction": "Watcher",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_medium}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{expert}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_medium}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{expert}",
+      "reflexes_distance_min": "{expert}",
+      "reflexes_distance_max": "{expert}",
+      "reflexes_angle_min": "{expert}",
+      "reflexes_angle_max": "{expert}",
+
+      "aim_factor": 1.3,
+      "recoil_crosshair_delay": "{expert}",
+      "recoil_radius_min": "{expert}",
+      "recoil_radius_max": "{expert}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{expert}",
+      "sweet_angle_chance_max": "{expert}",
+
+      "prob_attack": "{expert}",
+
+      "arma": "{hunter_skilled}",
+      "armor": "armor_watcher_1",
+      "backpack": "{no_backpack}",
+      "ammo_value": 3,
+      "attachment_value": 3,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_medium}",
+
+      "experience": "{human_medium}",
+      "chest_dropped": "{human_expert}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_high}",
+
+      "ai": {"profile": "watcher", "training": "skilled"}
+    },
+
+    "watcher_expert": {
+      "name": "Watcher {Watcher}",
+      "faction": "Watcher",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_high}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{veteran}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{veteran}",
+      "reflexes_distance_min": "{veteran}",
+      "reflexes_distance_max": "{veteran}",
+      "reflexes_angle_min": "{veteran}",
+      "reflexes_angle_max": "{veteran}",
+
+      "aim_factor": 1,
+      "recoil_crosshair_delay": "{veteran}",
+      "recoil_radius_min": "{veteran}",
+      "recoil_radius_max": "{veteran}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{veteran}",
+      "sweet_angle_chance_max": "{veteran}",
+
+      "prob_attack": "{veteran}",
+
+      "arma": "{hunter_veteran}",
+      "armor": "armor_watcher_2",
+      "backpack": "{no_backpack}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_medium}",
+
+      "prob_grenade_throw": "{human_medium}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_high}",
+
+      "experience": "{human_high}",
+      "chest_dropped": "{human_veteran}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_very_high}",
+
+      "ai": {"profile": "watcher", "training": "expert"}
+    },
+
+    "watcher_veteran": {
+      "name": "Watcher {Watcher}",
+      "faction": "Watcher",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_high}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{master}",
+
+      "alert_min_distance": "{human_medium}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{master}",
+      "reflexes_distance_min": "{master}",
+      "reflexes_distance_max": "{master}",
+      "reflexes_angle_min": "{master}",
+      "reflexes_angle_max": "{master}",
+
+      "aim_factor": 0.75,
+      "recoil_crosshair_delay": "{master}",
+      "recoil_radius_min": "{master}",
+      "recoil_radius_max": "{master}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{master}",
+      "sweet_angle_chance_max": "{master}",
+
+      "prob_attack": "{master}",
+
+      "arma": "{hunter_veteran}",
+      "armor": "armor_watcher_2",
+      "backpack": "{no_backpack}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_high}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_high}",
+
+      "experience": "{human_very_high}",
+      "chest_dropped": "{human_master}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_max}",
+
+      "ai": {"profile": "watcher", "training": "veteran"}
+    },
+
+    "watcher_master": {
+      "name": "Watcher {Watcher}",
+      "faction": "Watcher",
+      "speaker_id": "no_speaker",
+      "trader_id": "no_trader",
+
+      "hp": "{human_very_high}",
+      "damage_melee": 0,
+      "power": 30,
+
+      "spd_not_alerted": 0.25,
+      "spd_alerted": 0.75,
+      "rotating_angle": "{master}",
+
+      "alert_min_distance": "{human_far}",
+      "alert_radius": "{human_wide}",
+      "alert_visual_distance": "{human_medium}",
+
+      "reflexes_minimum": "{master}",
+      "reflexes_distance_min": "{master}",
+      "reflexes_distance_max": "{master}",
+      "reflexes_angle_min": "{master}",
+      "reflexes_angle_max": "{master}",
+
+      "aim_factor": 0.5,
+      "recoil_crosshair_delay": "{master}",
+      "recoil_radius_min": "{master}",
+      "recoil_radius_max": "{master}",
+      "sweet_angle": "{human_medium}",
+      "sweet_angle_chance_min": "{master}",
+      "sweet_angle_chance_max": "{master}",
+
+      "prob_attack": "{master}",
+
+      "arma": "{hunter_master}",
+      "armor": "armor_watcher_3",
+      "backpack": "{no_backpack}",
+      "ammo_value": 4,
+      "attachment_value": 4,
+      "grenade_amount": "{human_high}",
+
+      "prob_grenade_throw": "{human_high}",
+      "prob_grenade_f1": 0,
+      "prob_grenade_rgd": 1,
+      "prob_grenade_flash": 1,
+      "prob_grenade_immune_flash": "{human_very_high}",
+
+      "experience": "{human_very_high}",
+      "chest_dropped": "{human_master}",
+
+      "footstep_sound": 1,
+      "ims_idle": 0.25,
+      "ims_move": 0.5,
+      "sprite_idle": "{use_armor}",
+      "sprite_move": "{use_armor}",
+      "sprite_dead": "{use_armor}",
+
+      "state_patrol": "human_general",
+      "state_alert": "human_general",
+
+      "prob_idle": 0.2,
+      "prob_move": 0.5,
+      "prob_grenade_cover": "{human_max}",
+
+      "ai": {"profile": "watcher", "training": "master"}
+    }
+  }
+}

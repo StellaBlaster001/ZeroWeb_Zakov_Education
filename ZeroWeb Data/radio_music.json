@@ -1,0 +1,151 @@
+{
+  "data": {
+    "main_menu_1": {
+      "id": "main_menu_1",
+      "name": "03894_credits.track.hunters_guitar_track",
+      "artists": "",
+      "unlocked_by_default": true,
+      "sound_id": "snd_radio_main_menu_1"
+    },
+    "main_menu_2": {
+      "id": "main_menu_2",
+      "name": "03895_credits.track.zero_sievert_ost",
+      "artists": "Kupfergruen",
+      "unlocked_by_default": true,
+      "sound_id": "snd_radio_main_menu_2"
+    },
+    "igor_appletree": {
+      "id": "igor_appletree",
+      "name": "03896_credits.track.apple_tree",
+      "artists": "Igor",
+      "unlocked_by_default": true,
+      "sound_id": "snd_radio_Igor_AppleTree"
+    },
+    "igor_lovelyday": {
+      "id": "igor_lovelyday",
+      "name": "03897_credits.track.lovely_day",
+      "artists": "Igor",
+      "unlocked_by_default": true,
+      "sound_id": "snd_radio_Igor_LovelyDay"
+    },
+    "igor_mondayblues": {
+      "id": "igor_mondayblues",
+      "name": "03898_credits.track.monday_blues",
+      "artists": "Igor",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_Igor_MondayBlues"
+    },
+    "igor_theclassic": {
+      "id": "igor_theclassic",
+      "name": "03899_credits.track.the_classic",
+      "artists": "Igor",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_Igor_TheClassic"
+    },
+    "igor_thesecret": {
+      "id": "igor_thesecret",
+      "name": "03900_credits.track.the_secret",
+      "artists": "Igor",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_Igor_TheSecret"
+    },
+    "igor_windowglance": {
+      "id": "igor_windowglance",
+      "name": "03901_credits.track.window_glance",
+      "artists": "Igor",
+      "unlocked_by_default": true,
+      "sound_id": "snd_radio_Igor_WindowGlance"
+    },
+    "kyle_campfire_guitar": {
+      "id": "kyle_campfire_guitar",
+      "name": "03902_credits.track.my_home_the_zone",
+      "artists": "KyleL",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_kyle_campfire_guitar"
+    },
+    "mrjunk_funkyjunk": {
+      "id": "mrjunk_funkyjunk",
+      "name": "03903_credits.track.funky_junk",
+      "artists": "MrJunk",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_MrJunk_FunkyJunk"
+    },
+    "theloners_colours": {
+      "id": "theloners_colours",
+      "name": "03904_credits.track.colours",
+      "artists": "The Loners",
+      "unlocked_by_default": true,
+      "sound_id": "snd_radio_TheLoners_Colours"
+    },
+    "theloners_countryroads": {
+      "id": "theloners_countryroads",
+      "name": "03905_credits.track.country_roads",
+      "artists": "The Loners",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_TheLoners_CountryRoads"
+    },
+    "theloners_fireplacefolk": {
+      "id": "theloners_fireplacefolk",
+      "name": "03906_credits.track.fireplace_folk",
+      "artists": "The Loners",
+      "unlocked_by_default": true,
+      "sound_id": "snd_radio_TheLoners_FireplaceFolk"
+    },
+    "theloners_forestwalk": {
+      "id": "theloners_forestwalk",
+      "name": "03907_credits.track.forest_walk",
+      "artists": "The Loners",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_TheLoners_ForestWalk"
+    },
+    "theloners_guitardance": {
+      "id": "theloners_guitardance",
+      "name": "03908_credits.track.guitar_dance",
+      "artists": "The Loners",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_TheLoners_GuitarDance"
+    },
+    "theloners_lazysunday": {
+      "id": "theloners_lazysunday",
+      "name": "03909_credits.track.lazy_sunday",
+      "artists": "The Loners",
+      "unlocked_by_default": true,
+      "sound_id": "snd_radio_TheLoners_LazySunday"
+    },
+    "theloners_mellowmorning": {
+      "id": "theloners_mellowmorning",
+      "name": "03910_credits.track.mellow_morning",
+      "artists": "The Loners",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_TheLoners_MellowMorning"
+    },
+    "theloners_oldfriend": {
+      "id": "theloners_oldfriend",
+      "name": "03911_credits.track.old_friend",
+      "artists": "The Loners",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_TheLoners_OldFriend"
+    },
+    "theloners_springtime": {
+      "id": "theloners_springtime",
+      "name": "03912_credits.track.spring_time",
+      "artists": "The Loners",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_TheLoners_SpringTime"
+    },
+    "theloners_trainstation": {
+      "id": "theloners_trainstation",
+      "name": "03913_credits.track.train_station",
+      "artists": "The Loners",
+      "unlocked_by_default": false,
+      "sound_id": "snd_radio_TheLoners_TrainStation"
+    }
+  },
+  "metadata": {
+    "author": "Luca",
+    "description": "Base gamedata for ZERO Sievert",
+    "project": "ZERO Sievert"
+  },
+  "usage": "radio_music",
+  "version": 0
+}

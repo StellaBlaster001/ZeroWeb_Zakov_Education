@@ -1,0 +1,152 @@
+{
+  "version": 0,
+  "usage": "ai_barks",
+  "data": {
+    "settings": {
+      "same_kind_repeat_seconds": 12,
+      "squad_echo_radius_px": 260,
+      "urgent_kinds": ["grenade_out", "danger", "flash", "aimed_at_neutral", "aimed_at_ally"],
+      "danger_barks_per_grenade": 2,
+      "heard_through_walls_kinds": ["contact", "push", "push_weak_target", "flank", "covering_fire", "reload", "reload_spotted", "grenade_out", "danger", "flash", "hit", "retreat", "ally_down", "target_down"],
+      "hearing_radius_px": 280,
+      "unseen_alpha": 0.55
+    },
+    "factions": {
+      "default": {
+        "cooldown_scale": 1,
+        "lines": {
+          "contact": ["npc.text.here", "npc.text.he_s_here"],
+          "reload_spotted": ["npc.text.here", "npc.text.he_s_here"],
+          "push": ["npc.text.i_m_pushing", "npc.text.i_m_chasing", "npc.text.coward", "npc.text.go_go_go", "npc.text.yeah_keep_running_bitch"],
+          "reload": ["npc.text.reload"],
+          "danger": ["npc.text.grenade", "npc.text.fuck_a_grenade", "npc.text.run", "npc.text.get_out_of_here"],
+          "flash": ["npc.text.aaaaaaa", "npc.text.i_am_blinded", "npc.text.i_can_t_see_anything", "npc.text.my_eyes"],
+          "aimed_at_neutral": ["npc.text.be_careful_what_you_do", "npc.text.don_t_screw_up_hunter", "npc.text.put_down_that_weapon", "npc.text.watch_out_hunter", "npc.text.be_careful_with_that"],
+          "aimed_at_ally": ["npc.text.be_careful_with_that", "npc.text.watch_out_hunter"],
+          "body_warning": ["npc.bark.default.body_warning_1"],
+          "body_looting": ["npc.bark.default.body_looting_1"]
+        }
+      },
+      "Bandits": {
+        "cooldown_scale": 1.1,
+        "same_kind_repeat_seconds": 9,
+        "squad_echo_radius_px": 160,
+        "heard_through_walls_kinds": ["contact", "push", "push_weak_target", "flank", "reload", "reload_spotted", "grenade_out", "danger", "flash", "hit", "retreat", "ally_down", "target_down", "relocate", "search"],
+        "hearing_radius_px": 320,
+        "lines": {
+          "aimed_at_neutral": ["npc.bark.bandit.aimed_at_neutral_1", "npc.bark.bandit.aimed_at_neutral_2", "npc.bark.bandit.aimed_at_neutral_3", "npc.bark.bandit.aimed_at_neutral_4"],
+          "aimed_at_ally": ["npc.bark.bandit.aimed_at_ally_1", "npc.bark.bandit.aimed_at_ally_2"],
+          "body_warning": ["npc.bark.bandit.body_warning_1", "npc.bark.bandit.body_warning_2", "npc.bark.bandit.body_warning_3"],
+          "body_looting": ["npc.bark.bandit.body_looting_1", "npc.bark.bandit.body_looting_2", "npc.bark.bandit.body_looting_3"],
+          "ally_down": ["npc.bark.bandit.ally_down_1", "npc.bark.bandit.ally_down_2", "npc.bark.bandit.ally_down_3", "npc.bark.bandit.ally_down_4"],
+          "target_down": ["npc.bark.bandit.target_down_1", "npc.bark.bandit.target_down_2", "npc.bark.bandit.target_down_3"],
+          "contact": ["npc.bark.bandit.contact_1", "npc.bark.bandit.contact_2", "npc.bark.bandit.contact_3", "npc.bark.bandit.contact_4"],
+          "push": ["npc.bark.bandit.push_1", "npc.bark.bandit.push_2", "npc.bark.bandit.push_3", "npc.bark.bandit.push_4"],
+          "push_weak_target": ["npc.bark.bandit.push_weak_target_1", "npc.bark.bandit.push_weak_target_2", "npc.bark.bandit.push_weak_target_3", "npc.bark.bandit.push_weak_target_4"],
+          "flank": ["npc.bark.bandit.flank_1", "npc.bark.bandit.flank_2"],
+          "reload": ["npc.bark.bandit.reload_1", "npc.bark.bandit.reload_2", "npc.bark.bandit.reload_3", "npc.bark.bandit.reload_4"],
+          "reload_spotted": ["npc.bark.bandit.reload_spotted_1", "npc.bark.bandit.reload_spotted_2"],
+          "grenade_out": ["npc.bark.bandit.grenade_out_1", "npc.bark.bandit.grenade_out_2", "npc.bark.bandit.grenade_out_3"],
+          "danger": ["npc.bark.bandit.danger_1", "npc.bark.bandit.danger_2", "npc.bark.bandit.danger_3"],
+          "flash": ["npc.bark.bandit.flash_1", "npc.bark.bandit.flash_2", "npc.bark.bandit.flash_3"],
+          "relocate": ["npc.bark.bandit.relocate_1", "npc.bark.bandit.relocate_2"],
+          "search": ["npc.bark.bandit.search_1", "npc.bark.bandit.search_2", "npc.bark.bandit.search_3", "npc.bark.bandit.search_4"],
+          "hit": ["npc.bark.bandit.hit_1", "npc.bark.bandit.hit_2", "npc.bark.bandit.hit_3"],
+          "retreat": ["npc.bark.bandit.retreat_1", "npc.bark.bandit.retreat_2", "npc.bark.bandit.retreat_3", "npc.bark.bandit.retreat_4"]
+        }
+      },
+      "Green Army": {
+        "cooldown_scale": 1.25,
+        "same_kind_repeat_seconds": 12,
+        "squad_echo_radius_px": 300,
+        "lines": {
+          "aimed_at_neutral": ["npc.bark.green_army.aimed_at_neutral_1", "npc.bark.green_army.aimed_at_neutral_2", "npc.bark.green_army.aimed_at_neutral_3", "npc.bark.green_army.aimed_at_neutral_4"],
+          "aimed_at_ally": ["npc.bark.green_army.aimed_at_ally_1", "npc.bark.green_army.aimed_at_ally_2"],
+          "body_warning": ["npc.bark.green_army.body_warning_1", "npc.bark.green_army.body_warning_2", "npc.bark.green_army.body_warning_3"],
+          "body_looting": ["npc.bark.green_army.body_looting_1", "npc.bark.green_army.body_looting_2"],
+          "ally_down": ["npc.bark.green_army.ally_down_1", "npc.bark.green_army.ally_down_2", "npc.bark.green_army.ally_down_3"],
+          "target_down": ["npc.bark.green_army.target_down_1", "npc.bark.green_army.target_down_2", "npc.bark.green_army.target_down_3"],
+          "contact": ["npc.bark.green_army.contact_1", "npc.bark.green_army.contact_2", "npc.bark.green_army.contact_3", "npc.bark.green_army.contact_4"],
+          "push": ["npc.bark.green_army.push_1", "npc.bark.green_army.push_2", "npc.bark.green_army.push_3", "npc.bark.green_army.push_4"],
+          "push_weak_target": ["npc.bark.green_army.push_weak_target_1", "npc.bark.green_army.push_weak_target_2"],
+          "flank": ["npc.bark.green_army.flank_1", "npc.bark.green_army.flank_2", "npc.bark.green_army.flank_3"],
+          "covering_fire": ["npc.bark.green_army.covering_fire_1", "npc.bark.green_army.covering_fire_2", "npc.bark.green_army.covering_fire_3", "npc.bark.green_army.covering_fire_4"],
+          "reload": ["npc.bark.green_army.reload_1", "npc.bark.green_army.reload_2", "npc.bark.green_army.reload_3"],
+          "reload_spotted": ["npc.bark.green_army.reload_spotted_1", "npc.bark.green_army.reload_spotted_2"],
+          "grenade_out": ["npc.bark.green_army.grenade_out_1", "npc.bark.green_army.grenade_out_2", "npc.bark.green_army.grenade_out_3"],
+          "danger": ["npc.bark.green_army.danger_1", "npc.bark.green_army.danger_2"],
+          "flash": ["npc.bark.green_army.flash_1", "npc.bark.green_army.flash_2"],
+          "relocate": ["npc.bark.green_army.relocate_1", "npc.bark.green_army.relocate_2", "npc.bark.green_army.relocate_3"],
+          "search": ["npc.bark.green_army.search_1", "npc.bark.green_army.search_2", "npc.bark.green_army.search_3", "npc.bark.green_army.search_4"],
+          "hit": ["npc.bark.green_army.hit_1", "npc.bark.green_army.hit_2", "npc.bark.green_army.hit_3"]
+        }
+      },
+      "Crimson Corporation": {
+        "cooldown_scale": 2,
+        "same_kind_repeat_seconds": 14,
+        "squad_echo_radius_px": 300,
+        "heard_through_walls_kinds": ["contact", "push", "push_weak_target", "covering_fire", "reload_spotted", "grenade_out", "danger", "flash", "hit", "ally_down", "target_down"],
+        "lines": {
+          "aimed_at_neutral": ["npc.bark.crimson.aimed_at_neutral_1", "npc.bark.crimson.aimed_at_neutral_2", "npc.bark.crimson.aimed_at_neutral_3", "npc.bark.crimson.aimed_at_neutral_4"],
+          "aimed_at_ally": ["npc.bark.crimson.aimed_at_ally_1", "npc.bark.crimson.aimed_at_ally_2"],
+          "body_warning": ["npc.bark.crimson.body_warning_1", "npc.bark.crimson.body_warning_2", "npc.bark.crimson.body_warning_3"],
+          "body_looting": ["npc.bark.crimson.body_looting_1", "npc.bark.crimson.body_looting_2"],
+          "ally_down": ["npc.bark.crimson.ally_down_1", "npc.bark.crimson.ally_down_2", "npc.bark.crimson.ally_down_3", "npc.bark.crimson.ally_down_4"],
+          "target_down": ["npc.bark.crimson.target_down_1", "npc.bark.crimson.target_down_2", "npc.bark.crimson.target_down_3"],
+          "contact": ["npc.bark.crimson.contact_1", "npc.bark.crimson.contact_2", "npc.bark.crimson.contact_3", "npc.bark.crimson.contact_4"],
+          "push": ["npc.bark.crimson.push_1", "npc.bark.crimson.push_2", "npc.bark.crimson.push_3", "npc.bark.crimson.push_4"],
+          "push_weak_target": ["npc.bark.crimson.push_weak_target_1", "npc.bark.crimson.push_weak_target_2", "npc.bark.crimson.push_weak_target_3"],
+          "flank": ["npc.bark.crimson.flank_1", "npc.bark.crimson.flank_2", "npc.bark.crimson.flank_3"],
+          "covering_fire": ["npc.bark.crimson.covering_fire_1", "npc.bark.crimson.covering_fire_2", "npc.bark.crimson.covering_fire_3"],
+          "reload_spotted": ["npc.bark.crimson.reload_spotted_1", "npc.bark.crimson.reload_spotted_2"],
+          "grenade_out": ["npc.bark.crimson.grenade_out_1", "npc.bark.crimson.grenade_out_2", "npc.bark.crimson.grenade_out_3"],
+          "danger": ["npc.bark.crimson.danger_1", "npc.bark.crimson.danger_2"],
+          "flash": ["npc.bark.crimson.flash_1", "npc.bark.crimson.flash_2"],
+          "relocate": ["npc.bark.crimson.relocate_1", "npc.bark.crimson.relocate_2"],
+          "search": ["npc.bark.crimson.search_1", "npc.bark.crimson.search_2", "npc.bark.crimson.search_3", "npc.bark.crimson.search_4"],
+          "hit": ["npc.bark.crimson.hit_1", "npc.bark.crimson.hit_2", "npc.bark.crimson.hit_3"]
+        }
+      },
+      "Watcher": {
+        "cooldown_scale": 4,
+        "same_kind_repeat_seconds": 25,
+        "squad_echo_radius_px": 400,
+        "urgent_kinds": [],
+        "heard_through_walls_kinds": [],
+        "lines": {
+          "aimed_at_neutral": ["npc.bark.watcher.aimed_at_neutral_1"],
+          "body_warning": ["npc.bark.watcher.body_warning_1"],
+          "body_looting": ["npc.bark.watcher.body_looting_1"],
+          "target_down": ["npc.bark.watcher.target_down_1"],
+          "contact": ["npc.bark.watcher.contact_1", "npc.bark.watcher.contact_2"],
+          "push_weak_target": ["npc.bark.watcher.push_weak_target_1"]
+        }
+      },
+      "Loners": {
+        "cooldown_scale": 1.75,
+        "same_kind_repeat_seconds": 14,
+        "squad_echo_radius_px": 260,
+        "heard_through_walls_kinds": ["danger", "flash", "hit"],
+        "lines": {
+          "aimed_at_neutral": ["npc.bark.hunter.aimed_at_neutral_1", "npc.bark.hunter.aimed_at_neutral_2", "npc.bark.hunter.aimed_at_neutral_3", "npc.bark.hunter.aimed_at_neutral_4"],
+          "aimed_at_ally": ["npc.bark.hunter.aimed_at_ally_1", "npc.bark.hunter.aimed_at_ally_2"],
+          "body_warning": ["npc.bark.hunter.body_warning_1", "npc.bark.hunter.body_warning_2", "npc.bark.hunter.body_warning_3"],
+          "body_looting": ["npc.bark.hunter.body_looting_1", "npc.bark.hunter.body_looting_2"],
+          "ally_down": ["npc.bark.hunter.ally_down_1", "npc.bark.hunter.ally_down_2"],
+          "target_down": ["npc.bark.hunter.target_down_1", "npc.bark.hunter.target_down_2", "npc.bark.hunter.target_down_3"],
+          "contact": ["npc.bark.hunter.contact_1", "npc.bark.hunter.contact_2", "npc.bark.hunter.contact_3"],
+          "push": ["npc.bark.hunter.push_1", "npc.bark.hunter.push_2"],
+          "push_weak_target": ["npc.bark.hunter.push_weak_target_1", "npc.bark.hunter.push_weak_target_2", "npc.bark.hunter.push_weak_target_3", "npc.bark.hunter.push_weak_target_4"],
+          "reload": ["npc.bark.hunter.reload_1", "npc.bark.hunter.reload_2"],
+          "reload_spotted": ["npc.bark.hunter.reload_spotted_1", "npc.bark.hunter.reload_spotted_2"],
+          "grenade_out": ["npc.bark.hunter.grenade_out_1", "npc.bark.hunter.grenade_out_2"],
+          "danger": ["npc.bark.hunter.danger_1", "npc.bark.hunter.danger_2"],
+          "flash": ["npc.bark.hunter.flash_1", "npc.bark.hunter.flash_2"],
+          "search": ["npc.bark.hunter.search_1", "npc.bark.hunter.search_2", "npc.bark.hunter.search_3"],
+          "hit": ["npc.bark.hunter.hit_1", "npc.bark.hunter.hit_2", "npc.bark.hunter.hit_3"],
+          "retreat": ["npc.bark.hunter.retreat_1", "npc.bark.hunter.retreat_2", "npc.bark.hunter.retreat_3"]
+        }
+      }
+    }
+  }
+}

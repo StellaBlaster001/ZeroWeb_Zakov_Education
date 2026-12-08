@@ -1,0 +1,59 @@
+{
+	"data" : {
+		"a9x18" : {
+			"name" : "00598_ammo.caliber.9x18"
+		},
+		"a9x19" : {
+			"name" : "00599_ammo.caliber.9x19"
+		},
+		"a57x28" : {
+			"name" : "00600_ammo.caliber.5_7x28"
+		},
+		"a45" : {
+			"name" : "03766_ammo.caliber.45"
+		},
+		"a762x25"  : {
+			"name" : "00602_ammo.caliber.7_62x25"
+		},
+		"a357magnum" : {
+			"name" : "00603_ammo.caliber.357_magnum"
+		},
+		"a762x51" : {
+			"name" : "00604_ammo.caliber.7_62x51"
+		},
+		"a762x54r" : {
+			"name" : "00605_ammo.caliber.7_62x54r"
+		},
+		"a545x39"  : {
+			"name" : "00606_ammo.caliber.5_45x39"
+		},
+		"a762x39"  : {
+			"name" : "00607_ammo.caliber.7_62x39"
+		},
+		"a556x45"  : {
+			"name" : "00608_ammo.caliber.5_56x45"
+		},
+		"a127x55" : {
+			"name" : "00609_ammo.caliber.12_7x55"
+		},
+		"a12x70" : {
+			"name" : "00610_ammo.caliber.12x70"
+		},
+		"a9x39" : {
+			"name" : "00611_ammo.caliber.9x39"
+		},
+		"a50bmg" : {
+			"name" : ".50 BMG"
+		},
+		"not_ammo" : {
+			"name" : ""
+		}
+	},
+	"metadata" : {
+		"author" : "Luca",
+		"description" : "Base gamedata for ZERO Sievert",
+		"project" : "ZERO Sievert"
+	},
+	"usage" : "caliber",
+	"version" : 0
+}

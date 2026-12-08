@@ -1,0 +1,410 @@
+{
+    "version": 0,
+    "usage": "roaming",
+    "data": {
+        "continuous_roaming": {
+            "_comment": "Tuning for roaming NPC groups. Read by scripts/ai_roaming at the start of every raid. Fields starting with _ are notes and are ignored.",
+
+            "_rest": "Seconds a group stands still after reaching its destination, before it chooses the next one. 0 = no rest: the group keeps moving (members that arrive first still wait for the others, see straggler_wait_seconds).",
+            "rest_seconds_min": 0,
+            "rest_seconds_max": 0,
+
+            "_trip": "Straight-line distance in pixels between a group and its next destination. The maximum keeps one path search short (about 2 ms on City).",
+            "trip_distance_min_px": 800,
+            "trip_distance_max_px": 6000,
+
+            "_border": "Destinations are never chosen closer than this to the edge of the map.",
+            "map_border_margin_px": 320,
+
+            "_offscreen_speed": "Offscreen NPCs travel at their own patrol speed multiplied by this. 1 = same speed as on camera. Lower it if raids get too busy.",
+            "offscreen_speed_multiplier": 1,
+
+            "_straggler": "When some members have arrived, the group waits this many seconds for the others before moving on without waiting.",
+            "straggler_wait_seconds": 60,
+
+            "_search": "How many random cells are tried for one destination, and how many unreachable destinations in a row before the group stands still for failed_destination_wait_seconds.",
+            "destination_tries": 30,
+            "failed_destination_limit": 3,
+            "failed_destination_wait_seconds": 15,
+
+            "_offscreen_fights": "Fights between NPCs the player cannot see. A roaming NPC fights its nearest enemy within the range. Each check has this chance of becoming a fight with one death; after a check both NPCs wait the interval before fighting again. Lower the chance or raise the interval if too many NPCs die offscreen.",
+            "offscreen_fight_range_px": 120,
+            "offscreen_fight_chance_percent": 50,
+            "offscreen_fight_interval_seconds": 8,
+            "_offscreen_fight_power": "A fight has one loser. With equal power it is 50/50. The exponent decides how much a difference in power matters: 1 = the weaker NPC's chance falls in step with the difference (half the power, half the chance), 0 = always 50/50, 3 or more = the stronger NPC nearly always wins.",
+            "offscreen_fight_power_exponent": 1,
+
+            "_templates": "Groups that walk their first route from map generation and then stay where they are.",
+            "templates_that_do_not_keep_roaming": ["boss_arman", "boss_phantom"],
+
+            "_noise": "Unsilenced shots create a noise spot. Groups of the listed templates (the Hunters) within hearing range may walk to it. Shots closer than the merge distance belong to one spot; a spot is forgotten after its lifetime without new shots; at most noise_spot_limit spots are remembered.",
+            "templates_that_react_to_noise": ["loner_1", "loner_2"],
+            "noise_merge_distance_px": 250,
+            "noise_spot_limit": 8,
+            "noise_spot_lifetime_seconds": 90,
+            "_noise_difficulty": "noise_hearing_range_px and noise_max_active_responders are replaced at the start of every raid by the difficulty settings Hunter hearing range and Hunter groups joining fights (the values here are their defaults). A mod patch that sets them is laid over the difficulty settings and still decides. The difficulty setting Hunters join fights switches noise responses off completely.",
+            "noise_hearing_range_px": 750,
+
+            "_noise_response": "A group decides once per spot, with this chance. After responding it ignores noise for the cooldown. No more than noise_responders_per_spot groups go to the same spot, and no more than noise_max_active_responders groups are on their way to any noise at the same time across the map (0 = no limit). A group sent to noise counts until it arrives, or regroups after a fight on the way.",
+            "noise_response_chance_percent": 50,
+            "noise_response_cooldown_seconds": 120,
+            "noise_responders_per_spot": 2,
+            "_noise_area": "One fight makes many spots: every shooter more than noise_merge_distance_px from an existing spot opens its own. Groups sent to any spot within noise_area_radius_px in the last noise_area_memory_seconds count against noise_responders_per_spot too, alive or dead, so killing the first Hunters does not call new ones to the same fight (Giuseppe, 16 Nov).",
+            "noise_area_radius_px": 600,
+            "noise_area_memory_seconds": 180,
+            "noise_max_active_responders": 2,
+
+            "_noise_motives": "Each Hunter group gets one motive for the raid, with these chances. aggressive: goes to the spot while shots were fired in the last noise_active_seconds. patient: same moment, but stops noise_patient_distance_px away and watches for noise_patient_wait_seconds. scavenger: goes only after the spot has been quiet for noise_scavenger_quiet_seconds. uninterested: never walks to gunfire (it still fights what it sees or hears up close). Uninterested 50 (Giuseppe, 16 Nov: half the Hunters should not converge on a fight); the other three keep their old proportions (were 40 / 35 / 25).",
+            "noise_motive_weights": {"aggressive": 20, "patient": 18, "scavenger": 12, "uninterested": 50},
+            "noise_active_seconds": 20,
+            "noise_patient_distance_px": 450,
+            "noise_patient_wait_seconds": 40,
+            "noise_patient_distance_spread_percent": 20,
+            "_noise_arrival": "A patient group stops noise_patient_distance_px from the spot, give or take noise_patient_distance_spread_percent. Every other group walks to within noise_arrival_radius_px of the spot.",
+            "noise_arrival_radius_px": 96,
+            "noise_scavenger_quiet_seconds": 30,
+
+            "_noise_speed": "A group walking to a noise spot moves at its alerted (combat) speed multiplied by this, instead of its patrol speed. On arrival it is back to patrol speed.",
+            "noise_travel_speed_multiplier": 1,
+
+            "_after_combat": "When no member has had an enemy contact for regroup_after_combat_seconds the fight is over: the survivors gather, and a member at or below departure_health_percent of its full health walks to the nearest extraction point and leaves the map (no body, no loot). If it has not arrived after departure_timeout_seconds it leaves anyway once the player cannot see it.",
+            "regroup_after_combat_seconds": 8,
+            "departure_health_percent": 30,
+            "departure_timeout_seconds": 240,
+
+            "_body_claims": "A roaming NPC owns the body of a human it killed and walks to it to loot it, if its faction loots its kills (loot.loots_kills: Bandits and Hunters). Otherwise, if the dead NPC's faction takes back its own dead (loot.recovers_own_dead: Green Army and Crimson Corporation), the nearest comrade within own_dead_recovery_radius_px owns the body instead, and one is looked for again when the owner of a body dies with nobody to take over. If the player is within claim_player_distance_px of the body, the owner first comes up, points its gun and says its warning for claim_warning_seconds, then loots anyway with the player still there (once per body). The player's first interact press on the body is answered with the warning line at once, also while the owner is looting; the line is not repeated sooner than claim_warning_repeat_seconds. Looting lasts at least claim_loot_seconds and the looting line is said once; once started it is finished even if the player comes back (only a fight interrupts it). A claim that is not finished after claim_lifetime_seconds is dropped.",
+            "claim_player_distance_px": 64,
+            "claim_loot_seconds": 4,
+            "claim_warning_repeat_seconds": 4,
+            "claim_warning_seconds": 3,
+            "claim_lifetime_seconds": 180,
+            "_claim_distances": "While warning the player, the owner walks up when it is farther than claim_approach_distance_px, stops between claim_stand_distance_min_px and claim_stand_distance_max_px from the player, and points its gun and speaks when within claim_aim_distance_px. To loot, it must be within claim_loot_reach_px of the body.",
+            "claim_approach_distance_px": 64,
+            "claim_stand_distance_min_px": 24,
+            "claim_stand_distance_max_px": 48,
+            "claim_aim_distance_px": 140,
+            "claim_loot_reach_px": 28,
+
+            "_scavengers": "A Hunter group with the scavenger motive that arrives at a noise spot claims the human bodies within scavenger_body_radius_px that nobody owns and nobody has looted, if they were dropped in the last scavenger_body_lifetime_seconds. At most recent_body_limit bodies are remembered.",
+            "scavenger_body_radius_px": 300,
+            "scavenger_body_lifetime_seconds": 240,
+            "recent_body_limit": 24,
+
+            "_camp_owners": "A camp NPC (not in a roaming group) owns its kills too. If it dies, a living comrade of the same faction within static_heir_radius_px of the body takes over.",
+            "static_heir_radius_px": 250,
+            "own_dead_recovery_radius_px": 400,
+            "_loot": "What an owner takes from a body it claimed (scripts/ai_loot). seconds_*: the first item is taken seconds_first_item after reaching the body, the next ones seconds_per_item apart, a long list squeezed into seconds_max. budget_by_tier: how many loose items (not weapon, armor, backpack, nor an attachment stripped off a weapon left in the body: those are always taken when wanted) an NPC of each tier carries at most, times the NPC loot amount difficulty slider. budget_bonus: added to that tier budget before the slider; set per faction (Hunters, the Loners faction, and scavenger trips get +5; they also carry spare_equipment_max 2). For Loners and scavenger the Hunter extra loot difficulty slider replaces it. spare_equipment_max: spare weapons, armors and backpacks carried at most, each. The Spare equipment carried difficulty slider replaces the default; a faction keeps its difference from the default (Loners and scavenger: one more). The Take ... toggles of the NPC Looting difficulty page remove their categories from every priority list. max_item_weight: a loose item heavier than this is left. overlook_chance_by_tier: percent chance to miss each item. heal_below_hp_percent: a wounded owner below this share of its health uses one medkit from the body. never_categories / never_item_prefixes: never taken (quest items never are). priority: wanted categories, best first; a category missing here is left. take_other_calibers: ammunition that does not fit the owner's weapon. loots_kills: the NPC loots the bodies of the people it kills, in unseen fights too, and on a scavenging trip the bodies it finds (only Bandits, Loners and scavenger). recovers_own_dead: the NPC takes back the gear of its own faction's dead (Green Army, Crimson Corporation). A faction with neither loots nothing (Watcher); the winner of an unseen fight that does not loot its kills leaves the body as it was. factions: overrides by faction name, plus scavenger for a Hunter group on a scavenging trip; each may repeat any of priority, never_categories, never_item_prefixes, take_other_calibers, loots_kills, recovers_own_dead, max_item_weight, spare_equipment_max, budget_bonus.",
+            "loot": {
+                "seconds_first_item": 1.5,
+                "seconds_per_item": 0.4,
+                "seconds_max": 8,
+                "budget_by_tier": {"rookie": 6, "intermediate": 8, "skilled": 10, "expert": 12, "veteran": 14, "master": 16},
+                "budget_default": 10,
+                "spare_equipment_max": 1,
+                "max_item_weight": 6,
+                "overlook_chance_by_tier": {"rookie": 15, "intermediate": 10, "skilled": 6, "expert": 3, "veteran": 1, "master": 0},
+                "heal_below_hp_percent": 60,
+                "never_categories": ["key", "documents", "upgrade_base_kit", "base_storage_use"],
+                "never_item_prefixes": ["quest"],
+                "priority": ["weapon", "armor", "backpack", "medication", "injector", "ammo", "grenade", "w_mod", "repair_weapon", "repair_armor", "barter", "headset", "cassette", "container", "consumable"],
+                "take_other_calibers": false,
+                "loots_kills": false,
+                "recovers_own_dead": false,
+                "factions": {
+                    "Bandits": {"loots_kills": true, "take_other_calibers": true},
+                    "Green Army": {"recovers_own_dead": true, "priority": ["weapon", "armor", "backpack", "ammo", "grenade", "w_mod", "medication", "injector", "repair_weapon", "repair_armor", "headset"]},
+                    "Crimson Corporation": {"recovers_own_dead": true, "priority": ["weapon", "armor", "backpack", "injector", "medication", "w_mod", "ammo", "grenade", "repair_weapon", "repair_armor", "headset"]},
+                    "Watcher": {"priority": ["weapon", "armor", "backpack", "injector", "medication", "ammo", "w_mod", "grenade", "barter", "cassette", "container"]},
+                    "Loners": {"loots_kills": true, "budget_bonus": 5, "spare_equipment_max": 2, "priority": ["weapon", "armor", "backpack", "medication", "injector", "ammo", "repair_weapon", "repair_armor", "w_mod", "grenade", "barter", "container", "headset"]},
+                    "scavenger": {"loots_kills": true, "budget_bonus": 5, "spare_equipment_max": 2, "take_other_calibers": true, "priority": ["weapon", "armor", "backpack", "medication", "injector", "ammo", "grenade", "w_mod", "repair_weapon", "repair_armor", "barter", "headset", "cassette", "container", "consumable"]}
+                }
+            }
+        },
+
+        "spawning": {
+            "_comment": "Which roaming groups a raid starts with. Used when continuous roaming is switched on; otherwise the old arrays in obj_controller Create are used.",
+            "_templates": "A template is one kind of group. object = the NPC object (a mod uses npc_id = the ID of an NPC made with NpcCreate or NpcCopy instead), members = how many NPCs, unique = at most one per raid, requires_quests_complete = the group cannot spawn until all these quests are complete. can_arrive = false: the group is only placed at the start of the raid and never arrives later (unique groups never arrive either).",
+            "templates": {
+                "green_army_1": {
+                    "object": "obj_green_army_soldier1",
+                    "members": 3
+                },
+                "crimson_1": {
+                    "object": "obj_crimson_soldier",
+                    "members": 3,
+                    "requires_quests_complete": [
+                        "new_arrivals"
+                    ]
+                },
+                "loner_1": {
+                    "object": "obj_loner_enemy",
+                    "members": 1
+                },
+                "loner_2": {
+                    "object": "obj_loner_enemy2",
+                    "members": 1
+                },
+                "bandit_1": {
+                    "object": "obj_enemy_human_bandit_novice",
+                    "members": 3
+                },
+                "wolf_1": {
+                    "object": "obj_enemy_wolf_brown",
+                    "members": 5,
+                    "can_arrive": false
+                },
+                "boar_1": {
+                    "object": "obj_enemy_boar",
+                    "members": 2,
+                    "can_arrive": false
+                },
+                "ghoul_1": {
+                    "object": "obj_enemy_ghoul",
+                    "members": 3,
+                    "can_arrive": false
+                },
+                "watcher_1": {
+                    "object": "obj_watcher_general",
+                    "members": 3,
+                    "requires_quests_complete": [
+                        "gate_sewer",
+                        "the_crystal"
+                    ]
+                },
+                "boss_arman": {
+                    "object": "obj_boss_arman",
+                    "members": 1,
+                    "unique": true
+                },
+                "boss_phantom": {
+                    "object": "obj_boss_phantom",
+                    "members": 1,
+                    "unique": true
+                }
+            },
+            "_counts": "How many groups a Normal raid starts with. A map can set its own initial_groups / initial_groups_during_war.",
+            "initial_groups": 12,
+            "initial_groups_during_war": 20,
+            "_maps": "weights = how likely each template is on that map (relative numbers; a template that is not listed cannot spawn). forced_first_group = always present. A map that is not listed gets no roaming groups.",
+            "maps": {
+                "prologue": {
+                    "_note": "No roaming groups on this map.",
+                    "initial_groups": 0,
+                    "initial_groups_during_war": 0,
+                    "weights": {}
+                },
+                "forest": {
+                    "weights": {
+                        "green_army_1": 3,
+                        "crimson_1": 3,
+                        "loner_1": 6,
+                        "loner_2": 1,
+                        "bandit_1": 2,
+                        "wolf_1": 1,
+                        "boar_1": 1,
+                        "ghoul_1": 1,
+                        "watcher_1": 1
+                    }
+                },
+                "makeshift_camp": {
+                    "weights": {
+                        "green_army_1": 3,
+                        "crimson_1": 3,
+                        "loner_1": 4,
+                        "loner_2": 2,
+                        "bandit_1": 1,
+                        "watcher_1": 1,
+                        "boss_arman": 1
+                    },
+                    "forced_first_group": "boss_arman"
+                },
+                "industrial_area": {
+                    "weights": {
+                        "green_army_1": 3,
+                        "crimson_1": 3,
+                        "loner_1": 2,
+                        "loner_2": 4,
+                        "bandit_1": 1,
+                        "watcher_1": 2
+                    }
+                },
+                "swamp": {
+                    "weights": {
+                        "green_army_1": 2,
+                        "crimson_1": 2,
+                        "loner_2": 6,
+                        "bandit_1": 1,
+                        "ghoul_1": 4,
+                        "watcher_1": 3,
+                        "boss_phantom": 1
+                    },
+                    "forced_first_group": "boss_phantom"
+                },
+                "mall": {
+                    "weights": {
+                        "green_army_1": 2,
+                        "crimson_1": 2,
+                        "loner_1": 1,
+                        "loner_2": 4,
+                        "bandit_1": 1,
+                        "watcher_1": 5
+                    }
+                },
+                "city": {
+                    "_note": "City keeps its normal count during the war quests.",
+                    "initial_groups_during_war": 12,
+                    "weights": {
+                        "green_army_1": 2,
+                        "crimson_1": 2,
+                        "loner_1": 4,
+                        "bandit_1": 1,
+                        "watcher_1": 5
+                    }
+                },
+                "npp": {
+                    "_note": "No roaming groups on this map.",
+                    "initial_groups": 0,
+                    "initial_groups_during_war": 0,
+                    "weights": {
+                        "watcher_1": 10
+                    }
+                }
+            },
+            "_war_quests": "While one of these quests is active its weights replace the map's weights, the war group count is used, and no preset or raid character is drawn. Quest locks on templates still apply.",
+            "war_quests": {
+                "the_war_cc": {
+                    "weights": {
+                        "crimson_1": 15,
+                        "green_army_1": 22
+                    }
+                },
+                "the_war_ga": {
+                    "weights": {
+                        "crimson_1": 22,
+                        "green_army_1": 15
+                    }
+                }
+            },
+            "_population_presets": "One preset is drawn per raid with the chances in preset_weights. initial_groups_percent scales the map's normal group count. arrivals: total_groups = how many groups may arrive during the raid, interval_seconds = time between arrivals, max_living_groups = no arrival while this many groups are alive. A map can have its own preset_weights.",
+            "population_presets": {
+                "silent": {
+                    "initial_groups_percent": 30,
+                    "arrivals": {
+                        "total_groups": 2,
+                        "interval_seconds_min": 240,
+                        "interval_seconds_max": 420,
+                        "max_living_groups": 6
+                    }
+                },
+                "normal": {
+                    "initial_groups_percent": 100,
+                    "arrivals": {
+                        "total_groups": 6,
+                        "interval_seconds_min": 150,
+                        "interval_seconds_max": 300,
+                        "max_living_groups": 14
+                    }
+                },
+                "crowded": {
+                    "initial_groups_percent": 150,
+                    "arrivals": {
+                        "total_groups": 10,
+                        "interval_seconds_min": 90,
+                        "interval_seconds_max": 200,
+                        "max_living_groups": 20
+                    }
+                }
+            },
+            "preset_weights": {
+                "silent": 20,
+                "normal": 60,
+                "crowded": 20
+            },
+            "_arrival_rhythms": "One rhythm is drawn per raid. steady: one group per interval. clustered: after an interval (multiplied by interval_multiplier) a cluster of several groups arrives, cluster_gap_seconds apart. The total number of arrivals is the same either way.",
+            "arrival_rhythms": {
+                "steady": {},
+                "clustered": {
+                    "cluster_size_min": 2,
+                    "cluster_size_max": 3,
+                    "cluster_gap_seconds": 20,
+                    "interval_multiplier": 2.5
+                }
+            },
+            "arrival_rhythm_weights": {
+                "steady": 60,
+                "clustered": 40
+            },
+            "_arrival_placement": "A new group appears on a free cell within edge_band_px of the map edge and at least min_player_distance_px from the player. If no cell is found, or the map is full, it is tried again after retry_seconds.",
+            "arrival_placement": {
+                "edge_band_px": 480,
+                "min_player_distance_px": 1000,
+                "position_tries": 40,
+                "retry_seconds": 30
+            },
+            "_raid_characters": "One character is drawn per raid with the chances in character_weights. weight_multipliers / pairs / candidates multiply template weights, so they can never bring in a template whose weight is 0 or that is locked by a quest; if that makes the character impossible on the map the raid is standard. initial_groups_multiplier scales the starting group count. arrivals changes the timing of arrivals: first_delay_seconds = when the first group arrives, interval_multiplier = shorter (below 1) or longer gaps, total_multiplier = more or fewer groups over the raid. A map can have its own character_weights.",
+            "raid_characters": {
+                "standard": {},
+                "hunter_territory": {
+                    "_note": "The Hunters are the two loner templates.",
+                    "weight_multipliers": {
+                        "loner_1": 3,
+                        "loner_2": 3
+                    }
+                },
+                "faction_clash": {
+                    "_note": "One pair whose two templates can both spawn on the map is chosen; both get the multiplier.",
+                    "pairs": [
+                        [
+                            "green_army_1",
+                            "crimson_1"
+                        ]
+                    ],
+                    "pair_weight_multiplier": 4
+                },
+                "faction_dominance": {
+                    "_note": "One candidate that can spawn on the map is chosen (by its map weight) and gets the multiplier.",
+                    "candidates": [
+                        "green_army_1",
+                        "crimson_1",
+                        "bandit_1",
+                        "watcher_1"
+                    ],
+                    "dominant_weight_multiplier": 6
+                },
+                "early_rush": {
+                    "_note": "The raid's arrivals come quickly from the start, then it goes quiet.",
+                    "arrivals": {
+                        "first_delay_seconds": 30,
+                        "interval_multiplier": 0.3
+                    }
+                },
+                "late_traffic": {
+                    "_note": "Fewer groups at the start and nothing arrives for a while; later more groups arrive, close together.",
+                    "initial_groups_multiplier": 0.6,
+                    "arrivals": {
+                        "first_delay_seconds": 480,
+                        "interval_multiplier": 0.4,
+                        "total_multiplier": 1.5
+                    }
+                },
+                "wildlife_surge": {
+                    "_note": "Many more wolves, boars and ghouls where the map has them. They are placed at the start; wildlife never arrives later.",
+                    "weight_multipliers": {
+                        "wolf_1": 5,
+                        "boar_1": 5,
+                        "ghoul_1": 5
+                    }
+                }
+            },
+            "character_weights": {
+                "standard": 40,
+                "hunter_territory": 12,
+                "faction_clash": 12,
+                "faction_dominance": 12,
+                "early_rush": 8,
+                "late_traffic": 8,
+                "wildlife_surge": 8
+            }
+        }
+    }
+}

@@ -1,0 +1,230 @@
+{
+	"data" : {
+		"grenade_f1" : {
+			"basic" : {
+				"category" : "grenade",
+				"description" : "",
+				"name" : "T-1 Grenade",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_grenade_f1_game",
+				"sprite_inv" : "s_item_grenade_f1",
+				"stack_max" : 4,
+				"value" : 8000,
+				"weight" : 0.6
+			},
+			"consumable" : {
+				"sound" : "snd_medikit_1"
+			},
+			"grenade" : {
+				"animation" : "s_arms_grenade_f1",
+				"throw_min" : 48,
+				"throw_max" : 210,
+				"fuse_time" : 210,
+				"throw_type" : "GRENADE_throw_bounce",
+				"damage_max" : 150,
+				"damage_min" : 50,
+				"detonation_type" : "GRENADE_detonation_explosion",
+				"detonation_duration" : 0,
+				"radius_max_damage" : 32,
+				"radius_min_damage" : 52,
+			}
+		},
+		"grenade_rgd5" : {
+			"basic" : {
+				"category" : "grenade",
+				"description" : "",
+				"name" : "RDG-5 Grenade",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_grenade_rgd5_game",
+				"sprite_inv" : "s_item_grenade_rgd5",
+				"stack_max" : 4,
+				"value" : 4000,
+				"weight" : 0.6
+			},
+			"consumable" : {
+				"sound" : "snd_medikit_1"
+			},
+			"grenade" : {
+				"animation" : "s_arms_grenade_rgd",
+				"throw_min" : 48,
+				"throw_max" : 210,
+				"fuse_time" : 210,
+				"throw_type" : "GRENADE_throw_bounce",
+				"damage_max" : 150,
+				"damage_min" : 50,
+				"detonation_type" : "GRENADE_detonation_explosion",
+				"detonation_duration" : 0,
+				"radius_max_damage" : 18,
+				"radius_min_damage" : 36,
+			}
+		},
+		"grenade_flash" : {
+			"basic" : {
+				"category" : "grenade",
+				"description" : "",
+				"name" : "Flashbang grenade",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_grenade_flash_game",
+				"sprite_inv" : "s_item_grenade_flash",
+				"stack_max" : 4,
+				"value" : 7000,
+				"weight" : 0.6
+			},
+			"consumable" : {
+				"sound" : "snd_medikit_1"
+			},
+			"grenade" : {
+				"animation" : "s_arms_grenade_flash",
+				"throw_min" : 48,
+				"throw_max" : 210,
+				"fuse_time" : 90,
+				"throw_type" : "GRENADE_throw_bounce",
+				"damage_max" : 0,
+				"damage_min" : 0,
+				"detonation_type" : "GRENADE_detonation_flash",
+				"detonation_duration" : 0,
+				"radius_max_damage" : 24,
+				"radius_min_damage" : 48,
+			}
+		},
+		"grenade_mine_pmn" : {
+			"basic" : {
+				"category" : "grenade",
+				"description" : "",
+				"name" : "PMN land mine",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_grenade_mine_pmn_game",
+				"sprite_inv" : "s_item_grenade_mine_pmn",
+				"stack_max" : 4,
+				"value" : 4000,
+				"weight" : 0.5
+			},
+			"consumable" : {
+				"sound" : "snd_medikit_1"
+			},
+			"grenade" : {
+				"animation" : "s_arms_grenade_mine_pmn",
+				"throw_min" : 0,
+				"throw_max" : 0,
+				"fuse_time" : 120,
+				"throw_type" : "GRENADE_throw_no_move",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"damage_max" : 250,
+				"damage_min" : 200,
+				"detonation_type" : "GRENADE_detonation_explosion",
+				"detonation_duration" : 0,
+				"radius_max_damage" : 24,
+				"radius_min_damage" : 48,
+			}
+		},
+		"grenade_rgn" : {
+			"basic" : {
+				"category" : "grenade",
+				"description" : "",
+				"name" : "SGN Grenade",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_grenade_rgn_game",
+				"sprite_inv" : "s_item_grenade_rgn",
+				"stack_max" : 4,
+				"value" : 20000,
+				"weight" : 0.6
+			},
+			"consumable" : {
+				"sound" : "snd_medikit_1"
+			},
+			"grenade" : {
+				"animation" : "s_arms_grenade_rgn",
+				"throw_min" : 48,
+				"throw_max" : 210,
+				"fuse_time" : 210,
+				"throw_type" : "GRENADE_throw_no_bounce",
+				"damage_max" : 100,
+				"damage_min" : 50,
+				"detonation_type" : "GRENADE_detonation_explosion",
+				"detonation_duration" : 0,
+				"radius_max_damage" : 16,
+				"radius_min_damage" : 28,
+			}
+		},
+		"grenade_christmas" : {
+			"basic" : {
+				"category" : "grenade",
+				"description" : "",
+				"name" : "Christmas Grenade",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_grenade_christmas_game",
+				"sprite_inv" : "s_item_grenade_christmas",
+				"stack_max" : 4,
+				"value" : 0,
+				"weight" : 0.25
+			},
+			"consumable" : {
+				"sound" : "snd_medikit_1"
+			},
+			"grenade" : {
+				"animation" : "s_arms_grenade_christmas",
+				"throw_min" : 48,
+				"throw_max" : 210,
+				"fuse_time" : 210,
+				"throw_type" : "GRENADE_throw_no_bounce",
+				"damage_max" : 400,
+				"damage_min" : 300,
+				"detonation_type" : "GRENADE_detonation_explosion",
+				"detonation_duration" : 0,
+				"radius_max_damage" : 32,
+				"radius_min_damage" : 48,
+			}
+		},
+		"grenade_chemical" : {
+			"basic" : {
+				"category" : "grenade",
+				"description" : "",
+				"name" : "Chemical Grenade",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_grenade_chemical_game",
+				"sprite_inv" : "s_item_grenade_chemical",
+				"stack_max" : 4,
+				"value" : 2500,
+				"weight" : 0.25
+			},
+			"consumable" : {
+				"sound" : "snd_medikit_1"
+			},
+			"grenade" : {
+				"animation" : "s_arms_grenade_chemical",
+				"throw_min" : 16,
+				"throw_max" : 210,
+				"fuse_time" : 210,
+				"throw_type" : "GRENADE_throw_no_bounce",
+				"damage_max" : 5,
+				"damage_min" : 4,
+				"detonation_type" : "GRENADE_detonation_explosion",
+				"detonation_duration" : 0,
+				"radius_max_damage" : 48,
+				"radius_min_damage" : 64,
+			}
+		}
+	},
+	"metadata" : {
+		"author" : "Luca",
+		"description" : "Base gamedata for ZERO Sievert",
+		"project" : "ZERO Sievert"
+	},
+	"usage" : "item",
+	"version" : 0
+}

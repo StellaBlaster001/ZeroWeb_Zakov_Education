@@ -1,0 +1,371 @@
+{
+  "data": {
+    "cassette_main_menu_1": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Hunters Guitar track",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "main_menu_1"
+      }
+    },
+    "cassette_main_menu_2": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Zero Sievert OST",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "main_menu_2"
+      }
+    },
+    "cassette_igor_appletree": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Apple Tree",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "igor_appletree"
+      }
+    },
+    "cassette_igor_lovelyday": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Lovely Day",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "igor_lovelyday"
+      }
+    },
+    "cassette_igor_mondayblues": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Monday Blues",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "igor_mondayblues"
+      }
+    },
+    "cassette_igor_theclassic": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - The Classic",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "igor_theclassic"
+      }
+    },
+    "cassette_igor_thesecret": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - The Secret",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "igor_thesecret"
+      }
+    },
+    "cassette_igor_windowglance": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Window Glance",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "igor_windowglance"
+      }
+    },
+    "cassette_kyle_campfire_guitar": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - My Home, The Zone",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "kyle_campfire_guitar"
+      }
+    },
+    "cassette_mrjunk_funkyjunk": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Funky Junk",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "mrjunk_funkyjunk"
+      }
+    },
+    "cassette_theloners_colours": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Colours",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_colours"
+      }
+    },
+    "cassette_theloners_countryroads": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Country Roads",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_countryroads"
+      }
+    },
+    "cassette_theloners_fireplacefolk": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Fireplace Folk",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_fireplacefolk"
+      }
+    },
+    "cassette_theloners_forestwalk": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Forest Walk",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_forestwalk"
+      }
+    },
+    "cassette_theloners_guitardance": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Guitar Dance",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_guitardance"
+      }
+    },
+    "cassette_theloners_lazysunday": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Lazy Sunday",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_lazysunday"
+      }
+    },
+    "cassette_theloners_mellowmorning": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Mellow Morning",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_mellowmorning"
+      }
+    },
+    "cassette_theloners_oldfriend": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Old Friend",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_oldfriend"
+      }
+    },
+    "cassette_theloners_springtime": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Spring Time",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_springtime"
+      }
+    },
+    "cassette_theloners_trainstation": {
+      "basic": {
+        "category": "cassette",
+        "description": "",
+        "name": "Cassette - Train Station",
+        "quest_item": false,
+        "can_be_sold": true,
+        "scrap": "none",
+        "sprite_ingame": "s_item_cassette",
+        "sprite_inv": "s_item_cassette",
+        "stack_max": 1,
+        "value": 2000,
+        "weight": 0.05
+      },
+      "cassette": {
+        "radio_track_id": "theloners_trainstation"
+      }
+    }
+  },
+  "metadata": {
+    "author": "Luca",
+    "description": "Base gamedata for ZERO Sievert",
+    "project": "ZERO Sievert"
+  },
+  "usage": "item",
+  "version": 0
+}

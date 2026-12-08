@@ -1,0 +1,3341 @@
+{
+	"data" : {
+		"acqua_ossigenata" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "hydrogen peroxide",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "med",
+				"sprite_ingame" : "s_item_acqua_ossigenata",
+				"sprite_inv" : "s_item_acqua_ossigenata",
+				"stack_max" : 1,
+				"value" : 700,
+				"weight" : 0.4
+			}
+		},
+		"alchool" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "alcohol",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_alchool",
+				"sprite_inv" : "s_item_alchool",
+				"stack_max" : 1,
+				"value" : 350,
+				"weight" : 0.7
+			}
+		},
+		"battery" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "AAA battery",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_battery",
+				"sprite_inv" : "s_item_battery",
+				"stack_max" : 4,
+				"value" : 220,
+				"weight" : 0.05
+			}
+		},
+		"blink_artiglio" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "blink's claw",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_blink_artiglio",
+				"sprite_inv" : "s_item_blink_artiglio",
+				"stack_max" : 1,
+				"value" : 1300,
+				"weight" : 0.1
+			}
+		},
+		"boar_fang" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "boar tusk",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_devourer_tooth",
+				"sprite_inv" : "s_item_devourer_tooth",
+				"stack_max" : 1,
+				"value" : 750,
+				"weight" : 0.3
+			}
+		},
+		"boar_pelt" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Boar pelt",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_boar_pelt",
+				"sprite_inv" : "s_item_boar_pelt",
+				"stack_max" : 1,
+				"value" : 700,
+				"weight" : 0.35
+			}
+		},
+		"bolt_cutter" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Bolt cutter",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_bolt_cutter",
+				"sprite_inv" : "s_item_bolt_cutter",
+				"stack_max" : 1,
+				"value" : 150,
+				"weight" : 0.2
+			}
+		},
+		"bracelet_gold" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Golden Bracelet",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_bracelet_gold",
+				"sprite_inv" : "s_item_bracelet_gold",
+				"stack_max" : 1,
+				"value" : 7500,
+				"weight" : 0.3
+			}
+		},
+		"bracelet_silver" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Silver Bracelet",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_bracelet_silver",
+				"sprite_inv" : "s_item_bracelet_silver",
+				"stack_max" : 1,
+				"value" : 3200,
+				"weight" : 0.1
+			}
+		},
+		"bulb" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Bulb",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_bulb",
+				"sprite_inv" : "s_item_bulb",
+				"stack_max" : 1,
+				"value" : 180,
+				"weight" : 0.1
+			}
+		},
+		"camera_crimson_quest" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "CCTV camera",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_camera_crimson_quest",
+				"sprite_inv" : "s_item_camera_crimson_quest",
+				"stack_max" : 1,
+				"value" : 4000,
+				"weight" : 0.2
+			}
+		},
+		"car_battery" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "car battery",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_car_battery",
+				"sprite_inv" : "s_item_car_battery",
+				"stack_max" : 1,
+				"value" : 7500,
+				"weight" : 4
+			}
+		},
+		"carbone" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "charcoal",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_carbone",
+				"sprite_inv" : "s_item_carbone",
+				"stack_max" : 10,
+				"value" : 40,
+				"weight" : 0.2
+			}
+		},
+		"coffee" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Coffee",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_coffee",
+				"sprite_inv" : "s_item_coffee",
+				"stack_max" : 1,
+				"value" : 1500,
+				"weight" : 0.5
+			}
+		},
+		"copper_wire" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Copper wire",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_copper_wire",
+				"sprite_inv" : "s_item_copper_wire",
+				"stack_max" : 1,
+				"value" : 280,
+				"weight" : 0.2
+			}
+		},
+		"cpu" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "CPU",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_cpu",
+				"sprite_inv" : "s_item_cpu",
+				"stack_max" : 1,
+				"value" : 8000,
+				"weight" : 0.1
+			}
+		},
+		"cristallo_blu" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Electric crystal",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_cristallo_blu",
+				"sprite_inv" : "s_item_cristallo_blu",
+				"stack_max" : 1,
+				"value" : 2000,
+				"weight" : 0.5
+			}
+		},
+		"cristallo_red" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "fire crystal",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_cristallo_red",
+				"sprite_inv" : "s_item_cristallo_red",
+				"stack_max" : 1,
+				"value" : 2000,
+				"weight" : 0.5
+			}
+		},
+		"cristallo_verde" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Chemical crystal",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_cristallo_verde",
+				"sprite_inv" : "s_item_cristallo_verde",
+				"stack_max" : 1,
+				"value" : 2000,
+				"weight" : 0.5
+			}
+		},
+		"cristallo_viola" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Violet crystal",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_cristallo_viola",
+				"sprite_inv" : "s_item_cristallo_viola",
+				"stack_max" : 1,
+				"value" : 5000,
+				"weight" : 0.5
+			}
+		},
+		"crucifix_gold" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Golden crucifix",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_crucifix_gold",
+				"sprite_inv" : "s_item_crucifix_gold",
+				"stack_max" : 1,
+				"value" : 3500,
+				"weight" : 2
+			}
+		},
+		"devourer_meat" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "devourer meat",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_devourer_meat",
+				"sprite_inv" : "s_item_devourer_meat",
+				"stack_max" : 1,
+				"value" : 6000,
+				"weight" : 0.5
+			}
+		},
+		"devourer_tooth" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Big's tooth",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_boar_fang",
+				"sprite_inv" : "s_item_boar_fang",
+				"stack_max" : 1,
+				"value" : 12000,
+				"weight" : 0.3
+			}
+		},
+		"document_power_grid" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Power Grid documents",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_power_grid",
+				"sprite_inv" : "s_item_documents_power_grid",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"document_quest_lab" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lab documents",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_crystal",
+				"sprite_inv" : "s_item_documents_crystal",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"drill" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Drill",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_drill",
+				"sprite_inv" : "s_item_drill",
+				"stack_max" : 1,
+				"value" : 2000,
+				"weight" : 2
+			}
+		},
+		"dumbell" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Dumbell",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_dumbell",
+				"sprite_inv" : "s_item_dumbell",
+				"stack_max" : 1,
+				"value" : 1200,
+				"weight" : 2
+			}
+		},
+		"dutch_tape" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "duct tape",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_dutch_tape",
+				"sprite_inv" : "s_item_dutch_tape",
+				"stack_max" : 1,
+				"value" : 80,
+				"weight" : 0.1
+			}
+		},
+		"dvd_drive" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "DVD drive",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_dvd_drive",
+				"sprite_inv" : "s_item_dvd_drive",
+				"stack_max" : 1,
+				"value" : 500,
+				"weight" : 0.3
+			}
+		},
+		"electric_motor" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Electric motor",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_electric_motor",
+				"sprite_inv" : "s_item_electric_motor",
+				"stack_max" : 1,
+				"value" : 18000,
+				"weight" : 3.5
+			}
+		},
+		"engine_oil" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Engine Oil",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_motor_oil",
+				"sprite_inv" : "s_item_motor_oil",
+				"stack_max" : 1,
+				"value" : 1400,
+				"weight" : 0.7
+			}
+		},
+		"fan" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Fan",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_fan",
+				"sprite_inv" : "s_item_fan",
+				"stack_max" : 1,
+				"value" : 205,
+				"weight" : 0.1
+			}
+		},
+		"flesh_sample" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Strange flesh sample",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_flesh_sample",
+				"sprite_inv" : "s_item_flesh_sample",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 1
+			}
+		},
+		"fork" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Fork",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_fork",
+				"sprite_inv" : "s_item_fork",
+				"stack_max" : 5,
+				"value" : 50,
+				"weight" : 0.05
+			}
+		},
+		"fragrance" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Fragrance",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_fragrance",
+				"sprite_inv" : "s_item_fragrance",
+				"stack_max" : 1,
+				"value" : 10000,
+				"weight" : 0.3
+			}
+		},
+		"gameboy" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Portable console",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_gameboy",
+				"sprite_inv" : "s_item_gameboy",
+				"stack_max" : 1,
+				"value" : 25000,
+				"weight" : 0.6
+			}
+		},
+		"gamestation" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Gamestation",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_playstation",
+				"sprite_inv" : "s_item_playstation",
+				"stack_max" : 1,
+				"value" : 40000,
+				"weight" : 2.5
+			}
+		},
+		"gas_tank" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Propane tank",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_gas_tank",
+				"sprite_inv" : "s_item_gas_tank",
+				"stack_max" : 1,
+				"value" : 5000,
+				"weight" : 4
+			}
+		},
+		"ghoul_tentacles" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "ghoul's tentacle",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_ghoul_tentacles",
+				"sprite_inv" : "s_item_ghoul_tentacles",
+				"stack_max" : 1,
+				"value" : 600,
+				"weight" : 0.15
+			}
+		},
+		"gm_counter" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "gm counter",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_gm_counter",
+				"sprite_inv" : "s_item_gm_counter",
+				"stack_max" : 1,
+				"value" : 2500,
+				"weight" : 0.25
+			}
+		},
+		"gps_marker" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "GPS Marker",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_gps_marker",
+				"sprite_inv" : "s_item_gps_marker",
+				"stack_max" : 1,
+				"value" : 1000,
+				"weight" : 0.2
+			}
+		},
+		"gunpowder_blu" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Blue gunpowder",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_gunpowder_blu",
+				"sprite_inv" : "s_item_gunpowder_blu",
+				"stack_max" : 100,
+				"value" : 2.5,
+				"weight" : 0.02
+			}
+		},
+		"gunpowder_green" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Green gunpowder",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_gunpowder_green",
+				"sprite_inv" : "s_item_gunpowder_green",
+				"stack_max" : 100,
+				"value" : 5,
+				"weight" : 0.02
+			}
+		},
+		"gunpowder_orange" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Orange gunpowder",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_gunpowder_orange",
+				"sprite_inv" : "s_item_gunpowder_orange",
+				"stack_max" : 1,
+				"value" : 5,
+				"weight" : 0.02
+			}
+		},
+		"gunpowder_red" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Red gunpowder",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "ammo",
+				"sprite_ingame" : "s_item_gunpowder_red",
+				"sprite_inv" : "s_item_gunpowder_red",
+				"stack_max" : 100,
+				"value" : 10,
+				"weight" : 0.02
+			}
+		},
+		"hair_dryer" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Hair dryer",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_hair_dryer",
+				"sprite_inv" : "s_item_hair_dryer",
+				"stack_max" : 1,
+				"value" : 800,
+				"weight" : 0.6
+			}
+		},
+		"hammer" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Hammer",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_hammer",
+				"sprite_inv" : "s_item_hammer",
+				"stack_max" : 1,
+				"value" : 70,
+				"weight" : 0.35
+			}
+		},
+		"hard_disk" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Hard disk",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_hard_disk",
+				"sprite_inv" : "s_item_hard_disk",
+				"stack_max" : 1,
+				"value" : 850,
+				"weight" : 0.2
+			}
+		},
+		"hose" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Hose",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_hose",
+				"sprite_inv" : "s_item_hose",
+				"stack_max" : 1,
+				"value" : 400,
+				"weight" : 0.1
+			}
+		},
+		"injector_vuoto" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Syringe",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_injector_vuoto",
+				"sprite_inv" : "s_item_injector_vuoto",
+				"stack_max" : 4,
+				"value" : 250,
+				"weight" : 0.01
+			}
+		},
+		"key_laboratory_rovinata" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Ruined Laboratory entrance key",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_key_laboratory_rovinata",
+				"sprite_inv" : "s_item_key_laboratory_rovinata",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"knife" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Knife",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_knife",
+				"sprite_inv" : "s_item_knife",
+				"stack_max" : 5,
+				"value" : 50,
+				"weight" : 0.05
+			}
+		},
+		"letter_zs2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Researcher's Note",
+				"quest_item" : false,
+				"can_be_sold" : false,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_letter_zs2",
+				"sprite_inv" : "s_item_letter_zs2",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0
+			}
+		},
+		"lighter" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lighter",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_lighter_blue",
+				"sprite_inv" : "s_item_lighter_blue",
+				"stack_max" : 1,
+				"value" : 400,
+				"weight" : 0.05
+			}
+		},
+		"mail" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Secret mail",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_mail",
+				"sprite_inv" : "s_item_mail",
+				"stack_max" : 1,
+				"value" : 90,
+				"weight" : 0.1
+			}
+		},
+		"matches" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Matches",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_matches",
+				"sprite_inv" : "s_item_matches",
+				"stack_max" : 5,
+				"value" : 40,
+				"weight" : 0.01
+			}
+		},
+		"metal_pipe" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Metal pipe",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_metal_pipe",
+				"sprite_inv" : "s_item_metal_pipe",
+				"stack_max" : 4,
+				"value" : 60,
+				"weight" : 0.25
+			}
+		},
+		"metro" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Tape measure",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_metro",
+				"sprite_inv" : "s_item_metro",
+				"stack_max" : 1,
+				"value" : 110,
+				"weight" : 0.05
+			}
+		},
+		"military_circuit" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Military circuit",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_military_circuit",
+				"sprite_inv" : "s_item_military_circuit",
+				"stack_max" : 1,
+				"value" : 9000,
+				"weight" : 0.1
+			}
+		},
+		"multi_plug" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Multi-plug",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_multi_plug",
+				"sprite_inv" : "s_item_multi_plug",
+				"stack_max" : 1,
+				"value" : 250,
+				"weight" : 0.2
+			}
+		},
+		"nail" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Nail",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_nail",
+				"sprite_inv" : "s_item_nail",
+				"stack_max" : 25,
+				"value" : 20,
+				"weight" : 0.04
+			}
+		},
+		"natale_luci_kit" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "Use this item to build lights",
+				"name" : "Lights kit",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_natale_luci_kit",
+				"sprite_inv" : "s_item_natale_luci_kit",
+				"stack_max" : 1,
+				"value" : 10,
+				"weight" : 5
+			}
+		},
+		"necklace_gold" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Golden Necklace",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_necklace_gold",
+				"sprite_inv" : "s_item_necklace_gold",
+				"stack_max" : 1,
+				"value" : 15000,
+				"weight" : 1
+			}
+		},
+		"paint_white" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "White paint",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_paint_white",
+				"sprite_inv" : "s_item_paint_white",
+				"stack_max" : 1,
+				"value" : 400,
+				"weight" : 0.5
+			}
+		},
+		"paper" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "papers",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_paper",
+				"sprite_inv" : "s_item_paper",
+				"stack_max" : 1,
+				"value" : 130,
+				"weight" : 0.05
+			}
+		},
+		"paper_phantom" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Phantom's stash coordinate",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_paper_phantom",
+				"sprite_inv" : "s_item_paper_phantom",
+				"stack_max" : 1,
+				"value" : 5000,
+				"weight" : 0.05
+			}
+		},
+		"pepper" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Pepper",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_pepper",
+				"sprite_inv" : "s_item_pepper",
+				"stack_max" : 10,
+				"value" : 15,
+				"weight" : 0.01
+			}
+		},
+		"pillow" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "pillow",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_pillow",
+				"sprite_inv" : "s_item_pillow",
+				"stack_max" : 1,
+				"value" : 370,
+				"weight" : 0.2
+			}
+		},
+		"pliers" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Pliers",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_pliers",
+				"sprite_inv" : "s_item_pliers",
+				"stack_max" : 1,
+				"value" : 100,
+				"weight" : 0.1
+			}
+		},
+		"pot_cooking" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Cooking pot",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_pot_cooking",
+				"sprite_inv" : "s_item_pot_cooking",
+				"stack_max" : 1,
+				"value" : 200,
+				"weight" : 0.7
+			}
+		},
+		"power_bank" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Power bank",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_power_bank",
+				"sprite_inv" : "s_item_power_bank",
+				"stack_max" : 1,
+				"value" : 800,
+				"weight" : 0.25
+			}
+		},
+		"power_outlet" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Power outlet",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_power_outlet",
+				"sprite_inv" : "s_item_power_outlet",
+				"stack_max" : 1,
+				"value" : 160,
+				"weight" : 0.1
+			}
+		},
+		"prologue_letter" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Letter for Barman",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_mail",
+				"sprite_inv" : "s_item_mail",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"psy_helmet" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Psy Helmet",
+				"quest_item" : true,
+				"can_be_sold" : false,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_psy_helmet",
+				"sprite_inv" : "s_item_psy_helmet",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.5
+			}
+		},
+		"quest_battery_camera" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Camera's battery",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_battery_camera",
+				"sprite_inv" : "s_item_battery_camera",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.2
+			}
+		},
+		"quest_dcm_sawmill_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Special Tool Box - Sawmill indoor",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_sawmill_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Special Tool Box - Sawmill outdoor",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_forest_village_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rare Vodka",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_vodka",
+				"sprite_inv" : "s_item_vodka",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 1
+			}
+		},
+		"quest_dcm_forest_village_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Police Briefcase",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.5
+			}
+		},
+		"quest_dcm_radio_tower_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rare Circuit",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_transmitter",
+				"sprite_inv" : "s_item_transmitter",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_dcm_motel_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Good condition car battery",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_car_battery",
+				"sprite_inv" : "s_item_car_battery",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 8
+			}
+		},
+		"quest_dcm_motel_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Motel briefcase",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_orel_outpost_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Special Tool Box - Old Train Station",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_lab_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Laboratory Documents 1",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_daily_lab",
+				"sprite_inv" : "s_item_documents_daily_lab",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.5
+			}
+		},
+		"quest_dcm_lab_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Laboratory Documents 2",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_daily_lab",
+				"sprite_inv" : "s_item_documents_daily_lab",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.5
+			}
+		},
+		"quest_dcm_sewer_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Special Tool Box - Sewer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_sewer_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rotor - Sewer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_rotor",
+				"sprite_inv" : "s_item_rotor",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 7
+			}
+		},
+		"quest_dcm_sewer_3" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase - Sewer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_mall_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "USB data 1 - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_usb_quest",
+				"sprite_inv" : "s_item_usb_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_dcm_mall_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rare Whisky - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_whisky",
+				"sprite_inv" : "s_item_whisky",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 1
+			}
+		},
+		"quest_dcm_mall_3" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Shoes - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_shoes",
+				"sprite_inv" : "s_item_shoes",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.25
+			}
+		},
+		"quest_dcm_mall_4" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Special Tool Box 1 - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_mall_5" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Dumbell - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_dumbell",
+				"sprite_inv" : "s_item_dumbell",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_mall_6" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Med Box - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_med_wound_2",
+				"sprite_inv" : "s_item_med_wound_2",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 3
+			}
+		},
+		"quest_dcm_mall_7" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rotor 1 - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_rotor",
+				"sprite_inv" : "s_item_rotor",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_mall_8" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Toilet Paper - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_tp_quest",
+				"sprite_inv" : "s_item_tp_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_dcm_mall_9" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Gamestation - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_playstation",
+				"sprite_inv" : "s_item_playstation",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_mall_10" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Box of Ammo - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_ammo_box",
+				"sprite_inv" : "s_item_ammo_box",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 3
+			}
+		},
+		"quest_dcm_mall_11" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Sapphire Necklace - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_necklace",
+				"sprite_inv" : "s_item_necklace",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.15
+			}
+		},
+		"quest_dcm_mall_12" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rotor 2 - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_rotor",
+				"sprite_inv" : "s_item_rotor",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 3
+			}
+		},
+		"quest_dcm_mall_13" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "USB data 2 - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_usb_quest",
+				"sprite_inv" : "s_item_usb_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_dcm_mall_14" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Special Tool Box 2 - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_mall_15" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "CCTV Camera 1 - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_camera_crimson_quest",
+				"sprite_inv" : "s_item_camera_crimson_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.15
+			}
+		},
+		"quest_dcm_mall_16" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "CCTV Camera 2 - Mall",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_camera_crimson_quest",
+				"sprite_inv" : "s_item_camera_crimson_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.15
+			}
+		},
+		"quest_dcm_ind_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Concrete Bag - Industrial Area",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_concrete_bag",
+				"sprite_inv" : "s_item_concrete_bag",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_ind_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rotor - Industrial Area",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_rotor",
+				"sprite_inv" : "s_item_rotor",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_ind_3" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Special Tool Box 1 - Industrial Area",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_ind_4" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "USB data 1 - Industrial Area",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_usb_quest",
+				"sprite_inv" : "s_item_usb_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.15
+			}
+		},
+		"quest_dcm_ind_5" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase - Industrial Area",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_ind_6" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Electric Motor - Industrial Area",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_electric_motor",
+				"sprite_inv" : "s_item_electric_motor",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_zakov_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Car Battery - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_car_battery",
+				"sprite_inv" : "s_item_car_battery",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 4
+			}
+		},
+		"quest_dcm_zakov_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase 1 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_zakov_3" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase 2 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_zakov_4" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Special Tool Box 1 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 4
+			}
+		},
+		"quest_dcm_zakov_5" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "USB data 1 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_usb_quest",
+				"sprite_inv" : "s_item_usb_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.15
+			}
+		},
+		"quest_dcm_zakov_6" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Fire Station Documents - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_fire_station",
+				"sprite_inv" : "s_item_documents_fire_station",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.5
+			}
+		},
+		"quest_dcm_zakov_7" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Police Station Documents - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_police_station",
+				"sprite_inv" : "s_item_documents_police_station",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.5
+			}
+		},
+		"quest_dcm_zakov_8" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Gas Tank - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_gas_tank",
+				"sprite_inv" : "s_item_gas_tank",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_zakov_9" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Med Box - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_med_wound_2",
+				"sprite_inv" : "s_item_med_wound_2",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_zakov_10" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase 3 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_zakov_11" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Expensive Coffee - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_coffee",
+				"sprite_inv" : "s_item_coffee",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 4
+			}
+		},
+		"quest_dcm_zakov_12" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Sapphire Necklace - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_necklace",
+				"sprite_inv" : "s_item_necklace",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.15
+			}
+		},
+		"quest_dcm_zakov_13" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Carton of Cigarettes - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_cigarettes_carton",
+				"sprite_inv" : "s_item_cigarettes_carton",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 1
+			}
+		},
+		"quest_dcm_zakov_14" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Dumbell - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_dumbell",
+				"sprite_inv" : "s_item_dumbell",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"quest_dcm_zakov_15" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Shoes 1 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_shoes",
+				"sprite_inv" : "s_item_shoes",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.25
+			}
+		},
+		"quest_dcm_zakov_16" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Shoes 2 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_shoes",
+				"sprite_inv" : "s_item_shoes",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.25
+			}
+		},
+		"quest_dcm_zakov_17" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Expensive Wine - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_wine_red",
+				"sprite_inv" : "s_item_wine_red",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 1
+			}
+		},
+		"quest_dcm_zakov_18" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Book - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_book_cardio",
+				"sprite_inv" : "s_item_book_cardio",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 1
+			}
+		},
+		"quest_dcm_zakov_19" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Pasta - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_pasta",
+				"sprite_inv" : "s_item_pasta",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 1
+			}
+		},
+		"quest_dcm_zakov_20" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "CCTV - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_camera_crimson_quest",
+				"sprite_inv" : "s_item_camera_crimson_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.25
+			}
+		},
+		"quest_dcm_zakov_21" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "USB data 2 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_usb_quest",
+				"sprite_inv" : "s_item_usb_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.15
+			}
+		},
+		"quest_dcm_zakov_22" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase 4 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_zakov_23" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase 5 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_dcm_zakov_24" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase 6 - Zakov",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_briefcase",
+				"sprite_inv" : "s_item_briefcase",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 2
+			}
+		},
+		"quest_crimson_equipment_bag" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Briefcase",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_base_empty",
+				"sprite_inv" : "s_item_base_empty",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 8
+			}
+		},
+		"quest_concrete_bag" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Concrete box",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_concrete_bag",
+				"sprite_inv" : "s_item_concrete_bag",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 10
+			}
+		},
+		"quest_document_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Secret documents",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_B",
+				"sprite_inv" : "s_item_documents_B",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_dogtag_spy" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Vlasov's Dogtag",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_dogtag_spy",
+				"sprite_inv" : "s_item_dogtag_spy",
+				"stack_max" : 4,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_dynamite" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Dynamite",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_dynamite",
+				"sprite_inv" : "s_item_dynamite",
+				"stack_max" : 1,
+				"value" : 1000,
+				"weight" : 2
+			}
+		},
+		"quest_documents_fire_station" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Zakov fire station documents",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_fire_station",
+				"sprite_inv" : "s_item_documents_fire_station",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_documents_police_station" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Zakov police station documents",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_police_station",
+				"sprite_inv" : "s_item_documents_police_station",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_documents_revelations_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "First part of the Crystal documents",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_revelations_1",
+				"sprite_inv" : "s_item_documents_revelations_1",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_documents_revelations_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Second part of the Crystal documents",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_revelations_2",
+				"sprite_inv" : "s_item_documents_revelations_2",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_documents_rotking" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Chemical anomaly document",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_rotking",
+				"sprite_inv" : "s_item_documents_rotking",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_documents_school" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Documents found in the school",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_school",
+				"sprite_inv" : "s_item_documents_school",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"quest_eyes_spy" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Vlasov's eyes",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_eyes_spy",
+				"sprite_inv" : "s_item_eyes_spy",
+				"stack_max" : 4,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_find_usb_sawmill" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "USB drive found in the sawmill",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_usb_quest",
+				"sprite_inv" : "s_item_usb_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_motel_2_document" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "Documents found in the motel",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"name" : "Secret documents",
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents_D",
+				"sprite_inv" : "s_item_documents_D",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_psy_helmet_circuit" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Strange circuit",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_psy_helmet_circuit",
+				"sprite_inv" : "s_item_quest_psy_helmet_circuit",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_retrieve_document_village" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Secret documents",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_documents",
+				"sprite_inv" : "s_item_documents",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_retrieve_equipment_1" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Equipment chest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_chest_equipment",
+				"sprite_inv" : "s_item_quest_chest_equipment",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 8
+			}
+		},
+		"quest_retrieve_equipment_2" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Equipment chest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_chest_equipment",
+				"sprite_inv" : "s_item_quest_chest_equipment",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 8
+			}
+		},
+		"quest_retrieve_equipment_3" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Equipment chest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_chest_equipment",
+				"sprite_inv" : "s_item_quest_chest_equipment",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 8
+			}
+		},
+		"quest_retrieve_equipment_4" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Equipment chest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_chest_equipment",
+				"sprite_inv" : "s_item_quest_chest_equipment",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 8
+			}
+		},
+		"quest_retrieve_equipment_5" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Equipment chest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_chest_equipment",
+				"sprite_inv" : "s_item_quest_chest_equipment",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 8
+			}
+		},
+		"quest_retrieve_equipment_6" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Equipment chest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_chest_equipment",
+				"sprite_inv" : "s_item_quest_chest_equipment",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 8
+			}
+		},
+		"quest_retrive_analyzer_anomaly_fire_big" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "Analyzer found near a big fire anomaly",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_analyzer_anomaly_fire_medium" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "Analyzer found near a medium fire anomaly",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_analyzer_anomaly_gas_big" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "Analyzer found near a big chemical anomaly",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_analyzer_anomaly_gas_medium" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "Analyzer found near a medium chemical anomaly",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_analyzer_forest" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "scientiest's analyzer found in the forest",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_analyzer_industrial_area" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "scientiest's analyzer found in the industrial area",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_analyzer_makeshift_camp" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "scientiest's analyzer found in the makeshift camp",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_analyzer_mall" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "scientiest's analyzer found in the mall",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_analyzer_swamp" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "scientiest's analyzer found in the swamp",
+				"name" : "scientiest's analyzer",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.3
+			}
+		},
+		"quest_retrive_backpack_forest" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lost backpack found in the forest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_backpack4",
+				"sprite_inv" : "s_item_backpack4",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 3
+			}
+		},
+		"quest_retrive_backpack_industrial_area" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lost backpack found in the industrial area",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_backpack4",
+				"sprite_inv" : "s_item_backpack4",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 3
+			}
+		},
+		"quest_retrive_backpack_makeshift_camp" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lost backpack found in the makeshift camp",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_backpack4",
+				"sprite_inv" : "s_item_backpack4",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 3
+			}
+		},
+		"quest_retrive_backpack_swamp" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lost backpack found in the swamp",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_backpack4",
+				"sprite_inv" : "s_item_backpack4",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 3
+			}
+		},
+		"quest_retrive_document_forest" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lost document found in the forest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_mail",
+				"sprite_inv" : "s_item_mail",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_retrive_document_industrial_area" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lost document found in the industrial area",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_mail",
+				"sprite_inv" : "s_item_mail",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_retrive_document_makeshift_camp" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lost document found in the makeshift camp",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_mail",
+				"sprite_inv" : "s_item_mail",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_retrive_document_swamp" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Lost document found in the swamp",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_mail",
+				"sprite_inv" : "s_item_mail",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"quest_retrieve_equipment_cc" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Equipment chest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_chest_equipment",
+				"sprite_inv" : "s_item_quest_chest_equipment",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 15
+			}
+		},
+		"quest_retrieve_equipment_ga" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Equipment chest",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_quest_chest_equipment",
+				"sprite_inv" : "s_item_quest_chest_equipment",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 15
+			}
+		},
+		"quest_transmitter" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Transmitter",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_transmitter",
+				"sprite_inv" : "s_item_transmitter",
+				"stack_max" : 1,
+				"value" : 100,
+				"weight" : 0.1
+			}
+		},
+		"rabbit_pelt" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rabbit pelt",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_rabbit_pelt",
+				"sprite_inv" : "s_item_rabbit_pelt",
+				"stack_max" : 1,
+				"value" : 120,
+				"weight" : 0.1
+			}
+		},
+		"rags" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rags",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_rags",
+				"sprite_inv" : "s_item_rags",
+				"stack_max" : 10,
+				"value" : 80,
+				"weight" : 0.05
+			}
+		},
+		"ram" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "RAM",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_ram",
+				"sprite_inv" : "s_item_ram",
+				"stack_max" : 1,
+				"value" : 5000,
+				"weight" : 0.1
+			}
+		},
+		"raw_pelt" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Pelt",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_wolf_pelt",
+				"sprite_inv" : "s_item_wolf_pelt",
+				"stack_max" : 1,
+				"value" : 300,
+				"weight" : 0.25
+			}
+		},
+		"relay" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Relay",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_relay",
+				"sprite_inv" : "s_item_relay",
+				"stack_max" : 1,
+				"value" : 220,
+				"weight" : 0.1
+			}
+		},
+		"repair_radio_tower" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "repair kit for radio tower",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 1000,
+				"weight" : 2.5
+			}
+		},
+		"repair_power_grid" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Repair kit for the power grid",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_repair_radio_tower",
+				"sprite_inv" : "s_item_repair_radio_tower",
+				"stack_max" : 1,
+				"value" : 1000,
+				"weight" : 2.5
+			}
+		},
+		"ring_grigory" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Grigoriy's ring",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_ring_grigory",
+				"sprite_inv" : "s_item_ring_grigory",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.05
+			}
+		},
+		"rope" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Rope",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_rope",
+				"sprite_inv" : "s_item_rope",
+				"stack_max" : 1,
+				"value" : 600,
+				"weight" : 0.3
+			}
+		},
+		"roubles" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Roubles",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_roubles",
+				"sprite_inv" : "s_item_roubles",
+				"stack_max" : 999,
+				"value" : 1,
+				"weight" : 0.00
+			}
+		},
+		"salt" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Salt",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_salt",
+				"sprite_inv" : "s_item_salt",
+				"stack_max" : 10,
+				"value" : 15,
+				"weight" : 0.01
+			}
+		},
+		"scatola_nera" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Flight recorder",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_scatola_nera",
+				"sprite_inv" : "s_item_scatola_nera",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 5
+			}
+		},
+		"scientific_analyzer" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Scientific analyzer",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_analyzer",
+				"sprite_inv" : "s_item_analyzer",
+				"stack_max" : 1,
+				"value" : 2500,
+				"weight" : 0.25
+			}
+		},
+		"scissors_surgery" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Surgical scissors",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_scissors_surgery",
+				"sprite_inv" : "s_item_scissors_surgery",
+				"stack_max" : 4,
+				"value" : 500,
+				"weight" : 0.01
+			}
+		},
+		"scrap_ammo" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "scrap ammo",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_scrap_ammo",
+				"sprite_inv" : "s_item_scrap_ammo",
+				"stack_max" : 100,
+				"value" : 10,
+				"weight" : 0.005
+			}
+		},
+		"scrap_food" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "scrap food",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_scrap_food",
+				"sprite_inv" : "s_item_scrap_food",
+				"stack_max" : 20,
+				"value" : 10,
+				"weight" : 0.05
+			}
+		},
+		"scrap_material" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "scrap material",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_scrap_metal",
+				"sprite_inv" : "s_item_scrap_metal",
+				"stack_max" : 50,
+				"value" : 10,
+				"weight" : 0.05
+			}
+		},
+		"scrap_med" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "scrap medicine",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_scrap_med",
+				"sprite_inv" : "s_item_scrap_med",
+				"stack_max" : 20,
+				"value" : 10,
+				"weight" : 0.05
+			}
+		},
+		"scrap_metal" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "scrap metal UNUSED",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_scrap_metal",
+				"sprite_inv" : "s_item_scrap_metal",
+				"stack_max" : 50,
+				"value" : 10,
+				"weight" : 0.05
+			}
+		},
+		"scrap_weapon" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "scrap weapon",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_scrap_weapon",
+				"sprite_inv" : "s_item_scrap_weapon",
+				"stack_max" : 50,
+				"value" : 10,
+				"weight" : 0.05
+			}
+		},
+		"scrap_armor" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "scrap armor",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_scrap_armor",
+				"sprite_inv" : "s_item_scrap_armor",
+				"stack_max" : 40,
+				"value" : 15,
+				"weight" : 0.05
+			}
+		},
+		"screw_nut" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Screw nut",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_screw_nut",
+				"sprite_inv" : "s_item_screw_nut",
+				"stack_max" : 15,
+				"value" : 25,
+				"weight" : 0.02
+			}
+		},
+		"screwdriver" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "screwdriver",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_screwdriver",
+				"sprite_inv" : "s_item_screwdriver",
+				"stack_max" : 1,
+				"value" : 100,
+				"weight" : 0.1
+			}
+		},
+		"shampoo" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "shampoo",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_shampoo",
+				"sprite_inv" : "s_item_shampoo",
+				"stack_max" : 1,
+				"value" : 1250,
+				"weight" : 0.4
+			}
+		},
+		"smartphone" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Smartphone",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_smartphone",
+				"sprite_inv" : "s_item_smartphone",
+				"stack_max" : 1,
+				"value" : 7000,
+				"weight" : 0.15
+			}
+		},
+		"soap" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Soap",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "med",
+				"sprite_ingame" : "s_item_soap",
+				"sprite_inv" : "s_item_soap",
+				"stack_max" : 1,
+				"value" : 550,
+				"weight" : 0.2
+			}
+		},
+		"spark_plug" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "spark plug",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_spark_plug",
+				"sprite_inv" : "s_item_spark_plug",
+				"stack_max" : 1,
+				"value" : 500,
+				"weight" : 0.1
+			}
+		},
+		"spider_eye" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "spider eye",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_spider_eye",
+				"sprite_inv" : "s_item_spider_eye",
+				"stack_max" : 1,
+				"value" : 2500,
+				"weight" : 0.1
+			}
+		},
+		"spider_web" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Spider Web",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_spider_web",
+				"sprite_inv" : "s_item_spider_web",
+				"stack_max" : 1,
+				"value" : 1500,
+				"weight" : 0.1
+			}
+		},
+		"spoon" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Spoon",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_spoon",
+				"sprite_inv" : "s_item_spoon",
+				"stack_max" : 5,
+				"value" : 50,
+				"weight" : 0.05
+			}
+		},
+		"spray_bug" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Bug spray",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_spray_bug",
+				"sprite_inv" : "s_item_spray_bug",
+				"stack_max" : 1,
+				"value" : 400,
+				"weight" : 0.2
+			}
+		},
+		"ssd" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "SSD drive",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_ssd",
+				"sprite_inv" : "s_item_ssd",
+				"stack_max" : 1,
+				"value" : 6500,
+				"weight" : 0.1
+			}
+		},
+		"tea_bag" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Tea bag",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "food",
+				"sprite_ingame" : "s_item_tea_bag",
+				"sprite_inv" : "s_item_tea_bag",
+				"stack_max" : 1,
+				"value" : 300,
+				"weight" : 0.1
+			}
+		},
+		"toilet_paper" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Toilet paper",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_toilet_paper",
+				"sprite_inv" : "s_item_toilet_paper",
+				"stack_max" : 1,
+				"value" : 1000,
+				"weight" : 0.1
+			}
+		},
+		"toilet_paper_quest" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "High quality toilet paper",
+				"quest_item" : true,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_tp_quest",
+				"sprite_inv" : "s_item_tp_quest",
+				"stack_max" : 1,
+				"value" : 0,
+				"weight" : 0.1
+			}
+		},
+		"usb" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Usb",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_usb",
+				"sprite_inv" : "s_item_usb",
+				"stack_max" : 1,
+				"value" : 1500,
+				"weight" : 0.1
+			}
+		},
+		"weather_kit" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "Use this item to see the weather while selecting the map",
+				"name" : "Weather station kit",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_kit_weather",
+				"sprite_inv" : "s_item_kit_weather",
+				"stack_max" : 1,
+				"value" : 10,
+				"weight" : 5
+			}
+		},
+		"wheel" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Wheel",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_wheel",
+				"sprite_inv" : "s_item_wheel",
+				"stack_max" : 1,
+				"value" : 3500,
+				"weight" : 2
+			}
+		},
+		"wires" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Wires",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_wires",
+				"sprite_inv" : "s_item_wires",
+				"stack_max" : 2,
+				"value" : 600,
+				"weight" : 0.05
+			}
+		},
+		"wolf_pelt" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Wolf pelt",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_wolf_pelt",
+				"sprite_inv" : "s_item_wolf_pelt",
+				"stack_max" : 1,
+				"value" : 500,
+				"weight" : 0.2
+			}
+		},
+		"wrench" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Wrench",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_wrench",
+				"sprite_inv" : "s_item_wrench",
+				"stack_max" : 1,
+				"value" : 80,
+				"weight" : 0.2
+			}
+		},
+		"wristwatch" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Wristwatch",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_wristwatch",
+				"sprite_inv" : "s_item_wristwatch",
+				"stack_max" : 1,
+				"value" : 3500,
+				"weight" : 0.2
+			}
+		},
+		"wristwatch_gold" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Gold Wristwatch",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_wristwatch_gold",
+				"sprite_inv" : "s_item_wristwatch_gold",
+				"stack_max" : 1,
+				"value" : 6800,
+				"weight" : 1.5
+			}
+		},
+		"zippo" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Zippo lighter",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_zippo",
+				"sprite_inv" : "s_item_zippo",
+				"stack_max" : 1,
+				"value" : 350,
+				"weight" : 0.1
+			}
+		},
+		"zippo_gold" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "Golden zippo",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "material",
+				"sprite_ingame" : "s_item_zippo_gold",
+				"sprite_inv" : "s_item_zippo_gold",
+				"stack_max" : 1,
+				"value" : 4200,
+				"weight" : 0.3
+			}
+		},
+		"zombie_skin" : {
+			"basic" : {
+				"category" : "barter",
+				"description" : "",
+				"name" : "zombie skin",
+				"quest_item" : false,
+				"can_be_sold" : true,
+				"scrap" : "none",
+				"sprite_ingame" : "s_item_zombie_skin",
+				"sprite_inv" : "s_item_zombie_skin",
+				"stack_max" : 1,
+				"value" : 560,
+				"weight" : 0.1
+			}
+		}
+	},
+	"metadata" : {
+		"author" : "Luca",
+		"description" : "Base gamedata for ZERO Sievert",
+		"project" : "ZERO Sievert"
+	},
+	"usage" : "item",
+	"version" : 0
+}

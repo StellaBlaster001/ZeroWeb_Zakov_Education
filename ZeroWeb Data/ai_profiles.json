@@ -1,0 +1,2497 @@
+{
+  "version": 0,
+  "usage": "ai_profiles",
+  "data": {
+    "_defaults": {
+      "schema_version": 1,
+      "tree": "human_basic",
+      "training": "rookie",
+      "traits": {
+        "_comment": "Personality rolled once per NPC: a number is fixed, a [min, max] pair is a random range (0-1). `aggression` = more pushing, chasing and sprinting; `risk_tolerance` = less cover-seeking; `patience` = more standing and waiting; `reposition_preference` = more strafing and angle changes; `teamwork` = more cooperation. Aim and reflexes are unaffected.",
+        "aggression": [
+          0.5,
+          0.5
+        ],
+        "risk_tolerance": [
+          0.5,
+          0.5
+        ],
+        "patience": [
+          0.5,
+          0.5
+        ],
+        "reposition_preference": [
+          0.5,
+          0.5
+        ],
+        "teamwork": [
+          0.5,
+          0.5
+        ]
+      },
+      "personality_pool": [],
+      "approach": {
+        "_comment": "How an NPC closes in on an enemy it can no longer see: it keeps to the side it was already attacking from and spreads out from allies. `side_weight` = how strongly it keeps its side; `crowd_weight` and `spacing_px` = how hard it avoids allies and their paths; `memory_seconds` = how long that side is remembered.",
+        "enabled": true,
+        "memory_seconds": 6,
+        "anchor_reset_px": 128,
+        "spacing_px": 64,
+        "side_weight": 1.5,
+        "crowd_weight": 3
+      },
+      "pursuit": {
+        "_comment": "After losing sight of an enemy the NPC watches briefly, advances in short legs toward the last seen spot, then searches. `chase_chance` = chance (rolled once per encounter) it may advance at all; `lost_contact_seconds` + `search_seconds` = how long it keeps hunting (an earlier enemy it goes back to after another fight only gets what is left of `lost_contact_seconds` since it was last seen, no new search); `max_distance_px` = how far from its spawn it may go; `tracking_seconds` (max 1.25) = brief follow after sight loss.",
+        "tracking_seconds": 1,
+        "tracking_uncertainty_px": 16,
+        "max_distance_px": 640,
+        "lost_contact_seconds": 8,
+        "search_seconds": 35,
+        "chase_chance": 1,
+        "chase_aggression_min": 0,
+        "direct_chase_chance": 0.95,
+        "hold_min_seconds": 0.1,
+        "hold_max_seconds": 0.35,
+        "advance_seconds": 3,
+        "advance_cooldown_seconds": 0.15,
+        "direct_chase_scale": 1,
+        "hold_scale": 1,
+        "advance_distance_px": 96,
+        "spread_px": 32,
+        "separation_px": 24,
+        "stop_distance_px": 40,
+        "sprint_aggression_min": 0.65,
+        "ally_sprint_aggression_min": 0.25,
+        "sprint_stop_distance_px": 80,
+        "tracking_rookie_scale": 1,
+        "tracking_intermediate_scale": 1,
+        "tracking_skilled_scale": 1,
+        "tracking_expert_scale": 1,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1
+      },
+      "schedule": {
+        "_comment": "How often the NPC thinks, in frames (60 per second, whole numbers 1-120). `decision_steps` = frames between checks for a better action (lower = reacts faster, costs more CPU); `perception_steps` = frames between sight checks, but the smaller `awareness.perception_steps` (3 in vanilla) wins, and master-tier NPCs never go above 2.",
+        "decision_steps": 8,
+        "perception_steps": 6
+      },
+      "queries": {
+        "_comment": "Performance limits on how NPCs search for spots to move to (cover, flank, retreat). `candidate_limit` / `path_limit` = spots tested / routes calculated per NPC per frame (the whole game is capped at 64 / 8); `max_defer_seconds` = how long a search may wait for capacity; `retry_seconds` = pause after a failed search or blocked move.",
+        "candidate_limit": 12,
+        "path_limit": 2,
+        "retry_seconds": 0.5,
+        "max_defer_seconds": 0.5
+      },
+      "communication": {
+        "_comment": "How same-faction allies within `radius_px` share sightings. A spotter rebroadcasts the enemy position every `sight_update_seconds`; reports older than `report_max_age_seconds` are ignored. `max_pushers` = allies allowed to advance on one target at once (1-8); `join_teamwork_min` = teamwork needed to join an ally's push; `callout_cooldown_seconds` spaces voice lines.",
+        "engagement_seconds": 8,
+        "join_teamwork_min": 0.25,
+        "radius_px": 260,
+        "report_cooldown_seconds": 3,
+        "report_max_age_seconds": 3,
+        "uncertainty_px": 24,
+        "callout_cooldown_seconds": 4,
+        "max_pushers": 4,
+        "sight_update_seconds": 0.1
+      },
+      "abandonment": {
+        "_comment": "Low-health retreat. Below `health_ratio` of max health the NPC stops attacking and runs from the threat in legs of up to `distance_px`, firing back only at a visible enemy within weapon range x `fight_range_ratio`. It fights again above `health_ratio` + `recovery_margin`. Only works for the hunter and bandit profiles; elsewhere it is forced off.",
+        "enabled": false,
+        "health_ratio": 0.25,
+        "cooldown_seconds": 10,
+        "recovery_margin": 0.1,
+        "distance_px": 192,
+        "min_move_px": 48,
+        "distance_gain_px": 32,
+        "safe_distance_px": 384,
+        "fight_range_ratio": 1.3,
+        "retry_seconds": 1,
+        "settle_seconds": 0.5
+      },
+      "strafe": {
+        "_comment": "Sideways firing move while the enemy is in view and the NPC is out of cover: it steps `distance_px` aside while shooting, stands for `pause_seconds`, then waits `cooldown_seconds` before strafing again. `weight` = how often it is picked (times reposition_preference). `enabled: false` turns it off and brings back the `tactics` reposition option.",
+        "enabled": true,
+        "weight": 1.5,
+        "distance_px": 40,
+        "move_seconds": 1.25,
+        "pause_seconds": 0.25,
+        "cooldown_seconds": 4
+      },
+      "spacing": {
+        "_comment": "Keeps the NPC at a comfortable range for its weapon while the enemy is in view: weapon range x `near_ratio` to x `far_ratio`. Beyond that (plus `hysteresis_px`) it closes in or backs off by `min_move_px`-`max_move_px`. `weight` = how often; aggressive NPCs prefer closing in. near_ratio must be below far_ratio. Disabling it brings back the `tactics` push option.",
+        "enabled": true,
+        "weight": 1.5,
+        "near_ratio": 0.35,
+        "far_ratio": 1.3,
+        "hysteresis_px": 24,
+        "min_move_px": 32,
+        "max_move_px": 96,
+        "min_gain_px": 24,
+        "move_seconds": 2,
+        "pause_seconds": 0.25,
+        "cooldown_seconds": 5
+      },
+      "interception": {
+        "_comment": "When the enemy ducks out of sight, the NPC may move up to `move_px` to a spot watching where it vanished and hold aim there for `hold_min_seconds`-`hold_max_seconds` (aggressive NPCs hold shorter). `chance` = how likely (cut for aggressive NPCs by `aggressive_chance_scale`); `cooldown_seconds` = wait between tries. It never fires blind.",
+        "enabled": true,
+        "chance": 0.65,
+        "aggressive_chance_scale": 0.25,
+        "hold_min_seconds": 1,
+        "hold_max_seconds": 3,
+        "cooldown_seconds": 8,
+        "memory_age_seconds": 4,
+        "range_ratio": 1,
+        "watch_offset_px": 32,
+        "move_px": 48,
+        "move_seconds": 2
+      },
+      "tactics": {
+        "_comment": "Base weights for the NPC's fight choices; higher = picked more often. `shoot_weight` (+ `patience_weight` x patience) = stand and shoot; `cover_weight` = take cover (less for risk-tolerant NPCs); `peek_weight` = peek from cover. `reposition_weight` only counts when `strafe` is disabled, `push_weight` and `push_range_ratio` only when `spacing` is disabled.",
+        "shoot_weight": 1,
+        "patience_weight": 2,
+        "reposition_weight": 1.5,
+        "cover_weight": 1.5,
+        "peek_weight": 3,
+        "push_weight": 2,
+        "push_range_ratio": 0.7
+      },
+      "firing": {
+        "_comment": "Shot timing for human NPCs. `burst_min_seconds`-`burst_max_seconds` = length of one stand-and-shoot burst; `walking_spread_multiplier` = extra spread when firing on the move; `camera_enabled` = NPCs shoot the player only while on the player's screen (short grace windows). Reflex fields tune the delay before the first shot. `min_far_effectiveness` = past the end of the weapon's full-damage band, the NPC holds fire once the weapon's effective-range curve (weapon_glance_stat.json) drops below this value, so it never outranges the player using the same gun. While outranged it does not stand to shoot: it closes in (running, even under heavy fire) or takes cover; `outranged_cover_multiplier` scales the cover choice while it is being shot at. Base accuracy stays in NPC data. Against the player only: with `settle_enabled` each new sighting farther than `settle_min_distance_px` starts the aim `settle_offset_px` beside the player (times `settle_expected_multiplier` when the NPC was already holding that angle), and the aim closes in over `settle_min_seconds` (best reflexes) to `settle_max_seconds` (worst) once the reaction delay is over, so the first shots tend to miss. With `trigger_enabled` an automatic weapon farther than `trigger_full_auto_px` fires bursts of `trigger_rounds_min`-`trigger_rounds_max` rounds with `trigger_pause_min_seconds`-`trigger_pause_max_seconds` pauses; when the NPC's incoming-fire pressure is at least `trigger_threat_pressure` the bursts are scaled by `trigger_threat_rounds_multiplier` (at least 2 rounds) and the pauses by `trigger_threat_pause_multiplier` (vanilla 1 = no change under fire). With `outranged_fire_enabled`, past the effective-range cutoff the NPC still fires at the player in bursts of `outranged_rounds_min`-`outranged_rounds_max` rounds with `outranged_pause_min_seconds`-`outranged_pause_max_seconds` pauses (any weapon), and keeps `outranged_shoot_multiplier` of its stand-and-shoot choice instead of none, so leashed NPCs still shoot back. For `return_fire_seconds` after the player hits or narrowly misses it, the NPC can see that player out to `return_fire_sight_px` (facing, walls and the camera gate still apply) and, when outranged, keeps `return_fire_shoot_multiplier` of its shoot choice without the extra cover weight, and pushes walking and firing instead of running. Cover whose route is at most `cover_fire_distance_px` long is walked to while firing when the enemy is in sight; farther cover is run to. With `lead_enabled` the NPC aims ahead of the player's observed movement by `lead_min_fraction` (rookie) to `lead_max_fraction` (master) of the bullet's flight time; movement is smoothed over `lead_smoothing_steps` sightings, starts at zero on each new sighting, and the lead is capped at `lead_max_px`.",
+        "close_reflex_distance_px": 80,
+        "close_reflex_angle_degrees": 60,
+        "close_reflex_min_seconds": 0.1,
+        "close_reflex_max_seconds": 0.16,
+        "heard_reflex_seconds": 0.4,
+        "heard_reflex_distance_px": 48,
+        "heard_peek_min_seconds": 0.06,
+        "heard_peek_max_seconds": 0.12,
+        "distant_reflex_start_px": 180,
+        "distant_reflex_span_px": 240,
+        "distant_reflex_extra_seconds": 0.3,
+        "camera_enabled": true,
+        "camera_opening_seconds": 0.3,
+        "camera_continue_seconds": 0.5,
+        "walking_spread_multiplier": 1.5,
+        "burst_min_seconds": 0.3,
+        "burst_max_seconds": 6,
+        "burst_extra_seconds": 0.6,
+        "expected_memory_seconds": 4,
+        "expected_prepare_seconds": 0.15,
+        "expected_angle_degrees": 20,
+        "expected_reflex_multiplier": 1,
+        "min_far_effectiveness": 0.4,
+        "outranged_cover_multiplier": 2,
+        "settle_enabled": true,
+        "settle_min_distance_px": 96,
+        "settle_offset_px": 8,
+        "settle_min_seconds": 0.15,
+        "settle_max_seconds": 0.3,
+        "settle_expected_multiplier": 0.5,
+        "trigger_enabled": true,
+        "trigger_full_auto_px": 200,
+        "trigger_rounds_min": 6,
+        "trigger_rounds_max": 10,
+        "trigger_pause_min_seconds": 0.08,
+        "trigger_pause_max_seconds": 0.15,
+        "trigger_threat_pressure": 0.25,
+        "trigger_threat_rounds_multiplier": 1,
+        "trigger_threat_pause_multiplier": 1,
+        "outranged_fire_enabled": true,
+        "outranged_rounds_min": 2,
+        "outranged_rounds_max": 3,
+        "outranged_pause_min_seconds": 0.8,
+        "outranged_pause_max_seconds": 1.3,
+        "outranged_shoot_multiplier": 0.35,
+        "return_fire_seconds": 4,
+        "return_fire_sight_px": 400,
+        "return_fire_shoot_multiplier": 1,
+        "cover_fire_distance_px": 64,
+        "lead_enabled": true,
+        "lead_min_fraction": 0.2,
+        "lead_max_fraction": 0.8,
+        "lead_smoothing_steps": 4,
+        "lead_max_px": 24
+      },
+      "reload": {
+        "_comment": "When an NPC must reload with the enemy closer than `retreat_distance_px`, it reloads while walking a short way (about 32-96 px) to cover, or backwards if none is found, for at most `retreat_seconds`, then finishes in place. Behind cover or with the enemy farther away it reloads standing still. `retreat_distance_px` is the trigger range, not the distance moved.",
+        "retreat_distance_px": 160,
+        "retreat_seconds": 2.5
+      },
+      "investigation": {
+        "_comment": "After losing sight of the player, a pursuing NPC checks nearby spots where the player could hide, remembering and sharing spots already cleared. `pocket_radius_px` = how far from the last sighting it looks, `inspect_seconds` = look time per spot, `memory_seconds` = how long a spot stays cleared, `first_inspection_sprint` = run to the first spot. Player only.",
+        "enabled": true,
+        "first_inspection_sprint": true,
+        "trigger_distance_px": 180,
+        "pocket_radius_px": 96,
+        "viewpoint_radius_px": 64,
+        "move_seconds": 4,
+        "inspect_seconds": 0.35,
+        "retry_seconds": 2,
+        "memory_seconds": 12,
+        "checked_radius_px": 20,
+        "memory_limit": 16,
+        "share_teamwork_min": 0.25
+      },
+      "search": {
+        "_comment": "Fallback search after losing an enemy: the NPC walks to points around the last known position, toward where the enemy fled, pausing at each. Used against other NPCs, or the player if `investigation` is off. `radius_min_px`/`radius_max_px` = distance of the points, `cone_degrees` = spread, `pause_*_seconds` = look time. Total time: `pursuit.search_seconds`.",
+        "radius_min_px": 60,
+        "radius_max_px": 100,
+        "pause_min_seconds": 0.2,
+        "pause_max_seconds": 0.45,
+        "cone_degrees": 140
+      },
+      "hit_reaction": {
+        "_comment": "When shot, the NPC waits a short delay, then runs to cover away from the shooter (or backs off) for up to `active_seconds`. Delay per tier: `rookie_*` (rookie/intermediate), `skilled_*` (skilled/expert), `master_*` (veteran/master). With `directional_enabled`, hits from where it aims are answered with fire; skilled+ NPCs mid-fight only react to far hits from behind, and (with `unseen_shooter_enabled`) to hits from a shooter they cannot currently see.",
+        "unseen_shooter_enabled": true,
+        "rookie_min_seconds": 0.25,
+        "rookie_max_seconds": 0.4,
+        "skilled_min_seconds": 0.15,
+        "skilled_max_seconds": 0.25,
+        "master_min_seconds": 0.08,
+        "master_max_seconds": 0.15,
+        "pending_seconds": 2,
+        "active_seconds": 2.5,
+        "directional_enabled": true,
+        "fire_angle_degrees": 35,
+        "rear_angle_degrees": 100,
+        "far_distance_px": 128,
+        "cooldown_seconds": 4,
+        "cover_distance_px": 160
+      },
+      "peek": {
+        "_comment": "Cover peeking: an NPC in cover waits, leans out to an opening, fires a short burst or feints, then ducks back. `fire_chance` = chance to shoot rather than feint (x0.75 for rookie/intermediate), `wait_*_seconds` = pause in cover (longer for patient or low-tier NPCs), `shots`/`burst_seconds` = burst size, `distance_px`/`max_path_px` = lean-out distance (8-96).",
+        "fire_chance": 0.7,
+        "fire_min_seconds": 1.2,
+        "fire_max_seconds": 3,
+        "reaction_extra_seconds": 0.9,
+        "variation_seconds": 0.35,
+        "feint_min_seconds": 0.4,
+        "feint_max_seconds": 0.65,
+        "wait_min_seconds": 0.2,
+        "wait_max_seconds": 0.6,
+        "shots": 3,
+        "burst_seconds": 0.25,
+        "deadline_seconds": 5,
+        "distance_px": 24,
+        "max_path_px": 32
+      },
+      "peek_reposition": {
+        "_comment": "After `failed_attempts` firing peeks in a row without getting a shot off, the NPC moves to another cover or firing spot up to `distance_px` away instead of peeking the same corner. With `relocation.route_enabled` on (default), failed peeks mostly favour a relocation and this short move is the fallback. `cooldown_seconds` = wait before repeating.",
+        "enabled": true,
+        "failed_attempts": 2,
+        "distance_px": 80,
+        "move_seconds": 2.5,
+        "cooldown_seconds": 8,
+        "pause_seconds": 0.25
+      },
+      "flank": {
+        "_comment": "Short side move around an obstacle to a spot that can see where an enemy was last seen. Only used when `relocation.route_enabled` is false; otherwise `relocation`/`flank_opportunity` handle side moves. `chance` (x aggression; lower for DMR/sniper) = willingness, `min_target_distance_px`/`max_target_distance_px` = allowed range, `cooldown_seconds` = gap between flanks.",
+        "enabled": true,
+        "chance": 0.9,
+        "distance_px": 128,
+        "min_target_distance_px": 64,
+        "max_target_distance_px": 320,
+        "memory_seconds": 4,
+        "move_seconds": 2.5,
+        "cooldown_seconds": 8,
+        "pause_seconds": 0.25,
+        "sprint": true
+      },
+      "reload_push": {
+        "_comment": "When an NPC sees or hears an enemy reload, or a teammate calls it out, it may rush a short way forward. `direct_chance` = chance when it noticed itself (scaled by aggression); callouts need teamwork >= `report_teamwork_min`, and expert+ NPCs with teamwork >= `guaranteed_teamwork` always go. `opportunity_seconds` = how long the opening lasts, `distance_px` = push length.",
+        "enabled": true,
+        "direct_chance": 0.65,
+        "report_teamwork_min": 0.55,
+        "guaranteed_teamwork": 0.7,
+        "reaction_seconds": 0.15,
+        "opportunity_seconds": 1.8,
+        "distance_px": 64,
+        "min_target_distance_px": 64,
+        "range_ratio": 1.5,
+        "move_seconds": 1.5,
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "suppression": {
+        "_comment": "Reaction to incoming fire. After `near_misses` bullets pass within `radius_px` in `window_seconds`, a standing, exposed NPC sprints to nearby cover (none = keeps fighting). Misses and hits also build pressure (`near_miss_pressure`, `hit_pressure`, minus `decay_per_second`) that cuts risk-taking toward `risk_floor`; above `heavy_threshold` it stops pushing and flanking.",
+        "enabled": true,
+        "near_misses": 3,
+        "window_seconds": 1.2,
+        "radius_px": 32,
+        "move_seconds": 1.5,
+        "cooldown_seconds": 8,
+        "pressure_enabled": true,
+        "near_miss_pressure": 0.25,
+        "hit_pressure": 0.45,
+        "decay_per_second": 0.18,
+        "heavy_threshold": 0.6,
+        "risk_floor": 0.25
+      },
+      "scatter": {
+        "_comment": "Spreading out on contact. At first contact, NPCs within `cluster_radius_px` of a teammate run sideways (max `opening_max_simultaneous` at once); NPCs already aiming (within `fire_angle_degrees` of a player they can see and shoot) skip that spread and any panic and shoot first for `fire_first_seconds`; contact that arrived before their own sight is re-checked for `facing_recheck_seconds`. Later spreads roll `repeat_chance` every `repeat_min_seconds`-`repeat_max_seconds`. Low-tier NPCs can panic to cover instead (`panic_*_chance`, 0 by default).",
+        "max_simultaneous": 1,
+        "fire_angle_degrees": 45,
+        "fire_first_seconds": 1.5,
+        "facing_recheck_seconds": 0.5,
+        "enabled": true,
+        "sprint": true,
+        "distance_px": 96,
+        "cluster_radius_px": 144,
+        "min_target_distance_px": 48,
+        "window_seconds": 5,
+        "move_seconds": 1.5,
+        "pause_seconds": 0.1,
+        "repeat_chance": 0.65,
+        "repeat_min_seconds": 5,
+        "repeat_max_seconds": 9,
+        "repeat_memory_seconds": 3,
+        "opening_chance": 1,
+        "rookie_scale": 1,
+        "intermediate_scale": 1,
+        "panic_rookie_chance": 0,
+        "panic_intermediate_chance": 0,
+        "opening_distance_px": 192,
+        "opening_max_simultaneous": 3
+      },
+      "engagement": {
+        "_comment": "How an NPC fights an enemy it just lost sight of. While contact is fresh (`contact_grace_seconds`) it picks: step aside for a new firing angle (`angle_weight`, within `angle_distance_px`), move closer (`advance_weight`) or hold and watch (`hold_weight`, for `hold_seconds`). Weights are relative (0-10), scaled by reposition preference, aggression and patience.",
+        "contact_grace_seconds": 1.25,
+        "hold_seconds": 1.2,
+        "angle_distance_px": 128,
+        "angle_move_seconds": 3,
+        "angle_cooldown_seconds": 2,
+        "angle_weight": 3,
+        "advance_weight": 2,
+        "hold_weight": 1,
+        "flank_weight": 1
+      },
+      "cover_assessment": {
+        "_comment": "Lets NPCs judge the cover near where they last saw the player: open, an isolated object (a crate) or continuous cover (a wall). Isolated cover makes angle, flank and advance moves likelier (`isolated_*_multiplier`) and favours grenades; continuous cover makes holding likelier (`continuous_hold_multiplier`). `near_radius_px`/`continuous_span_px` tune the classification. Player only.",
+        "enabled": true,
+        "radius_px": 96,
+        "near_radius_px": 48,
+        "continuous_span_px": 128,
+        "refresh_seconds": 1.5,
+        "evidence_seconds": 4,
+        "isolated_angle_multiplier": 1.5,
+        "isolated_flank_multiplier": 1.5,
+        "isolated_advance_multiplier": 1.4,
+        "continuous_hold_multiplier": 1.5
+      },
+      "targeting": {
+        "_comment": "Whether an NPC already fighting switches to another visible enemy. While the current target is in view: only if the new one is under `closer_ratio` of the current distance and at least `min_gain_px` nearer. Once the current target has been out of sight for `unseen_switch_seconds`, any enemy in view wins. Never within `switch_cooldown_seconds` of the last switch. An enemy inside the NPC's minimum alert distance can be picked regardless. `damage_switch`: a hit from another enemy turns the NPC to it even while the current target is in view, unless the current target is closer. `enabled: false` = never switch by sight or hit.",
+        "enabled": true,
+        "closer_ratio": 0.65,
+        "min_gain_px": 24,
+        "switch_cooldown_seconds": 1,
+        "unseen_switch_seconds": 0.5,
+        "damage_switch": true
+      },
+      "grenade": {
+        "_comment": "When NPCs throw grenades. Only NPCs carrying grenades throw; NPC data `prob_grenade_throw` sets how often, scaled by `base_weight_scale` and raised against a hidden player behind isolated (`isolated_weight_multiplier`) or continuous cover (`cover_weight_multiplier`). `isolated_priority` = throw before advancing on isolated cover. Range: `min_distance_px`-`max_distance_px` (max 256).",
+        "enabled": true,
+        "memory_seconds": 3,
+        "retry_seconds": 5,
+        "group_cooldown_seconds": 4,
+        "base_weight_scale": 4,
+        "isolated_weight_multiplier": 4,
+        "cover_weight_multiplier": 2,
+        "min_distance_px": 80,
+        "max_distance_px": 210,
+        "isolated_priority": true,
+        "assessment_wait_seconds": 0.25
+      },
+      "grenade_evasion": {
+        "_comment": "Getting away from a live grenade. Each NPC decides once per grenade. Its reaction delay starts when the grenade lands (not while it flies). Reaction delay per tier: `rookie_*` (rookie/intermediate), `skilled_*` (skilled/expert), `master_*` (veteran/master), times `reaction_scale`. A grenade outside the NPC's view (`view_angle_degrees`, centred on its aim) can be missed with `<tier>_miss_chance` times `miss_scale`; with `ally_warning` a missed grenade is still dodged when another NPC shouts \"Grenade!\" about it, after `warned_reaction_seconds` plus half its own delay. `<tier>_panic_chance` times `panic_scale` = run straight away and skip cover. With `cover_enabled` the NPC first looks for a spot within `cover_distance_px` with a wall between it and the grenade, then falls back to `fallback_margin_px` beyond the blast radius. With `shelter` it stays in that cover until the grenade goes off (at most `shelter_max_seconds`). An NPC that reacts too late to reach safety in time still runs for it (and may be caught by the blast). `enabled: false` = instant, perfect reactions.",
+        "enabled": true,
+        "view_angle_degrees": 140,
+        "rookie_min_seconds": 0.7,
+        "rookie_max_seconds": 2,
+        "skilled_min_seconds": 0.4,
+        "skilled_max_seconds": 1.1,
+        "master_min_seconds": 0.15,
+        "master_max_seconds": 0.5,
+        "rookie_miss_chance": 0.35,
+        "intermediate_miss_chance": 0.25,
+        "skilled_miss_chance": 0.15,
+        "expert_miss_chance": 0.08,
+        "veteran_miss_chance": 0.03,
+        "master_miss_chance": 0,
+        "rookie_panic_chance": 0.4,
+        "intermediate_panic_chance": 0.2,
+        "skilled_panic_chance": 0,
+        "expert_panic_chance": 0,
+        "veteran_panic_chance": 0,
+        "master_panic_chance": 0,
+        "reaction_scale": 1,
+        "miss_scale": 1,
+        "panic_scale": 1,
+        "ally_warning": true,
+        "warned_reaction_seconds": 0.25,
+        "cover_enabled": true,
+        "cover_distance_px": 96,
+        "fallback_margin_px": 48,
+        "shelter": true,
+        "shelter_max_seconds": 3
+      },
+      "roaming_movement": {
+        "_comment": "Pace on an on-camera roaming route, decided every `decide_seconds` (shared by a roaming group). Ground is open when the NPC's spot and points up to `lookahead_waypoints` ahead (16 px each) each have at most `open_blocked_cells_max` blocked 16 px cells within `open_radius_px`. Open ground: run (alerted speed) with `open_run_chance`, and with `sprint_chance` a sprint (alerted x hunter.sprint_multiplier) for `sprint_seconds`, at most once per `sprint_cooldown_seconds`. Near cover: walk, run with `covered_run_chance`. Off-camera travel speed is unchanged. Enabled for Hunters only.",
+        "enabled": false,
+        "decide_seconds": 2,
+        "lookahead_waypoints": 6,
+        "open_radius_px": 48,
+        "open_blocked_cells_max": 3,
+        "open_run_chance": 0.85,
+        "covered_run_chance": 0.15,
+        "sprint_chance": 0.3,
+        "sprint_seconds": 2.5,
+        "sprint_cooldown_seconds": 8
+      },
+      "magazine": {
+        "_comment": "Before moving in on an enemy (chase, flank, push, search) the NPC tops up a low magazine; an empty gun always reloads anyway. `solo_ratio` / `solo_rounds_max` set the rounds needed when alone (share of the magazine, capped). Lower `supported_ratio` / `supported_rounds_max` apply when an ally within `ally_radius_px` is already advancing on the same target.",
+        "enabled": true,
+        "solo_ratio": 0.25,
+        "supported_ratio": 0.08,
+        "solo_rounds_max": 8,
+        "supported_rounds_max": 3,
+        "ally_radius_px": 160
+      },
+      "vulnerability": {
+        "_comment": "How hard the NPC presses a player it has seen hurt: under `low_health_ratio` HP, bleeding, just hit, or wounded and backing off. It then approaches and flanks more (`approach_multiplier`), holds back less (`hold_multiplier`) and gets bolder (`aggression_bonus`). Scaled by training tier: `rookie_scale` 0 = ignored, `master_scale` 1 = full effect.",
+        "enabled": true,
+        "low_health_ratio": 0.4,
+        "memory_seconds": 3,
+        "hit_memory_seconds": 1.5,
+        "retreat_window_seconds": 0.75,
+        "retreat_distance_px": 20,
+        "aggression_bonus": 0.35,
+        "approach_multiplier": 2,
+        "hold_multiplier": 0.4,
+        "wounded_strength": 0.5,
+        "retreat_strength": 1,
+        "rookie_scale": 0,
+        "intermediate_scale": 0.15,
+        "skilled_scale": 0.4,
+        "expert_scale": 0.65,
+        "veteran_scale": 0.85,
+        "master_scale": 1
+      },
+      "hearing": {
+        "_comment": "Only in a fight: the NPC hears the player's footsteps within `walk_radius_px` / `run_radius_px` (less through a wall, `wall_range_multiplier`) and gets a rough area to move to or search. Sound never alerts an idle NPC or lets it shoot. With `actions_enabled` it also hears a reload or heal within `action_radius_px`. `<tier>_scale` = how strongly each tier moves in.",
+        "enabled": true,
+        "walk_radius_px": 112,
+        "run_radius_px": 224,
+        "wall_range_multiplier": 0.55,
+        "walk_uncertainty_px": 36,
+        "run_uncertainty_px": 24,
+        "wall_uncertainty_px": 20,
+        "memory_seconds": 3,
+        "event_max_age_seconds": 0.75,
+        "listen_seconds": 0.1,
+        "sight_priority_seconds": 0.35,
+        "update_distance_px": 32,
+        "update_seconds": 0.65,
+        "share_teamwork_min": 0.25,
+        "approach_multiplier": 2,
+        "rookie_scale": 0.35,
+        "intermediate_scale": 0.5,
+        "skilled_scale": 0.7,
+        "expert_scale": 0.85,
+        "veteran_scale": 1,
+        "master_scale": 1,
+        "actions_enabled": true,
+        "action_radius_px": 160
+      },
+      "defensive_reposition": {
+        "_comment": "When no armed ally is fighting nearby (within `support_radius_px`) and the enemy is too close, the NPC backs off to cover or watches from it instead of advancing. Too close = weapon range x `close_ratio`; `weight` is how often it picks this; `max_move_px` caps each move. `_weapons` makes it strong for DMR/sniper and weak for SMG/shotgun.",
+        "enabled": true,
+        "weight": 0.6,
+        "close_ratio": 0.5,
+        "distance_slack_px": 24,
+        "support_radius_px": 192,
+        "support_memory_seconds": 2,
+        "unsupported_seconds": 0.5,
+        "memory_seconds": 6,
+        "cover_probe_px": 32,
+        "min_move_px": 32,
+        "max_move_px": 96,
+        "min_gain_px": 24,
+        "move_seconds": 3,
+        "cooldown_seconds": 5,
+        "settle_seconds": 0.25,
+        "watch_peek_multiplier": 2
+      },
+      "flash_push": {
+        "_comment": "When the NPC sees the player blinded by a flashbang (or a nearby ally reports it), it rushes in to shoot before they recover, running if `sprint`. `direct_chance` = chance to react, `max_target_distance_px` = farthest player it will rush, `min_target_distance_px` = where it stops to fire, `opportunity_seconds` = longest window (never past the real flash).",
+        "enabled": true,
+        "sprint": true,
+        "max_target_distance_px": 224,
+        "direct_chance": 1,
+        "report_teamwork_min": 0,
+        "guaranteed_teamwork": 0.7,
+        "reaction_seconds": 0.05,
+        "opportunity_seconds": 5,
+        "distance_px": 192,
+        "min_target_distance_px": 80,
+        "range_ratio": 1.5,
+        "move_seconds": 5,
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "flank_opportunity": {
+        "_comment": "Makes the NPC likelier to move to a new angle when an ally is shooting at the player (`ally_fire_bonus`), the player aims at a teammate (`distracted_bonus`), or the player stays hidden for `stall_seconds` (`stalled_bonus`). The strongest bonus (capped by `max_bonus`) raises the `relocation` weight, scaled by tier (`rookie_scale` ... `master_scale`).",
+        "enabled": true,
+        "base_multiplier": 1.15,
+        "ally_fire_seconds": 1.25,
+        "ally_fire_bonus": 1.25,
+        "distracted_bonus": 2,
+        "stalled_bonus": 2,
+        "max_bonus": 2,
+        "reaction_seconds": 0.5,
+        "aim_confirm_seconds": 0.25,
+        "aim_cone_degrees": 18,
+        "stall_seconds": 4,
+        "hold_multiplier": 0.2,
+        "shooter_multiplier": 0.4,
+        "stagger_seconds": 1,
+        "rookie_scale": 0.4,
+        "intermediate_scale": 0.6,
+        "skilled_scale": 0.85,
+        "expert_scale": 1,
+        "veteran_scale": 1.2,
+        "master_scale": 1.4,
+        "angle_route_enabled": true,
+        "angle_distance_px": 112,
+        "angle_min_move_px": 32,
+        "angle_close_px": 24,
+        "angle_max_seconds": 2.5
+      },
+      "opportunity_response": {
+        "_comment": "Off by default; on for Hunters and some bosses. When the NPC itself sees the player reload or heal, training tier replaces personality: the chance to punish it is that push's `direct_chance` x `<tier>_chance` (`rookie_chance` ... `master_chance`), and `reaction_scale` cuts the reaction delay for reliable tiers. Flash rushes keep their own chance.",
+        "enabled": false,
+        "reaction_scale": 0.4,
+        "rookie_chance": 0.45,
+        "intermediate_chance": 0.6,
+        "skilled_chance": 0.8,
+        "expert_chance": 0.95,
+        "veteran_chance": 1,
+        "master_chance": 1
+      },
+      "relocation": {
+        "_comment": "After trading shots, repeated enemy peeks from one spot, or losing sight, the NPC moves to a new covered angle, usually by a wide route around the player's last known spot. `weight` = how often it picks this (relative, not a %), `cooldown_seconds` = wait between moves, `route_min_angle`/`route_max_angle` = how far around it swings. `route_enabled` false = short moves only.",
+        "enabled": true,
+        "route_enabled": true,
+        "route_min_seconds": 2.25,
+        "route_max_seconds": 3.25,
+        "route_min_angle": 55,
+        "route_max_angle": 110,
+        "route_min_move_px": 80,
+        "route_max_waypoints": 3,
+        "aim_cone_degrees": 12,
+        "aim_confirm_seconds": 0.1,
+        "lost_sight_multiplier": 0.6,
+        "failed_angle_multiplier": 1.75,
+        "route_close_px": 56,
+        "close_aim_stop_px": 80,
+        "sprint": true,
+        "weight": 2.5,
+        "memory_seconds": 8,
+        "contact_seconds": 4,
+        "patch_radius_px": 24,
+        "repeat_peek_gap_seconds": 0.35,
+        "probe_radius_px": 96,
+        "probe_seconds": 0.75,
+        "cover_multiplier": 2,
+        "repeat_peek_multiplier": 1.5,
+        "exposed_multiplier": 0.25,
+        "min_move_px": 32,
+        "distance_px": 96,
+        "cover_probe_px": 32,
+        "move_seconds": 3,
+        "cooldown_seconds": 7,
+        "pause_seconds": 0.25
+      },
+      "heal_push": {
+        "_comment": "When the NPC sees (or hears, see `hearing`) the player start using medicine, it may step in to punish them. `direct_chance` = base chance to react (also shaped by aggression, teamwork for ally reports, or `opportunity_response`), `reaction_seconds` = delay, `opportunity_seconds` = window, `distance_px` = how far it moves. Weapon chase limits still apply.",
+        "enabled": true,
+        "direct_chance": 0.8,
+        "report_teamwork_min": 0.55,
+        "guaranteed_teamwork": 0.7,
+        "reaction_seconds": 0.2,
+        "opportunity_seconds": 3,
+        "distance_px": 64,
+        "min_target_distance_px": 64,
+        "range_ratio": 1.5,
+        "move_seconds": 2,
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "covering_fire": {
+        "_comment": "When a nearby teammate fighting the same player reloads or advances, an NPC with teamwork of at least `teamwork_min` stops and fires a short burst at the player's last seen spot to cover them, even if the player is out of sight, never through allies. `max_shots` / `burst_seconds` limit the burst, `min_rounds` / `reserve_rounds` the ammo, `cooldown_seconds` the gap.",
+        "enabled": true,
+        "teamwork_min": 0.55,
+        "memory_seconds": 2,
+        "burst_seconds": 1.2,
+        "cooldown_seconds": 4,
+        "max_shots": 4,
+        "min_rounds": 6,
+        "reserve_rounds": 3,
+        "opening_radius_px": 32,
+        "ally_clearance_px": 16
+      },
+      "shoot_retreat": {
+        "_comment": "Off by default; only Phantom uses it. Hit-and-run cycle: the NPC fires `shots` aimed shots (for at most `burst_seconds`), then backs away to gain range, not shooting while it moves. It backs off first if the player is closer than `min_distance_px`, stops retreating near `preferred_distance_px`, and moves at most `distance_px` per retreat.",
+        "enabled": false,
+        "sprint": true,
+        "shots": 3,
+        "burst_seconds": 3,
+        "min_distance_px": 160,
+        "preferred_distance_px": 280,
+        "distance_px": 128,
+        "min_move_px": 48,
+        "distance_gain_px": 32,
+        "move_seconds": 6,
+        "memory_seconds": 4,
+        "settle_seconds": 0.25,
+        "cooldown_seconds": 0.5,
+        "retry_seconds": 1.5
+      },
+      "hunter": {
+        "_comment": "Off by default; on for Hunters and bosses Arman, Kibba, Rotking, Devil. In a fight it knows the player's health, bleeding, reload and healing within `intel_radius_px`, even through walls, and pushes a weak player (`low_health_ratio`). It also runs faster (`sprint_multiplier`, max 1.5), peeks fast from cover (`cover_peek_chance`). Its firing peeks only shoot on real sight; the old `prefire_*` keys are accepted but ignored.",
+        "relocate_after_burst": false,
+        "enabled": false,
+        "sprint_multiplier": 1.18,
+        "sprint_reload": true,
+        "intel_radius_px": 336,
+        "intel_memory_seconds": 6,
+        "sample_seconds": 0.2,
+        "intent_seconds": 3,
+        "low_health_ratio": 0.45,
+        "bleeding_health_ratio": 0.7,
+        "safe_health_ratio": 0.35,
+        "hit_memory_seconds": 2,
+        "peek_min_seconds": 0.18,
+        "peek_max_seconds": 0.32,
+        "cover_peek_chance": 0.8,
+        "cover_peek_limit": 2
+      },
+      "awareness": {
+        "_comment": "Alertness before spotting anyone: on patrol or idle the NPC glances aside every `scan_min_seconds`-`scan_max_seconds` (behind every `rear_scan_every` looks) and spots a player in view faster (`acquisition_multiplier`, plus `trained_multiplier` from skilled up). `perception_steps` = frames between sight checks. `night_sight_multiplier` scales sight range and cone at night.",
+        "enabled": true,
+        "acquisition_multiplier": 1.35,
+        "trained_multiplier": 1.75,
+        "perception_steps": 3,
+        "scan_min_seconds": 1.2,
+        "scan_max_seconds": 2,
+        "scan_hold_seconds": 0.55,
+        "scan_angle_degrees": 95,
+        "rear_scan_every": 3,
+        "night_sight_multiplier": 0.8
+      },
+      "routines": {
+        "_comment": "Life outside combat. A non-hostile player aiming at the NPC within `aim_notice_distance_px` makes it and nearby group mates stop and aim back for at least `aim_min_seconds`. It walks to dead allies it spots (`body_notice_distance_px`), takes breaks to drink, smoke or eat (`leisure_chance`; Hunters may play guitar at a campfire) and wanders near its post (`wander_radius_px`).",
+        "aim_cursor_radius_px": 12,
+        "aim_notice_distance_px": 200,
+        "aim_group_distance_px": 300,
+        "aim_min_seconds": 2.5,
+        "aim_linger_seconds": 0.5,
+        "aim_line_repeat_seconds": 6,
+        "body_notice_distance_px": 260,
+        "activity_limit_seconds": 6,
+        "leisure_chance": 0.2,
+        "leisure_interval_seconds": 10,
+        "leisure_seconds": 3,
+        "campfire_notice_distance_px": 160,
+        "campfire_seconds": 5,
+        "wander_chance": 0.55,
+        "wander_radius_px": 64
+      }
+    },
+    "_weapons": {
+      "pistol": {
+        "spacing": {
+          "near_ratio": 0.25,
+          "far_ratio": 1.15
+        },
+        "interception": {
+          "chance": 0.35,
+          "hold_max_seconds": 2
+        },
+        "pursuit": {
+          "direct_chase_chance": 1,
+          "hold_min_seconds": 0.05,
+          "hold_max_seconds": 0.2,
+          "stop_distance_px": 32,
+          "advance_distance_px": 96,
+          "sprint_aggression_min": 0.45,
+          "ally_sprint_aggression_min": 0.15,
+          "sprint_stop_distance_px": 64
+        },
+        "defensive_reposition": {
+          "weight": 0.4,
+          "close_ratio": 0.4,
+          "max_move_px": 80
+        }
+      },
+      "smg": {
+        "strafe": {
+          "weight": 2
+        },
+        "tactics": {
+          "push_weight": 3
+        },
+        "spacing": {
+          "near_ratio": 0.2,
+          "far_ratio": 1.05,
+          "weight": 2
+        },
+        "interception": {
+          "chance": 0.25
+        },
+        "flank": {
+          "chance": 0.85
+        },
+        "pursuit": {
+          "direct_chase_chance": 1,
+          "hold_min_seconds": 0.05,
+          "hold_max_seconds": 0.2,
+          "stop_distance_px": 24,
+          "advance_distance_px": 112,
+          "sprint_aggression_min": 0.35,
+          "ally_sprint_aggression_min": 0.1,
+          "sprint_stop_distance_px": 56
+        },
+        "defensive_reposition": {
+          "weight": 0.25,
+          "close_ratio": 0.25,
+          "max_move_px": 80
+        }
+      },
+      "shotgun": {
+        "strafe": {
+          "weight": 0.8
+        },
+        "spacing": {
+          "near_ratio": 0.15,
+          "far_ratio": 1.05,
+          "weight": 2
+        },
+        "interception": {
+          "chance": 0.35,
+          "hold_max_seconds": 2
+        },
+        "flank": {
+          "chance": 0.8
+        },
+        "pursuit": {
+          "direct_chase_chance": 1,
+          "hold_min_seconds": 0.05,
+          "hold_max_seconds": 0.2,
+          "stop_distance_px": 24,
+          "advance_distance_px": 112,
+          "sprint_aggression_min": 0.35,
+          "ally_sprint_aggression_min": 0.1,
+          "sprint_stop_distance_px": 48
+        },
+        "defensive_reposition": {
+          "weight": 0.2,
+          "close_ratio": 0.2,
+          "max_move_px": 64
+        }
+      },
+      "rifle": {},
+      "dmr": {
+        "pursuit": {
+          "chase_chance": 0,
+          "direct_chase_chance": 0.8,
+          "hold_min_seconds": 0.4,
+          "hold_max_seconds": 0.9,
+          "stop_distance_px": 80,
+          "advance_distance_px": 64,
+          "sprint_aggression_min": 0.85,
+          "ally_sprint_aggression_min": 0.75,
+          "sprint_stop_distance_px": 112
+        },
+        "strafe": {
+          "weight": 0.7
+        },
+        "spacing": {
+          "near_ratio": 0.5,
+          "far_ratio": 1.35
+        },
+        "interception": {
+          "chance": 0.85,
+          "hold_max_seconds": 4
+        },
+        "flank": {
+          "chance": 0.2
+        },
+        "defensive_reposition": {
+          "weight": 6,
+          "close_ratio": 0.85,
+          "max_move_px": 112
+        }
+      },
+      "sniper": {
+        "pursuit": {
+          "chase_chance": 0.05,
+          "direct_chase_chance": 0.15,
+          "hold_min_seconds": 2,
+          "hold_max_seconds": 4,
+          "stop_distance_px": 96,
+          "advance_distance_px": 48,
+          "sprint_aggression_min": 1,
+          "ally_sprint_aggression_min": 1,
+          "sprint_stop_distance_px": 128
+        },
+        "strafe": {
+          "weight": 0.25
+        },
+        "spacing": {
+          "near_ratio": 0.6,
+          "far_ratio": 1.5
+        },
+        "interception": {
+          "chance": 0.95,
+          "hold_max_seconds": 5
+        },
+        "flank": {
+          "chance": 0.1
+        },
+        "defensive_reposition": {
+          "weight": 8,
+          "close_ratio": 1,
+          "max_move_px": 128
+        }
+      }
+    },
+    "safe_human": {
+      "schema_version": 1
+    },
+    "hunter": {
+      "roaming_movement": {
+        "_comment": "Hunters move like players on their roaming routes: they run across open ground instead of walking.",
+        "enabled": true
+      },
+      "schema_version": 1,
+      "training": "skilled",
+      "traits": {
+        "aggression": [
+          0.25,
+          0.8
+        ],
+        "risk_tolerance": [
+          0.2,
+          0.75
+        ],
+        "patience": [
+          0.25,
+          0.85
+        ],
+        "reposition_preference": [
+          0.25,
+          0.85
+        ],
+        "teamwork": [
+          0.2,
+          0.6
+        ]
+      },
+      "personality_pool": [
+        {
+          "id": "assault",
+          "weight": 1,
+          "traits": {
+            "aggression": [
+              0.75,
+              0.9
+            ],
+            "risk_tolerance": [
+              0.6,
+              0.8
+            ],
+            "patience": [
+              0.2,
+              0.4
+            ],
+            "reposition_preference": [
+              0.6,
+              0.8
+            ],
+            "teamwork": [
+              0.2,
+              0.45
+            ]
+          }
+        },
+        {
+          "id": "opportunist",
+          "weight": 1,
+          "traits": {
+            "aggression": [
+              0.45,
+              0.65
+            ],
+            "risk_tolerance": [
+              0.35,
+              0.55
+            ],
+            "patience": [
+              0.5,
+              0.7
+            ],
+            "reposition_preference": [
+              0.55,
+              0.75
+            ],
+            "teamwork": [
+              0.3,
+              0.6
+            ]
+          }
+        },
+        {
+          "id": "patient",
+          "weight": 1,
+          "traits": {
+            "aggression": [
+              0.2,
+              0.4
+            ],
+            "risk_tolerance": [
+              0.25,
+              0.45
+            ],
+            "patience": [
+              0.8,
+              0.95
+            ],
+            "reposition_preference": [
+              0.3,
+              0.45
+            ],
+            "teamwork": [
+              0.25,
+              0.5
+            ]
+          }
+        },
+        {
+          "id": "mobile",
+          "weight": 1,
+          "traits": {
+            "aggression": [
+              0.5,
+              0.75
+            ],
+            "risk_tolerance": [
+              0.4,
+              0.65
+            ],
+            "patience": [
+              0.3,
+              0.5
+            ],
+            "reposition_preference": [
+              0.85,
+              0.95
+            ],
+            "teamwork": [
+              0.2,
+              0.5
+            ]
+          }
+        },
+        {
+          "id": "survivalist",
+          "weight": 1,
+          "traits": {
+            "aggression": [
+              0.2,
+              0.35
+            ],
+            "risk_tolerance": [
+              0.1,
+              0.25
+            ],
+            "patience": [
+              0.65,
+              0.85
+            ],
+            "reposition_preference": [
+              0.6,
+              0.8
+            ],
+            "teamwork": [
+              0.25,
+              0.5
+            ]
+          }
+        }
+      ],
+      "pursuit": {
+        "max_distance_px": 960,
+        "lost_contact_seconds": 12,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.1,
+        "direct_chase_scale": 1.1,
+        "hold_scale": 0.65,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1
+      },
+      "abandonment": {
+        "enabled": true,
+        "health_ratio": 0.3,
+        "cooldown_seconds": 15
+      },
+      "weapon_overrides": {
+        "dmr": {
+          "pursuit": {
+            "chase_chance": 0.7,
+            "chase_aggression_min": 0.65
+          }
+        }
+      },
+      "opportunity_response": {
+        "enabled": true
+      },
+      "relocation": {
+        "enabled": true,
+        "route_enabled": true,
+        "weight": 10,
+        "route_min_seconds": 3,
+        "route_max_seconds": 4,
+        "route_min_angle": 65,
+        "route_max_angle": 135,
+        "route_min_move_px": 96,
+        "cooldown_seconds": 2,
+        "pause_seconds": 0.25
+      },
+      "reload_push": {
+        "direct_chance": 1,
+        "pause_seconds": 0.25
+      },
+      "strafe": {
+        "cooldown_seconds": 1.25,
+        "pause_seconds": 0.25
+      },
+      "flank": {
+        "cooldown_seconds": 5,
+        "pause_seconds": 0.25
+      },
+      "peek_reposition": {
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "hearing": {
+        "walk_radius_px": 168,
+        "run_radius_px": 336
+      },
+      "hunter": {
+        "enabled": true
+      },
+      "awareness": {
+        "acquisition_multiplier": 1.6,
+        "perception_steps": 2,
+        "scan_min_seconds": 0.45,
+        "scan_max_seconds": 0.8,
+        "scan_hold_seconds": 0.45,
+        "scan_angle_degrees": 110
+      },
+      "tactics": {
+        "peek_weight": 6
+      },
+      "peek": {
+        "distance_px": 40,
+        "max_path_px": 64
+      }
+    },
+    "green_army": {
+      "schema_version": 1,
+      "training": "skilled",
+      "traits": {
+        "aggression": [
+          0.5,
+          0.6
+        ],
+        "risk_tolerance": [
+          0.35,
+          0.45
+        ],
+        "patience": [
+          0.6,
+          0.7
+        ],
+        "reposition_preference": [
+          0.45,
+          0.55
+        ],
+        "teamwork": [
+          0.85,
+          0.95
+        ]
+      },
+      "approach": {
+        "memory_seconds": 8,
+        "spacing_px": 80,
+        "side_weight": 2,
+        "crowd_weight": 4
+      },
+      "pursuit": {
+        "max_distance_px": 800,
+        "lost_contact_seconds": 10,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.15,
+        "direct_chase_scale": 1,
+        "hold_scale": 1,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1
+      },
+      "relocation": {
+        "weight": 6,
+        "route_min_seconds": 3,
+        "route_max_seconds": 4,
+        "route_min_angle": 65,
+        "route_max_angle": 135,
+        "route_min_move_px": 96,
+        "cooldown_seconds": 6
+      },
+      "communication": {
+        "max_pushers": 4
+      }
+    },
+    "crimson_corp": {
+      "grenade_evasion": {
+        "_comment": "Crimson is drilled: faster reactions, half the missed grenades and panics.",
+        "reaction_scale": 0.85,
+        "miss_scale": 0.5,
+        "panic_scale": 0.5
+      },
+      "schema_version": 1,
+      "training": "skilled",
+      "traits": {
+        "aggression": [
+          0.45,
+          0.6
+        ],
+        "risk_tolerance": [
+          0.25,
+          0.4
+        ],
+        "patience": [
+          0.65,
+          0.8
+        ],
+        "reposition_preference": [
+          0.6,
+          0.75
+        ],
+        "teamwork": [
+          0.8,
+          0.95
+        ]
+      },
+      "approach": {
+        "memory_seconds": 8,
+        "spacing_px": 88,
+        "side_weight": 2,
+        "crowd_weight": 4.5
+      },
+      "pursuit": {
+        "max_distance_px": 800,
+        "lost_contact_seconds": 10,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.2,
+        "direct_chase_scale": 0.9,
+        "hold_scale": 1.25,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1
+      },
+      "relocation": {
+        "weight": 7,
+        "route_min_seconds": 3,
+        "route_max_seconds": 4,
+        "route_min_angle": 65,
+        "route_max_angle": 135,
+        "route_min_move_px": 96,
+        "cooldown_seconds": 5
+      },
+      "communication": {
+        "max_pushers": 4
+      },
+      "tactics": {
+        "cover_weight": 2.25,
+        "peek_weight": 4.5
+      },
+      "reload_push": {
+        "direct_chance": 0.9,
+        "reaction_seconds": 0.1
+      },
+      "heal_push": {
+        "direct_chance": 1,
+        "reaction_seconds": 0.15
+      },
+      "vulnerability": {
+        "aggression_bonus": 0.45,
+        "approach_multiplier": 2.5,
+        "hold_multiplier": 0.3
+      }
+    },
+    "bandit": {
+      "grenade_evasion": {
+        "_comment": "Bandits are sloppy: slower to react, miss more grenades, panic more.",
+        "reaction_scale": 1.25,
+        "miss_scale": 1.3,
+        "panic_scale": 1.25
+      },
+      "abandonment": {
+        "enabled": true,
+        "health_ratio": 0.4
+      },
+      "schema_version": 1,
+      "training": "rookie",
+      "traits": {
+        "aggression": [
+          0.35,
+          0.7
+        ],
+        "risk_tolerance": [
+          0.3,
+          0.6
+        ],
+        "patience": [
+          0.25,
+          0.6
+        ],
+        "reposition_preference": [
+          0.2,
+          0.45
+        ],
+        "teamwork": [
+          0.2,
+          0.5
+        ]
+      },
+      "approach": {
+        "memory_seconds": 3,
+        "spacing_px": 40,
+        "side_weight": 0.6,
+        "crowd_weight": 1.5
+      },
+      "pursuit": {
+        "max_distance_px": 640,
+        "lost_contact_seconds": 8,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.2,
+        "direct_chase_scale": 1,
+        "hold_scale": 1,
+        "tracking_rookie_scale": 0.3,
+        "tracking_intermediate_scale": 0.4,
+        "tracking_skilled_scale": 0.5,
+        "tracking_expert_scale": 0.6,
+        "tracking_veteran_scale": 0.7,
+        "tracking_master_scale": 0.8
+      },
+      "relocation": {
+        "weight": 1,
+        "route_min_seconds": 1.75,
+        "route_max_seconds": 2.5,
+        "route_min_angle": 45,
+        "route_max_angle": 90,
+        "route_min_move_px": 64,
+        "route_max_waypoints": 2,
+        "cooldown_seconds": 10
+      },
+      "scatter": {
+        "rookie_scale": 0.75,
+        "intermediate_scale": 0.9,
+        "panic_rookie_chance": 0.25,
+        "panic_intermediate_chance": 0.15
+      },
+      "tactics": {
+        "shoot_weight": 1.4,
+        "peek_weight": 1.8
+      },
+      "engagement": {
+        "angle_weight": 1.2,
+        "advance_weight": 2.2,
+        "hold_weight": 0.85
+      },
+      "strafe": {
+        "weight": 0.75,
+        "cooldown_seconds": 5
+      },
+      "flank_opportunity": {
+        "base_multiplier": 1,
+        "ally_fire_bonus": 0.5,
+        "distracted_bonus": 0.65,
+        "stalled_bonus": 1,
+        "reaction_seconds": 0.8
+      },
+      "reload_push": {
+        "direct_chance": 0.35,
+        "reaction_seconds": 0.3
+      },
+      "heal_push": {
+        "direct_chance": 0.45,
+        "reaction_seconds": 0.35
+      },
+      "vulnerability": {
+        "aggression_bonus": 0.15,
+        "approach_multiplier": 1.35
+      },
+      "grenade": {
+        "isolated_priority": false
+      }
+    },
+    "watcher": {
+      "grenade_evasion": {
+        "_comment": "Watchers are the most disciplined: fastest reactions, never miss a grenade or panic.",
+        "reaction_scale": 0.8,
+        "miss_scale": 0,
+        "panic_scale": 0
+      },
+      "schema_version": 1,
+      "training": "skilled",
+      "traits": {
+        "aggression": [
+          0.65,
+          0.8
+        ],
+        "risk_tolerance": [
+          0.65,
+          0.8
+        ],
+        "patience": [
+          0.5,
+          0.65
+        ],
+        "reposition_preference": [
+          0.4,
+          0.55
+        ],
+        "teamwork": [
+          0.8,
+          0.95
+        ]
+      },
+      "approach": {
+        "memory_seconds": 8,
+        "spacing_px": 80,
+        "side_weight": 2,
+        "crowd_weight": 4
+      },
+      "pursuit": {
+        "max_distance_px": 800,
+        "lost_contact_seconds": 10,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.1,
+        "direct_chase_scale": 1.05,
+        "hold_scale": 0.7,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1
+      },
+      "relocation": {
+        "weight": 5,
+        "route_min_seconds": 3,
+        "route_max_seconds": 4,
+        "route_min_angle": 65,
+        "route_max_angle": 135,
+        "route_min_move_px": 96,
+        "cooldown_seconds": 7
+      },
+      "communication": {
+        "max_pushers": 4
+      },
+      "tactics": {
+        "cover_weight": 2
+      },
+      "engagement": {
+        "advance_weight": 2.6,
+        "hold_weight": 0.9
+      },
+      "suppression": {
+        "near_misses": 4,
+        "near_miss_pressure": 0.16,
+        "hit_pressure": 0.32,
+        "decay_per_second": 0.24,
+        "heavy_threshold": 0.75,
+        "risk_floor": 0.5
+      }
+    },
+    "boss_lazar": {
+      "abandonment": {
+        "enabled": false,
+        "health_ratio": 0.4
+      },
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.5,
+        "risk_tolerance": 0.45,
+        "patience": 0.35,
+        "reposition_preference": 0.95,
+        "teamwork": 0.85
+      },
+      "approach": {
+        "memory_seconds": 3,
+        "spacing_px": 40,
+        "side_weight": 0.6,
+        "crowd_weight": 1.5
+      },
+      "pursuit": {
+        "max_distance_px": 320,
+        "lost_contact_seconds": 8,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.2,
+        "direct_chase_scale": 1,
+        "hold_scale": 1,
+        "tracking_rookie_scale": 0.3,
+        "tracking_intermediate_scale": 0.4,
+        "tracking_skilled_scale": 0.5,
+        "tracking_expert_scale": 0.6,
+        "tracking_veteran_scale": 0.7,
+        "tracking_master_scale": 0.8,
+        "chase_chance": 0
+      },
+      "relocation": {
+        "weight": 9,
+        "route_min_seconds": 1.5,
+        "route_max_seconds": 2.5,
+        "route_min_angle": 45,
+        "route_max_angle": 90,
+        "route_min_move_px": 48,
+        "route_max_waypoints": 2,
+        "cooldown_seconds": 1.8
+      },
+      "scatter": {
+        "rookie_scale": 0.75,
+        "intermediate_scale": 0.9,
+        "panic_rookie_chance": 0.25,
+        "panic_intermediate_chance": 0.15
+      },
+      "tactics": {
+        "shoot_weight": 1.2,
+        "peek_weight": 3,
+        "cover_weight": 2
+      },
+      "engagement": {
+        "angle_weight": 6,
+        "advance_weight": 2.2,
+        "hold_weight": 0.4
+      },
+      "strafe": {
+        "weight": 2,
+        "cooldown_seconds": 2.5
+      },
+      "flank_opportunity": {
+        "base_multiplier": 1.2,
+        "ally_fire_bonus": 1.5,
+        "distracted_bonus": 0.65,
+        "stalled_bonus": 1,
+        "reaction_seconds": 0.8
+      },
+      "reload_push": {
+        "direct_chance": 0.35,
+        "reaction_seconds": 0.3,
+        "enabled": false
+      },
+      "heal_push": {
+        "direct_chance": 0.45,
+        "reaction_seconds": 0.35,
+        "enabled": false
+      },
+      "vulnerability": {
+        "aggression_bonus": 0.15,
+        "approach_multiplier": 1.35
+      },
+      "grenade": {
+        "isolated_priority": false
+      },
+      "personality_pool": [],
+      "flash_push": {
+        "enabled": false
+      },
+      "interception": {
+        "enabled": false
+      },
+      "firing": {
+        "burst_min_seconds": 0.45,
+        "burst_max_seconds": 1,
+        "burst_extra_seconds": 0.35
+      }
+    },
+    "boss_orel": {
+      "abandonment": {
+        "enabled": false,
+        "health_ratio": 0.4
+      },
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.3,
+        "risk_tolerance": 0.25,
+        "patience": 0.85,
+        "reposition_preference": 0.25,
+        "teamwork": 0.75
+      },
+      "approach": {
+        "memory_seconds": 3,
+        "spacing_px": 40,
+        "side_weight": 0.6,
+        "crowd_weight": 1.5
+      },
+      "pursuit": {
+        "max_distance_px": 288,
+        "lost_contact_seconds": 8,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.2,
+        "direct_chase_scale": 1,
+        "hold_scale": 1,
+        "tracking_rookie_scale": 0.3,
+        "tracking_intermediate_scale": 0.4,
+        "tracking_skilled_scale": 0.5,
+        "tracking_expert_scale": 0.6,
+        "tracking_veteran_scale": 0.7,
+        "tracking_master_scale": 0.8,
+        "chase_chance": 0
+      },
+      "relocation": {
+        "weight": 0.5,
+        "route_min_seconds": 1.75,
+        "route_max_seconds": 2.5,
+        "route_min_angle": 45,
+        "route_max_angle": 90,
+        "route_min_move_px": 64,
+        "route_max_waypoints": 2,
+        "cooldown_seconds": 9,
+        "route_enabled": false
+      },
+      "scatter": {
+        "rookie_scale": 0.75,
+        "intermediate_scale": 0.9,
+        "panic_rookie_chance": 0.25,
+        "panic_intermediate_chance": 0.15,
+        "enabled": false,
+        "opening_chance": 0
+      },
+      "tactics": {
+        "shoot_weight": 1.5,
+        "peek_weight": 9,
+        "cover_weight": 6
+      },
+      "engagement": {
+        "angle_weight": 1,
+        "advance_weight": 2.2,
+        "hold_weight": 3
+      },
+      "strafe": {
+        "weight": 0.2,
+        "cooldown_seconds": 5
+      },
+      "flank_opportunity": {
+        "base_multiplier": 1,
+        "ally_fire_bonus": 0.5,
+        "distracted_bonus": 0.65,
+        "stalled_bonus": 1,
+        "reaction_seconds": 0.8,
+        "enabled": false
+      },
+      "reload_push": {
+        "direct_chance": 0.35,
+        "reaction_seconds": 0.3,
+        "enabled": false
+      },
+      "heal_push": {
+        "direct_chance": 0.45,
+        "reaction_seconds": 0.35,
+        "enabled": false
+      },
+      "vulnerability": {
+        "aggression_bonus": 0.15,
+        "approach_multiplier": 1.35
+      },
+      "grenade": {
+        "isolated_priority": false
+      },
+      "personality_pool": [],
+      "flash_push": {
+        "enabled": false
+      },
+      "interception": {
+        "enabled": false
+      },
+      "flank": {
+        "enabled": false
+      },
+      "peek": {
+        "fire_chance": 0.9,
+        "shots": 2,
+        "burst_seconds": 0.45,
+        "wait_min_seconds": 0.35,
+        "wait_max_seconds": 0.75
+      },
+      "defensive_reposition": {
+        "weight": 6,
+        "watch_peek_multiplier": 2.5
+      }
+    },
+    "boss_arman": {
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.7,
+        "risk_tolerance": 0.55,
+        "patience": 0.35,
+        "reposition_preference": 0.9,
+        "teamwork": 0.35
+      },
+      "personality_pool": [],
+      "pursuit": {
+        "max_distance_px": 960,
+        "lost_contact_seconds": 12,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.1,
+        "direct_chase_scale": 1.1,
+        "hold_scale": 0.65,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1
+      },
+      "abandonment": {
+        "enabled": false,
+        "health_ratio": 0.3,
+        "cooldown_seconds": 15
+      },
+      "weapon_overrides": {
+        "dmr": {
+          "pursuit": {
+            "chase_chance": 0.7,
+            "chase_aggression_min": 0.65
+          }
+        }
+      },
+      "opportunity_response": {
+        "enabled": true
+      },
+      "relocation": {
+        "enabled": true,
+        "route_enabled": true,
+        "weight": 10,
+        "route_min_seconds": 2,
+        "route_max_seconds": 3.5,
+        "route_min_angle": 65,
+        "route_max_angle": 125,
+        "route_min_move_px": 96,
+        "cooldown_seconds": 1.5,
+        "pause_seconds": 0.25
+      },
+      "reload_push": {
+        "direct_chance": 1,
+        "pause_seconds": 0.25
+      },
+      "strafe": {
+        "cooldown_seconds": 1.25,
+        "pause_seconds": 0.25
+      },
+      "flank": {
+        "cooldown_seconds": 5,
+        "pause_seconds": 0.25
+      },
+      "peek_reposition": {
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "hearing": {
+        "walk_radius_px": 168,
+        "run_radius_px": 336
+      },
+      "hunter": {
+        "enabled": true,
+        "relocate_after_burst": true,
+        "cover_peek_chance": 0.35,
+        "cover_peek_limit": 1
+      },
+      "awareness": {
+        "acquisition_multiplier": 1.6,
+        "perception_steps": 2,
+        "scan_min_seconds": 0.45,
+        "scan_max_seconds": 0.8,
+        "scan_hold_seconds": 0.45,
+        "scan_angle_degrees": 110
+      },
+      "tactics": {
+        "peek_weight": 6
+      },
+      "peek": {
+        "distance_px": 40,
+        "max_path_px": 64,
+        "shots": 3
+      },
+      "firing": {
+        "burst_min_seconds": 0.4,
+        "burst_max_seconds": 1.1,
+        "burst_extra_seconds": 0.35
+      }
+    },
+    "boss_phantom": {
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.2,
+        "risk_tolerance": 0.35,
+        "patience": 0.45,
+        "reposition_preference": 0.75,
+        "teamwork": 0.3
+      },
+      "personality_pool": [],
+      "pursuit": {
+        "max_distance_px": 1280,
+        "lost_contact_seconds": 12,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.1,
+        "direct_chase_scale": 1.1,
+        "hold_scale": 0.65,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1,
+        "chase_chance": 0,
+        "stop_distance_px": 160
+      },
+      "abandonment": {
+        "enabled": false,
+        "health_ratio": 0.3,
+        "cooldown_seconds": 15
+      },
+      "weapon_overrides": {
+        "dmr": {
+          "pursuit": {
+            "chase_chance": 0,
+            "chase_aggression_min": 0
+          }
+        }
+      },
+      "opportunity_response": {
+        "enabled": true
+      },
+      "relocation": {
+        "enabled": true,
+        "route_enabled": true,
+        "weight": 1,
+        "route_min_seconds": 3,
+        "route_max_seconds": 4,
+        "route_min_angle": 30,
+        "route_max_angle": 60,
+        "route_min_move_px": 96,
+        "cooldown_seconds": 5,
+        "pause_seconds": 0.25
+      },
+      "reload_push": {
+        "direct_chance": 1,
+        "pause_seconds": 0.25,
+        "enabled": false
+      },
+      "strafe": {
+        "cooldown_seconds": 1.25,
+        "pause_seconds": 0.25,
+        "weight": 0.2
+      },
+      "flank": {
+        "cooldown_seconds": 5,
+        "pause_seconds": 0.25
+      },
+      "peek_reposition": {
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "hearing": {
+        "walk_radius_px": 168,
+        "run_radius_px": 336
+      },
+      "hunter": {
+        "enabled": false
+      },
+      "awareness": {
+        "acquisition_multiplier": 1.6,
+        "perception_steps": 2,
+        "scan_min_seconds": 0.45,
+        "scan_max_seconds": 0.8,
+        "scan_hold_seconds": 0.45,
+        "scan_angle_degrees": 110
+      },
+      "tactics": {
+        "peek_weight": 1,
+        "cover_weight": 1
+      },
+      "peek": {
+        "distance_px": 40,
+        "max_path_px": 64
+      },
+      "heal_push": {
+        "enabled": false
+      },
+      "flash_push": {
+        "enabled": false
+      },
+      "interception": {
+        "enabled": false
+      },
+      "shoot_retreat": {
+        "enabled": true,
+        "sprint": true,
+        "shots": 3,
+        "burst_seconds": 3,
+        "min_distance_px": 160,
+        "preferred_distance_px": 280,
+        "distance_px": 128,
+        "min_move_px": 48,
+        "distance_gain_px": 32,
+        "move_seconds": 6,
+        "memory_seconds": 4,
+        "settle_seconds": 0.25,
+        "cooldown_seconds": 0.5,
+        "retry_seconds": 1.5
+      },
+      "defensive_reposition": {
+        "enabled": false
+      },
+      "scatter": {
+        "enabled": false,
+        "opening_chance": 0
+      },
+      "spacing": {
+        "near_ratio": 0.95,
+        "far_ratio": 1.5,
+        "weight": 4
+      },
+      "vulnerability": {
+        "enabled": false
+      },
+      "grenade": {
+        "enabled": false
+      }
+    },
+    "boss_kibba": {
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.95,
+        "risk_tolerance": 0.9,
+        "patience": 0.15,
+        "reposition_preference": 0.55,
+        "teamwork": 0.4
+      },
+      "personality_pool": [],
+      "pursuit": {
+        "max_distance_px": 2400,
+        "lost_contact_seconds": 25,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.05,
+        "direct_chase_scale": 1.25,
+        "hold_scale": 0.2,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1,
+        "chase_chance": 1,
+        "direct_chase_chance": 1,
+        "hold_min_seconds": 0,
+        "hold_max_seconds": 0.08,
+        "advance_distance_px": 128,
+        "stop_distance_px": 24,
+        "sprint_aggression_min": 0,
+        "sprint_stop_distance_px": 48
+      },
+      "abandonment": {
+        "enabled": false,
+        "health_ratio": 0.3,
+        "cooldown_seconds": 15
+      },
+      "weapon_overrides": {
+        "dmr": {
+          "pursuit": {
+            "chase_chance": 0.7,
+            "chase_aggression_min": 0.65
+          }
+        }
+      },
+      "opportunity_response": {
+        "enabled": true
+      },
+      "relocation": {
+        "enabled": true,
+        "route_enabled": true,
+        "weight": 3,
+        "route_min_seconds": 1,
+        "route_max_seconds": 2,
+        "route_min_angle": 40,
+        "route_max_angle": 80,
+        "route_min_move_px": 48,
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "reload_push": {
+        "direct_chance": 1,
+        "pause_seconds": 0.25
+      },
+      "strafe": {
+        "cooldown_seconds": 1.25,
+        "pause_seconds": 0.25
+      },
+      "flank": {
+        "cooldown_seconds": 5,
+        "pause_seconds": 0.25
+      },
+      "peek_reposition": {
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "hearing": {
+        "walk_radius_px": 168,
+        "run_radius_px": 336
+      },
+      "hunter": {
+        "enabled": true,
+        "sprint_multiplier": 1.35,
+        "cover_peek_chance": 1,
+        "cover_peek_limit": 4
+      },
+      "awareness": {
+        "acquisition_multiplier": 1.6,
+        "perception_steps": 2,
+        "scan_min_seconds": 0.45,
+        "scan_max_seconds": 0.8,
+        "scan_hold_seconds": 0.45,
+        "scan_angle_degrees": 110
+      },
+      "tactics": {
+        "peek_weight": 9,
+        "cover_weight": 1,
+        "push_weight": 5
+      },
+      "peek": {
+        "distance_px": 40,
+        "max_path_px": 64,
+        "wait_min_seconds": 0.1,
+        "wait_max_seconds": 0.2,
+        "fire_chance": 0.95
+      },
+      "engagement": {
+        "advance_weight": 6,
+        "hold_weight": 0.1
+      },
+      "spacing": {
+        "near_ratio": 0.15,
+        "far_ratio": 0.8
+      },
+      "defensive_reposition": {
+        "enabled": false
+      },
+      "suppression": {
+        "near_misses": 5,
+        "near_miss_pressure": 0.12,
+        "hit_pressure": 0.25,
+        "decay_per_second": 0.3,
+        "heavy_threshold": 0.8,
+        "risk_floor": 0.65
+      }
+    },
+    "boss_valentine": {
+      "abandonment": {
+        "enabled": false,
+        "health_ratio": 0.4
+      },
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.4,
+        "risk_tolerance": 0.45,
+        "patience": 0.7,
+        "reposition_preference": 0.4,
+        "teamwork": 0.95
+      },
+      "approach": {
+        "memory_seconds": 3,
+        "spacing_px": 40,
+        "side_weight": 0.6,
+        "crowd_weight": 1.5
+      },
+      "pursuit": {
+        "max_distance_px": 448,
+        "lost_contact_seconds": 8,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.2,
+        "direct_chase_scale": 1,
+        "hold_scale": 1,
+        "tracking_rookie_scale": 0.3,
+        "tracking_intermediate_scale": 0.4,
+        "tracking_skilled_scale": 0.5,
+        "tracking_expert_scale": 0.6,
+        "tracking_veteran_scale": 0.7,
+        "tracking_master_scale": 0.8,
+        "chase_chance": 0
+      },
+      "relocation": {
+        "weight": 2,
+        "route_min_seconds": 1.5,
+        "route_max_seconds": 2.5,
+        "route_min_angle": 45,
+        "route_max_angle": 90,
+        "route_min_move_px": 64,
+        "route_max_waypoints": 2,
+        "cooldown_seconds": 6
+      },
+      "scatter": {
+        "rookie_scale": 0.75,
+        "intermediate_scale": 0.9,
+        "panic_rookie_chance": 0.25,
+        "panic_intermediate_chance": 0.15,
+        "repeat_chance": 0.15
+      },
+      "tactics": {
+        "shoot_weight": 3,
+        "peek_weight": 2,
+        "cover_weight": 3
+      },
+      "engagement": {
+        "angle_weight": 2,
+        "advance_weight": 2.2,
+        "hold_weight": 2
+      },
+      "strafe": {
+        "weight": 0.75,
+        "cooldown_seconds": 5
+      },
+      "flank_opportunity": {
+        "base_multiplier": 1,
+        "ally_fire_bonus": 0.5,
+        "distracted_bonus": 0.65,
+        "stalled_bonus": 1,
+        "reaction_seconds": 0.8
+      },
+      "reload_push": {
+        "direct_chance": 0.35,
+        "reaction_seconds": 0.3,
+        "enabled": false
+      },
+      "heal_push": {
+        "direct_chance": 0.45,
+        "reaction_seconds": 0.35,
+        "enabled": false
+      },
+      "vulnerability": {
+        "aggression_bonus": 0.15,
+        "approach_multiplier": 1.35
+      },
+      "grenade": {
+        "isolated_priority": false
+      },
+      "personality_pool": [],
+      "flash_push": {
+        "enabled": false
+      },
+      "interception": {
+        "enabled": false
+      },
+      "spacing": {
+        "near_ratio": 0.65,
+        "far_ratio": 1.15,
+        "weight": 4
+      },
+      "covering_fire": {
+        "enabled": true,
+        "teamwork_min": 0.55,
+        "max_shots": 8,
+        "burst_seconds": 1.6
+      },
+      "firing": {
+        "burst_min_seconds": 0.8,
+        "burst_max_seconds": 2,
+        "burst_extra_seconds": 0.8
+      }
+    },
+    "boss_valentine_guard": {
+      "abandonment": {
+        "enabled": false,
+        "health_ratio": 0.4
+      },
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.85,
+        "risk_tolerance": 0.65,
+        "patience": 0.25,
+        "reposition_preference": 0.6,
+        "teamwork": 0.9
+      },
+      "approach": {
+        "memory_seconds": 3,
+        "spacing_px": 40,
+        "side_weight": 0.6,
+        "crowd_weight": 1.5
+      },
+      "pursuit": {
+        "max_distance_px": 800,
+        "lost_contact_seconds": 8,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.1,
+        "direct_chase_scale": 1,
+        "hold_scale": 0.4,
+        "tracking_rookie_scale": 0.3,
+        "tracking_intermediate_scale": 0.4,
+        "tracking_skilled_scale": 0.5,
+        "tracking_expert_scale": 0.6,
+        "tracking_veteran_scale": 0.7,
+        "tracking_master_scale": 0.8,
+        "chase_chance": 1,
+        "chase_aggression_min": 0,
+        "direct_chase_chance": 1,
+        "stop_distance_px": 48
+      },
+      "relocation": {
+        "weight": 4,
+        "route_min_seconds": 1.75,
+        "route_max_seconds": 2.5,
+        "route_min_angle": 45,
+        "route_max_angle": 90,
+        "route_min_move_px": 64,
+        "route_max_waypoints": 2,
+        "cooldown_seconds": 4
+      },
+      "scatter": {
+        "rookie_scale": 0.75,
+        "intermediate_scale": 0.9,
+        "panic_rookie_chance": 0.25,
+        "panic_intermediate_chance": 0.15
+      },
+      "tactics": {
+        "shoot_weight": 1.4,
+        "peek_weight": 2,
+        "push_weight": 4
+      },
+      "engagement": {
+        "angle_weight": 1.2,
+        "advance_weight": 5,
+        "hold_weight": 0.3
+      },
+      "strafe": {
+        "weight": 0.75,
+        "cooldown_seconds": 5
+      },
+      "flank_opportunity": {
+        "base_multiplier": 1,
+        "ally_fire_bonus": 0.5,
+        "distracted_bonus": 0.65,
+        "stalled_bonus": 1,
+        "reaction_seconds": 0.8
+      },
+      "reload_push": {
+        "direct_chance": 1,
+        "reaction_seconds": 0.1
+      },
+      "heal_push": {
+        "direct_chance": 1,
+        "reaction_seconds": 0.15
+      },
+      "vulnerability": {
+        "aggression_bonus": 0.35,
+        "approach_multiplier": 2
+      },
+      "grenade": {
+        "isolated_priority": false
+      },
+      "personality_pool": [],
+      "weapon_overrides": {
+        "dmr": {
+          "pursuit": {
+            "chase_chance": 1,
+            "chase_aggression_min": 0
+          }
+        }
+      },
+      "communication": {
+        "max_pushers": 3
+      }
+    },
+    "boss_rotking": {
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.45,
+        "risk_tolerance": 0.4,
+        "patience": 0.3,
+        "reposition_preference": 0.95,
+        "teamwork": 0.2
+      },
+      "personality_pool": [],
+      "pursuit": {
+        "max_distance_px": 320,
+        "lost_contact_seconds": 12,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.1,
+        "direct_chase_scale": 1.1,
+        "hold_scale": 0.65,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1,
+        "chase_chance": 0
+      },
+      "abandonment": {
+        "enabled": false,
+        "health_ratio": 0.3,
+        "cooldown_seconds": 15
+      },
+      "weapon_overrides": {
+        "dmr": {
+          "pursuit": {
+            "chase_chance": 0,
+            "chase_aggression_min": 0.65
+          }
+        }
+      },
+      "opportunity_response": {
+        "enabled": true
+      },
+      "relocation": {
+        "enabled": true,
+        "route_enabled": false,
+        "weight": 10,
+        "route_min_seconds": 3,
+        "route_max_seconds": 4,
+        "route_min_angle": 65,
+        "route_max_angle": 135,
+        "route_min_move_px": 96,
+        "cooldown_seconds": 0.8,
+        "pause_seconds": 0.25,
+        "distance_px": 112,
+        "min_move_px": 32
+      },
+      "reload_push": {
+        "direct_chance": 1,
+        "pause_seconds": 0.25,
+        "enabled": false
+      },
+      "strafe": {
+        "cooldown_seconds": 1.25,
+        "pause_seconds": 0.25,
+        "weight": 0.5
+      },
+      "flank": {
+        "cooldown_seconds": 5,
+        "pause_seconds": 0.25,
+        "enabled": false
+      },
+      "peek_reposition": {
+        "cooldown_seconds": 4,
+        "pause_seconds": 0.25
+      },
+      "hearing": {
+        "walk_radius_px": 168,
+        "run_radius_px": 336
+      },
+      "hunter": {
+        "enabled": true,
+        "relocate_after_burst": true,
+        "cover_peek_chance": 0.5,
+        "cover_peek_limit": 1
+      },
+      "awareness": {
+        "acquisition_multiplier": 1.6,
+        "perception_steps": 2,
+        "scan_min_seconds": 0.45,
+        "scan_max_seconds": 0.8,
+        "scan_hold_seconds": 0.45,
+        "scan_angle_degrees": 110
+      },
+      "tactics": {
+        "peek_weight": 7,
+        "shoot_weight": 1,
+        "cover_weight": 5
+      },
+      "peek": {
+        "distance_px": 40,
+        "max_path_px": 64,
+        "shots": 3,
+        "burst_seconds": 0.2,
+        "wait_min_seconds": 0.15,
+        "wait_max_seconds": 0.3
+      },
+      "heal_push": {
+        "enabled": false
+      },
+      "flash_push": {
+        "enabled": false
+      },
+      "interception": {
+        "enabled": false
+      },
+      "firing": {
+        "burst_min_seconds": 0.25,
+        "burst_max_seconds": 0.65,
+        "burst_extra_seconds": 0.25
+      },
+      "flank_opportunity": {
+        "enabled": false
+      },
+      "scatter": {
+        "enabled": false,
+        "opening_chance": 0
+      }
+    },
+    "boss_devil": {
+      "schema_version": 1,
+      "training": "master",
+      "traits": {
+        "aggression": 0.85,
+        "risk_tolerance": 0.7,
+        "patience": 0.3,
+        "reposition_preference": 0.9,
+        "teamwork": 0.4
+      },
+      "approach": {
+        "memory_seconds": 8,
+        "spacing_px": 80,
+        "side_weight": 2,
+        "crowd_weight": 4
+      },
+      "pursuit": {
+        "max_distance_px": 640,
+        "lost_contact_seconds": 12,
+        "search_seconds": 35,
+        "advance_cooldown_seconds": 0.1,
+        "direct_chase_scale": 1.1,
+        "hold_scale": 0.4,
+        "tracking_rookie_scale": 0.5,
+        "tracking_intermediate_scale": 0.6,
+        "tracking_skilled_scale": 0.75,
+        "tracking_expert_scale": 0.9,
+        "tracking_veteran_scale": 1,
+        "tracking_master_scale": 1
+      },
+      "relocation": {
+        "weight": 8,
+        "cooldown_seconds": 1.2,
+        "enabled": true,
+        "route_enabled": false,
+        "distance_px": 96,
+        "min_move_px": 32,
+        "pause_seconds": 0.25
+      },
+      "communication": {
+        "max_pushers": 4
+      },
+      "tactics": {
+        "cover_weight": 3,
+        "shoot_weight": 1,
+        "peek_weight": 5
+      },
+      "engagement": {
+        "advance_weight": 4,
+        "hold_weight": 0.35
+      },
+      "suppression": {
+        "near_misses": 4,
+        "near_miss_pressure": 0.16,
+        "hit_pressure": 0.32,
+        "decay_per_second": 0.24,
+        "heavy_threshold": 0.75,
+        "risk_floor": 0.5
+      },
+      "personality_pool": [],
+      "weapon_overrides": {
+        "pistol": {
+          "pursuit": {
+            "chase_chance": 1,
+            "chase_aggression_min": 0,
+            "stop_distance_px": 32,
+            "sprint_stop_distance_px": 48
+          }
+        }
+      },
+      "abandonment": {
+        "enabled": false
+      },
+      "hunter": {
+        "enabled": true,
+        "relocate_after_burst": true,
+        "sprint_multiplier": 1,
+        "sprint_reload": false,
+        "cover_peek_chance": 0.5,
+        "cover_peek_limit": 1
+      },
+      "opportunity_response": {
+        "enabled": true
+      },
+      "firing": {
+        "burst_min_seconds": 0.35,
+        "burst_max_seconds": 0.8,
+        "burst_extra_seconds": 0.3
+      },
+      "spacing": {
+        "near_ratio": 0.15,
+        "far_ratio": 0.85,
+        "weight": 4
+      },
+      "peek": {
+        "shots": 1,
+        "burst_seconds": 0.2,
+        "wait_min_seconds": 0.15,
+        "wait_max_seconds": 0.35,
+        "fire_chance": 0.85
+      },
+      "reload_push": {
+        "enabled": true,
+        "direct_chance": 1,
+        "reaction_seconds": 0.1
+      },
+      "heal_push": {
+        "enabled": true,
+        "direct_chance": 1,
+        "reaction_seconds": 0.15
+      },
+      "flash_push": {
+        "enabled": true
+      },
+      "strafe": {
+        "weight": 0.5,
+        "cooldown_seconds": 2.5
+      },
+      "flank": {
+        "enabled": false
+      },
+      "flank_opportunity": {
+        "enabled": false
+      },
+      "scatter": {
+        "enabled": false,
+        "opening_chance": 0
+      }
+    }
+  }
+}

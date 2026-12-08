@@ -1,0 +1,329 @@
+{
+	"data" : {
+		/*
+		"john_slick" : {
+			"name" : "John Slick",
+			"desc" : "After reloading quicker fire rate for 5 seconds.",
+			"icon" : "s_hud_skill_test_01",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"bolt_proficiency" : {
+			"name" : "Bolt Proficiency",
+			"desc" : "Unlocks the ability to target an enemies vitals. This is done by keeping a target hovered with your cursor for a short time before shooting; causing the shot to ignore some armour on the target.",
+			"icon" : "s_hud_skill_test_06",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"space_maker" : {
+			"name" : "Space Maker",
+			"desc" : "Adds a concussive effect to enemies hit at close range that slows and disorients them (pauses their actions for a split second). If enemy was hit at close range, also knocks them back slightly.",
+			"icon" : "s_hud_skill_test_07",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		*/
+
+
+
+
+		"close_quarters_training" : {
+			"name" : "Close Quarters Training",
+			"desc" : "02565_skill.gun.desc.minimum_effective_range_of_this_weapon",
+			"icon" : "s_hud_skill_close_quarters_training",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 0.6, // Multiplier, 0-1 smaller numbers better, bigger number change the range less. 
+		},
+		"reload_artist_scopes" : {
+			"name" : "Reload Artist: Scopes",
+			"desc" : "02567_skill.gun.desc.allows_you_to_remain_zoomed_in_while",
+			"icon" : "s_hud_skill_reload_artist_scopes",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"reload_artist_speed_reload" : {
+			"name" : "Reload Artist: Speed Reload",
+			"desc" : "02569_skill.gun.desc.double_press_the_reload_button_to",
+			"icon" : "s_hud_skill_reload_artist_speed_reload",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"run_and_gun" : {
+			"name" : "Run and Gun",
+			"desc" : "02571_skill.gun.desc.you_can_now_shoot_this_weapon_while",
+			"icon" : "s_hud_skill_run_and_gun",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"marksman_awareness" : {
+			"name" : "Marksman Awareness",
+			"desc" : "02573_skill.gun.desc.when_using_this_weapon_while_scoped",
+			"icon" : "s_hud_skill_marksman_awareness",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 0.6, // Multiplier, 0-1 alpha of the scope blackout.
+		},
+		"fast_focus" : {
+			"name" : "Fast Focus",
+			"desc" : "02575_skill.gun.desc.hover_over_the_target_with_the_cursor",
+			"icon" : "s_hud_skill_fast_focus",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 200, // Multiplier, bigger numbers faster shrink. 
+		},
+		"fast_hands" : {
+			"name" : "Fast Hands",
+			"desc" : "02576_skill.gun.desc.switching_to_this_type_of_weapon_is_50",
+			"icon" : "s_hud_skill_fast_hands",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.5, // Multiplier, bigger numbers faster swapping. 
+		},
+		"penetrating_shot" : {
+			"name" : "Penetrating Shot",
+			"desc" : "02578_skill.gun.desc.a_killing_shot_will_result_in_the",
+			"icon" : "s_hud_skill_penetrating_shot",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"empowered_backup" : {
+			"name" : "Empowered Backup",
+			"desc" : "02580_skill.gun.desc.for_2_5_seconds_after_swapping_to_this",
+			"icon" : "s_hud_skill_empowered_backup",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.15, // Multiplier, bigger numbers more damage. 
+			"value_2" : 150, // Duration, in frames.
+		},
+		"first_bullet" : {
+			"name" : "First Bullet",
+			"desc" : "02582_skill.gun.desc.the_first_bullet_of_each_magazine",
+			"icon" : "s_hud_skill_first_bullet",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.3, // Multiplier, bigger numbers more damage. 
+		},
+		"point_blank" : {
+			"name" : "Point Blank",
+			"desc" : "03275_perk.desc.full_hits_have_an_additional_20_chance",
+			"icon" : "s_hud_skill_point_blank",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 20, // flat % increase
+		},
+		"impaler_shot_1" : {	// For SMGs and Shotguns
+			"name" : "Impaler shot",
+			"desc" : "02584_skill.gun.desc.hitting_an_enemy_will_decrease_its",
+			"icon" : "s_hud_skill_impaler_shot",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 0.7, // Multiplier, smaller numbers more slow 
+			"value_2" : 60, // Duration, in frames.
+		},
+		"impaler_shot_2" : {	// For Snipers
+			"name" : "Impaler shot",
+			"desc" : "02640_skill.gun.desc.hit_an_enemy_will_decrease_its_speed",
+			"icon" : "s_hud_skill_impaler_shot",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 0.7, // Multiplier, smaller numbers more slow 
+			"value_2" : 120, // Duration, in frames.
+		},
+		"prolonged_vision" : {
+			"name" : "Prolonged Vision",
+			"desc" : "02586_skill.gun.desc.when_you_hit_a_target_they_will_remain",
+			"icon" : "s_hud_skill_prolonged_vision",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 120, // Duration, in frames.
+			"value_2" : 300, // Duration, in frames.
+		},
+		"killer_reload" : {
+			"name" : "Killer Reload",
+			"desc" : "02588_skill.gun.desc.increase_reload_speed_by_20_for_1_5",
+			"icon" : "s_hud_skill_killer_reload",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 0.1, // Multiplier, Smaller numbers faster reload
+			"value_2" : 290, // Duration, in frames.
+		},
+		"vital_shooting" : {
+			"name" : "Vital Shooting",
+			"desc" : "02590_skill.gun.desc.by_hovering_over_a_target_with_your",
+			"icon" : "s_hud_skill_vital_shooting",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1, // Reduce armour by this amount, bigger numbers goes through more armour
+			"value_2" : 30, // Duration, in frames.
+		},
+		"improvised_sniper" : {
+			"name" : "Improvised Sniper",
+			"desc" : "02592_skill.gun.desc.hovering_over_the_target_with_the",
+			"icon" : "s_hud_skill_improvised_sniper",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.4, // Multiplier, bigger numbers bigger effective range
+			"value_2" : 45, // Duration, in frames.
+		},
+		"shotgun_master" : {
+			"name" : "Shotgun Master",
+			"desc" : "02594_skill.gun.desc.if_using_slug_ammunition_the_maximum",
+			"icon" : "s_hud_skill_shotgun_master",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.3, // Multiplier, bigger numbers bigger effective range
+		},
+		"phantom_bullets" : {
+			"name" : "Phantom Bullets",
+			"desc" : "02596_skill.gun.desc.when_shooting_automatic_weapons_for_at",
+			"icon" : "s_hud_skill_phantom_bullets",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 20,		// Frames of shooting to trigger ability 
+			"value_2" : 55,		// Frames of allowed shooting 
+		},
+		"crosshair_myopia" : {
+			"name" : "Crosshair Myopia",
+			"desc" : "02598_skill.gun.desc.increases_the_radius_of_the_circle_in",
+			"icon" : "s_hud_skill_crosshair_myopia",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.5,		// Multiplier, bigger numbers increase the radius of the circle
+		},
+		"emergency_sprint" : {
+			"name" : "Emergency Sprint",
+			"desc" : "02600_skill.gun.desc.after_switching_to_this_weapon_your",
+			"icon" : "s_hud_skill_emergency_sprint",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.5,		// Multiplier, bigger numbers increase the speed
+			"value_2" : 180,	// duration in frames
+		},
+		"armor_no_problem" : {
+			"name" : "Armor? No Problem",
+			"desc" : "02602_skill.gun.desc.all_shots_have_an_additional_20_chance",
+			"icon" : "s_hud_skill_armor_no_problem",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 20,		// flat % increase
+		},
+		"suppressive_fire" : {
+			"name" : "Suppressive Fire",
+			"desc" : "02604_skill.gun.desc.provides_a_15_damage_boost_to_weapons",
+			"icon" : "s_hud_skill_suppressive_fire",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.15,	// Multiplier damage
+			"value_2" : 30,		// Duration in Frames
+		},
+		"flank_master" : {
+			"name" : "Flank Master",
+			"desc" : "02606_skill.gun.desc.if_you_are_undetected_or_not_in_the",
+			"icon" : "s_hud_skill_flank_master",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 1.15,	// Multiplier damage
+		},
+		"steady_sniper" : {
+			"name" : "Steady Sniper",
+			"desc" : "02608_skill.gun.desc.after_hitting_an_enemy_while_scoped",
+			"icon" : "s_hud_skill_steady_sniper",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 2,	// Multiplier ergonomics
+			"value_2" : 120,	// duration in frames
+		},
+		"reload_artist_double_barrel" : {
+			"name" : "Reload Artist: Double barrel",
+			"desc" : "02610_skill.gun.desc.allows_double_barreled_shotguns_to_be",
+			"icon" : "s_hud_skill_reload_artist_double_barrel",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"rolling_start" : {
+			"name" : "Rolling Start",
+			"desc" : "03277_perk.desc.after_standing_still_for_1_second_gain",
+			"icon" : "s_hud_skill_rolling_start",
+			"is_mastery" : 0,
+			"level_max" : 1,
+			"value_1" : 60, // Frame to remain still
+			"value_2" : 0.30, // % speed multiplier/100
+			"value_3" : 120, // how many frames it lasts
+		},
+
+
+
+		"mm_ergonomics" : {
+			"name" : "Improved Ergonomics",
+			"desc" : "5% better Ergonomics.",
+			"icon" : "s_hud_skill_test_01",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"mm_reload" : {
+			"name" : "Improved Reload Speed",
+			"desc" : "5% faster reload speed.",
+			"icon" : "s_hud_skill_test_02",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+		"mm_accuracy" : {
+			"name" : "Improved Accuracy",
+			"desc" : "5% better Accuracy.",
+			"icon" : "s_hud_skill_test_03",
+			"is_mastery" : 0,
+			"level_max" : 1,
+		},
+
+		"mastery_pistol" : {
+			"name" : "Pistol",
+			"desc" : "Passive Skills:",
+			"icon" : "s_hud_skill_test_04",
+			"is_mastery" : 1,
+			"level_max" : 15,
+		},
+		"mastery_dmr" : {
+			"name" : "DRM",
+			"desc" : "Passive Skills:",
+			"icon" : "s_hud_skill_test_05",
+			"is_mastery" : 1,
+			"level_max" : 15,
+		},
+		"mastery_rifle" : {
+			"name" : "Rifle",
+			"desc" : "Passive Skills:",
+			"icon" : "s_hud_skill_test_06",
+			"is_mastery" : 1,
+			"level_max" : 15,
+		},
+		"mastery_shotgun" : {
+			"name" : "Shotgun",
+			"desc" : "Passive Skills:",
+			"icon" : "s_hud_skill_test_07",
+			"is_mastery" : 1,
+			"level_max" : 15,
+		},
+		"mastery_smg" : {
+			"name" : "SMG",
+			"desc" : "Passive Skills:",
+			"icon" : "s_hud_skill_test_08",
+			"is_mastery" : 1,
+			"level_max" : 15,
+		},
+		"mastery_sniper" : {
+			"name" : "Sniper",
+			"desc" : "Passive Skills:",
+			"icon" : "s_hud_skill_test_09",
+			"is_mastery" : 1,
+			"level_max" : 15,
+		},
+	},
+	"metadata" : {
+		"author" : "David Strachan",
+		"description" : "Base gamedata for ZERO Sievert",
+		"project" : "ZERO Sievert"
+	},
+	"usage" : "skills",
+	"version" : 0
+}

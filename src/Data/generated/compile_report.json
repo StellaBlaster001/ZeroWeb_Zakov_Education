@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T05:57:19.921Z",
+  "generatedAt": "2026-12-14T19:17:24.249Z",
   "sourceDir": "ZeroWeb Data",
   "totalFiles": 47,
   "rootJsonFiles": 46,
@@ -9,7 +9,7 @@
   "totalTrailingCommasRemoved": 116,
   "totalCommentsRemoved": 43,
   "totalEntries": 1662,
-  "bundleBytes": 849967,
+  "bundleBytes": 859178,
   "vanillaWeapons": {
     "count": 66,
     "rawKeysCount": 68,
@@ -668,5 +668,87 @@
         "trailingCommasRemoved": 1
       }
     }
-  ]
+  ],
+  "workshopMods": {
+    "syncedAt": "2026-12-14T19:17:24.658Z",
+    "whitelistOrder": [
+      "3498157079",
+      "3586179887",
+      "3787997812",
+      "3771153058"
+    ],
+    "overhaul3498157079": {
+      "weaponsWithOverhaulSprites": 55,
+      "modsWithOverhaulInv": 78,
+      "modsWithOverhaulIngame": 132,
+      "weaponModDataOverrides": 130,
+      "itemNamesMapped": 313,
+      "excludedScripts": [
+        "15newweapon.script",
+        "15newweapon_attach.script",
+        "Dummies.script"
+      ]
+    },
+    "realisticRof3586179887": {
+      "weaponsRofOverridden": 64,
+      "fireModesOverridden": 2
+    },
+    "vssRebalance3787997812": {
+      "weaponStats": [
+        "as_val.damage=20",
+        "vintar_bc.ergo=75",
+        "vintar_bc.rate_of_fire=3",
+        "vintar_bc.recoil=40"
+      ],
+      "slotsUnlocked": [
+        "vintar_bc.handguard(28,13)"
+      ],
+      "compatUpdated": [
+        "mod_val_handguard_1",
+        "mod_val_magazine_1",
+        "mod_val_magazine_2",
+        "mod_val_magazine_3",
+        "mod_ak74_grip_2_b",
+        "mod_ak74_grip_2_y",
+        "mod_ar15_grip_3"
+      ],
+      "magsConfigured": [
+        "mod_val_magazine_1(0,20,-25)",
+        "mod_val_magazine_2(0,30,0)",
+        "mod_val_magazine_3(4,10,-40)"
+      ]
+    },
+    "hkG113771153058": {
+      "weaponsAdded": [
+        "HK_G11",
+        "HK_G11_special"
+      ],
+      "modsAdded": [
+        "G11K2_40mag",
+        "G11K2_50mag",
+        "G11K2_20mag_127x55",
+        "G11K2_40mag_127x55",
+        "G11K2_handguard_orig",
+        "G11K2_handguard_modern",
+        "G11K2_handguard_orig_tan",
+        "G11K2_handguard_modern_tan",
+        "G11K2_stockbase",
+        "G11K2_stock2",
+        "G11K2_stockbase_tan",
+        "G11K2_stock2_tan",
+        "G11K2_barrel",
+        "G11K2_barrel_long"
+      ],
+      "pngAssetsStaged": 33,
+      "burstFireExcluded": true
+    },
+    "totals": {
+      "vanillaWeapons": 66,
+      "modWeapons": 2,
+      "playableWeapons": 68,
+      "vanillaMods": 251,
+      "modWeaponMods": 14,
+      "totalWeaponMods": 265
+    }
+  }
 }

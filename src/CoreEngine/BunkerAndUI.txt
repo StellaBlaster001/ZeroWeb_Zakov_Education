@@ -80,11 +80,11 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
   // ---------------------------------------------------------------- HUD (In-Raid)
   if (inRaid) {
     return (
-      <div className="pointer-events-none absolute inset-0 z-30 flex flex-col justify-between p-4">
+      <div className="pointer-events-none absolute inset-0 z-30 flex flex-col justify-between p-2.5 sm:p-4">
         {/* Top-Left Survival Vitals */}
         <div className="flex flex-col gap-2">
           {/* HP Bar with Damage Flash Shake */}
-          <div className={`zk-panel w-80 rounded p-3 transition-transform ${hud.damageFlash > 0 ? 'scale-105 border-red-500 bg-red-950/40 animate-pulse' : ''}`}>
+          <div className={`zk-panel w-56 sm:w-80 rounded p-2.5 sm:p-3 transition-transform ${hud.damageFlash > 0 ? 'scale-105 border-red-500 bg-red-950/40 animate-pulse' : ''}`}>
             <div className="flex justify-between text-xs font-bold mb-1">
               <span className="text-[var(--zk-red)] flex items-center gap-1">
                 ❤️ 체력 (HP)
@@ -132,7 +132,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
         </div>
 
         {/* Top-Right Map & Extraction Info */}
-        <div className="absolute right-4 top-4 flex flex-col items-end gap-2">
+        <div className="absolute right-2.5 top-2.5 sm:right-4 sm:top-4 flex flex-col items-end gap-2">
           <div className="zk-panel rounded px-3.5 py-2 text-right border border-[#4a5a3a]">
             <div className="text-xs text-[#a0a595] font-mono tracking-wider">{hud.timeOfDay.toUpperCase()}</div>
             <div className="font-bold text-base text-[var(--zk-accent)]">{hud.mapName}</div>
@@ -149,7 +149,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
         </div>
 
         {/* Center-Left Event Message Feed */}
-        <div className="pointer-events-none absolute left-4 bottom-24 flex flex-col gap-1 max-w-sm">
+        <div className="pointer-events-none absolute left-2.5 sm:left-4 bottom-24 flex flex-col gap-1 max-w-[60vw] sm:max-w-sm">
           {hud.messages.map((m) => (
             <div
               key={m.id}
@@ -163,7 +163,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
 
         {/* Bottom-Right Weapon Ammo HUD */}
         <div className="flex justify-end">
-          <div className="zk-panel w-64 rounded p-3">
+          <div className="zk-panel w-52 sm:w-64 rounded p-2.5 sm:p-3">
             <div className="flex justify-between items-baseline mb-1">
               <span className="font-bold text-sm text-white">{hud.weaponName}</span>
               <span className="text-xs text-[#9a9e90]">{hud.fireMode.toUpperCase()}</span>
@@ -279,19 +279,19 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
   return (
     <div className="relative w-full h-full flex flex-col bg-[#0d0f0c] text-[#e4e2d6]">
       {/* Top Navigation Bar */}
-      <div className="h-14 border-b border-[var(--zk-border)] bg-[var(--zk-panel)] flex items-center justify-between px-6">
-        <div className="flex items-center gap-3">
-          <span className="zk-title text-xl text-[var(--zk-accent)]">ZERO WEB : ZAKOV</span>
-          <span className="text-xs text-[#7e8275] border-l border-[#3a4430] pl-3">지하 방공호 벙커</span>
+      <div className="min-h-14 border-b border-[var(--zk-border)] bg-[var(--zk-panel)] flex flex-wrap items-center justify-between gap-2 px-3 py-2 md:px-6">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="zk-title text-lg sm:text-xl text-[var(--zk-accent)] whitespace-nowrap">ZERO WEB : ZAKOV</span>
+          <span className="hidden sm:inline text-xs text-[#7e8275] border-l border-[#3a4430] pl-3 whitespace-nowrap">지하 방공호 벙커</span>
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex gap-2">
+        <div className="flex gap-1.5 overflow-x-auto max-w-full pb-0.5 sm:pb-0">
           {(['bunker', 'armory', 'trader', 'journal', 'range', 'settings'] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`zk-btn text-xs font-bold uppercase ${
+              className={`zk-btn text-[11px] sm:text-xs font-bold uppercase whitespace-nowrap shrink-0 ${
                 activeTab === tab ? 'zk-btn-accent' : ''
               }`}
             >
@@ -311,20 +311,20 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
         </div>
 
         {/* Money & Cheat Button & Raid Button */}
-        <div className="flex items-center gap-3">
-          <div className="text-sm font-bold text-[var(--zk-accent)]">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="text-xs sm:text-sm font-bold text-[var(--zk-accent)] whitespace-nowrap">
             💰 {profile.money.toLocaleString()} 루블
           </div>
           <button
             onClick={() => addCheatMoney(1000000)}
-            className="zk-btn py-1 px-3 text-xs font-bold bg-amber-600/30 border-amber-500 text-amber-300 hover:bg-amber-600/60 shadow transition-all active:scale-95 cursor-pointer"
+            className="zk-btn py-1 px-2.5 sm:px-3 text-[11px] sm:text-xs font-bold bg-amber-600/30 border-amber-500 text-amber-300 hover:bg-amber-600/60 shadow transition-all active:scale-95 cursor-pointer whitespace-nowrap"
             title="개발자 치트: 클릭할 때마다 1,000,000 루블 무제한 지급"
           >
             +1,000,000₽ 치트
           </button>
           <button
             onClick={() => setActiveTab('deploy')}
-            className="zk-btn zk-btn-accent px-5 py-2 font-bold text-xs uppercase cursor-pointer"
+            className="zk-btn zk-btn-accent px-3 sm:px-5 py-1.5 sm:py-2 font-bold text-[11px] sm:text-xs uppercase cursor-pointer whitespace-nowrap"
           >
             열차 탑승 (레이드 출격)
           </button>
@@ -332,15 +332,15 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
       </div>
 
       {/* Main Tab Content */}
-      <div className={`flex-1 overflow-auto ${activeTab === 'armory' ? 'p-0' : 'p-6'}`}>
+      <div className={`flex-1 min-h-0 overflow-auto ${activeTab === 'armory' ? 'p-0' : 'p-3 md:p-6'}`}>
         {/* --- 1B. ARMORY WORKBENCH TAB (11-Slot Drag & Drop Modding, PLM v0.3.0) --- */}
         {activeTab === 'armory' && <ArmoryWorkbench />}
 
         {/* --- 1. BUNKER INVENTORY TAB --- */}
         {activeTab === 'bunker' && (
-          <div className="grid grid-cols-12 gap-6 h-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 lg:h-full">
             {/* Left Equipment Slots */}
-            <div className="col-span-3 flex flex-col gap-4">
+            <div className="col-span-1 lg:col-span-3 flex flex-col gap-4">
               <h3 className="text-xs font-bold text-[var(--zk-accent)] uppercase">장착 장비 (Loadout)</h3>
 
               {/* Primary Weapon */}
@@ -440,7 +440,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
             </div>
 
             {/* Middle Backpack Grid (8x8) */}
-            <div className="col-span-4 flex flex-col gap-2">
+            <div className="col-span-1 lg:col-span-4 flex flex-col gap-2">
               <h3 className="text-xs font-bold text-[var(--zk-accent)] uppercase">
                 출격 배낭 (Backpack 8x8)
               </h3>
@@ -474,7 +474,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
             </div>
 
             {/* Right Stash Grid (10x22) */}
-            <div className="col-span-5 flex flex-col gap-2">
+            <div className="col-span-1 lg:col-span-5 flex flex-col gap-2">
               <h3 className="text-xs font-bold text-[var(--zk-accent)] uppercase">
                 창고 보관함 (Stash)
               </h3>
@@ -512,7 +512,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
         {activeTab === 'trader' && (
           <div className="flex flex-col gap-4">
             {/* Faction Trader Selection */}
-            <div className="flex gap-3">
+            <div className="grid grid-cols-2 md:flex gap-2 md:gap-3">
               {(['loners', 'greenArmy', 'crimson', 'scientists'] as FactionId[]).map((fId) => {
                 const fac = FACTIONS[fId];
                 const rep = profile.reputation[fId];
@@ -540,7 +540,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
               <h3 className="text-xs font-bold text-[var(--zk-accent)] uppercase mb-3">
                 {FACTIONS[selectedTrader].trader} 판매 물품 목록 (구매 시 2만 루블당 평판 +1)
               </h3>
-              <div className="grid grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {Object.values(ITEMS)
                   .filter((it) => it.price > 0 && it.tier <= (profile.reputation[selectedTrader] >= 600 ? 3 : 2))
                   .slice(0, 16)
@@ -594,7 +594,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
 
             {/* Modules Sub-Tab */}
             {journalSubTab === 'modules' && (
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {profile.bunker.slots.map((slot, idx) => (
                   <div key={idx} className="zk-panel p-4 rounded flex flex-col justify-between h-44">
                     <div>
@@ -669,7 +669,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {(['loners', 'greenArmy', 'crimson', 'scientists', 'bandits'] as FactionId[]).map((fId) => {
                     const f = FACTIONS[fId];
                     const rep = profile.reputation[fId];
@@ -696,7 +696,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
                 <h4 className="font-bold text-xs text-[var(--zk-accent)] uppercase mb-3">
                   탄약 제작 레시피 (필요: 화약 1 + 고철 1 → 30발 제작)
                 </h4>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {['ammo_9x18_FMJ', 'ammo_9x19_FMJ', 'ammo_545x39_FMJ', 'ammo_556x45_FMJ', 'ammo_762x39_FMJ', 'ammo_12ga_FMJ'].map(
                     (ammoId) => {
                       const def = getItem(ammoId);
@@ -736,7 +736,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
               </button>
             </div>
 
-            <div className="relative w-[500px] h-[300px] bg-[#121610] border border-[#3e4a32] rounded overflow-hidden">
+            <div className="relative w-full max-w-[500px] aspect-[5/3] bg-[#121610] border border-[#3e4a32] rounded overflow-hidden">
               {rangeTargets.map((t) => (
                 <div
                   key={t.id}
@@ -760,7 +760,7 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
             {/* Map Selection */}
             <div className="flex flex-col gap-3 mb-6">
               <label className="text-xs font-bold text-[#c8b45a]">작전 지역 선택 (5대 월드 맵)</label>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {MAPS.map((m) => (
                   <div
                     key={m.id}
@@ -855,8 +855,8 @@ export const BunkerAndUI: React.FC<BunkerAndUIProps> = ({ lootContainer, onClose
 
         {/* --- 7. WEAPON MODDING MODAL --- */}
         {moddingWeaponUid && (
-          <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-            <div className="zk-panel w-[520px] rounded-lg p-5">
+          <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur-xs p-3 sm:p-4">
+            <div className="zk-panel w-full max-w-[520px] max-h-[90dvh] overflow-y-auto rounded-lg p-4 sm:p-5">
               <div className="flex justify-between items-center mb-4 border-b border-[#3e4a32] pb-2">
                 <h3 className="font-bold text-sm text-[var(--zk-accent)]">총기 6슬롯 모딩 & 수리 작업대</h3>
                 <button onClick={() => setModdingWeaponUid(null)} className="zk-btn py-0 px-2 text-xs">닫기 (ESC)</button>

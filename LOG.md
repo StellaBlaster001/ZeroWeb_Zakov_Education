@@ -26,6 +26,8 @@
 | Step 13.8 | `ECO-003`(`v0.3.5`) — 251종 부착물 PNG 적용, 모듈러 조립/분해 `<canvas>`, 분해 순서 잠금(`ATT→HG→BARREL`), 모드 파츠 보류 & `_BinVer/` 격리 | 완료 (PASS) |
 | Step 13.9 | `NCR-005`(`v0.3.6`) — 본편 부착물 251/251 개별 분리·스크립트 ID 명명(`mods_named/<id>.png`, 이상치 0) & 스코프 몸체 파먹기 수정 (Vitest 22/22 PASS) | 완료 (PASS) |
 | Step 14 | **`v1.0.0` 최종 릴리즈** — GitHub Pages 자동 배포(`.github/workflows/deploy.yml`), `README.md`, `NCR-006` 비례 정규화, 프로덕션 `dist/` E2E QA & PLM 마감 | 완료 (PASS) |
+| Step 15 | **스팀 창작마당 4대 모드 통합 & 원작 동일 모듈러 워크벤치 (`v1.1.0`)** — 오버홀(`3498157079`)·ROF(`3586179887`)·VSS(`3787997812`)·HK G11(`3771153058`) 우선순위 연동, 1× 픽셀 착탈 렌더러 (`ECO-004`, Vitest 28/28 PASS) | 완료 (PASS) |
+| Step 16 | **모바일 · PC 반응형 화면비율 어댑터 (`v1.1.5`)** — `ViewportAdapter.ts` 적응형 카메라/뷰포트, `100dvh`/Safe-Area, 반응형 벙커·워크벤치·터치 원탭 장착 (`ECO-005`, Vitest 31/31 PASS) | 완료 (PASS) |
 
 ---
 
@@ -156,6 +158,52 @@
   - GitHub 저장소 생성 후 `git push` (또는 GitHub Desktop Publish) → Settings → Pages → Source: `GitHub Actions` 설정으로 영구 URL 활성화.
   - 향후 `v1.1` 확장: 원작 인게임 총기별 완성 모딩 스크린샷/개별 레이어 에셋 추가 확보 시 `public/sprites/` 교체로 비주얼 고도화.
 
+### 2026-12-15 03:20 — Step 15 [Log #18]: `ECO-004` — 스팀 창작마당 4대 모드 통합 & 원작 동일 모듈러 조립/착탈 워크벤치 (`v1.1.0`)
+- **한 일 (Completed)**:
+  - **화이트리스트 4개 모드 우선순위 빌드 컴파일러 구축 (`Tools/sync_workshop_mods.mjs`, `package.json` `sync:mods`)**:
+    - 1순위 바닐라 베이스(`ZeroWeb Data/` 66정·251파츠 및 `public/sprites/` 폴백 무손실 보존) → 2순위 `3498157079` 오버홀(55정 `_base_game` + 132개 `_game` + 78개 인벤 PNG 추출, `WeaponSetWeaponModData` 좌표·`SpriteLoad` 피벗·`ItemSetName` 실명 적용, `15newweapon*` 신규 6종 및 `Dummies.script` 제외) → 3순위 `3586179887` ROF(64정 연사력 + `aa12`/`saiga12` 사격모드 오버라이드) → 4순위 `3787997812` VSS 리밸런스(`as_val` 데미지 `20`, `vintar_bc` 에르고 `75`/ROF `3`/반동 `40`, `handguard` `(28,13)` + 옵션(B) `grip` `(17,17)` 해금, VAL 탄창 3종 및 AK/AR 그립 3종 호환·탄창 스탯 반영) → 5순위 `3771153058` HK G11 K2(`HK_G11` 5.7x28mm, `HK_G11_special` 12.7x55mm 2종 + 전용 파츠 14종 + PNG 33장 `public/sprites/mods_g11/` 반영, 3점사 `Burst_Fire.script` 제외).
+  - **스프라이트 카탈로그 & 모딩/레이드 엔진 확장 (`sprite_catalog.ts`, `WorkbenchEngine.ts`, `Types.ts`, `items.ts`, `AudioEngine.ts`)**:
+    - 기존 테스트 계약(`VANILLA_WEAPON_IDS` 66, `getVanillaWeaponSummaries()` 66, `getAllModRecords()` 251, `VSS Vintorez` 명칭)을 100% 보존하면서 `getWorkbenchWeaponSummaries()`(68정) 및 `getWorkbenchModRecords()`(265종) 확장.
+    - `WORKBENCH_MODULAR_TUNING` 중앙화, `reload_speed` 부호 정규화(`-40` = 빠른 재장전), `HK_G11` 2종 단발/연사(`['semi', 'auto']`) 및 바닐라 `57x28`/`127x55` 탄종 연동.
+  - **원작 동일 1× 픽셀 모듈러 조립/착탈 렌더러 구현 (`ArmoryWorkbench.tsx`)**:
+    - 오버홀 55정 + G11 2정(57정)에 대해 가짜 사각형 마스킹(`destination-out`), 빨간 점선 박스, 가짜 회색 막대를 전면 제거하고 순수 리시버 `_base_game` + 장착 파츠 전체를 `(slot.x - xorig, slot.y - yorig)`로 정수 배율 합성(해제 시 해당 파츠만 즉시 소멸, 핸드가드 해제 시 실제 총열 노출, 총열 끝단 총구 추종 및 핸드가드 레일 오프셋 체인 연동). 미포함 11정 및 119개 파츠는 바닐라 폴백 경로로 안전 보호.
+  - **검증 및 브라우저 QA 완료**:
+    - `tests/workshop_mods.test.ts` 6개 테스트 추가 및 `Tools/integrity_manifest.txt`(85개 경로) 갱신.
+    - 3단 검증 게이트: `Tools/sync_txt.ps1`(13/13 동기화) → `Tools/verify_compile.ps1`(`tsc` 0 Errors, `vite build` 2.95s PASS) → `Tools/check_integrity.ps1`(85 paths & Vitest **28/28 PASS**).
+    - 로컬 Vite 브라우저 QA: M4A1·VSS(`vintar_bc`)·`HK_G11`·`HK_G11_special` 전수 점검 결과 이미지 누락 0건, 콘솔/페이지/네트워크 에러 0건 확인.
+- **남은 일 (Next Steps & Todo)**:
+  - 필요 시 `git add` / `git commit` / `git push`로 GitHub Pages 배포 반영(`v1.1.0`).
+  - 추후 추가 모드 또는 사운드 에셋 연동 시 `Tools/sync_workshop_mods.mjs` 화이트리스트 파이프라인을 통해 동일 우선순위 방식으로 무삭제 확장 가능.
+
+### 2026-12-15 03:26 — Step 16 [Log #19]: `ECO-005` — 모바일 · PC 웹 화면 비율 적응형 어댑터 & 반응형 UI 구축 (`v1.1.5`)
+- **한 일 (Completed)**:
+  - **중앙 뷰포트 · 화면비율 어댑터 구축 (`src/CoreEngine/ViewportAdapter.ts` + `.txt` 미러, `index.html`, `src/index.css`)**:
+    - `VIEWPORT_TUNING` 상수 블록 중앙화(`mobileMaxWidth`, `tabletMaxWidth`, `baseOrthoHalfHeight`, `minHorizontalHalfExtent`, `maxCameraAspect`).
+    - 기기 등급(`mobile`/`tablet`/`desktop`/`ultrawide`), 화면 방향(`portrait`/`landscape`), 터치 여부 감지 및 `--zk-vw`, `--zk-vh`, `--zk-ui-scale` CSS 변수 주입.
+    - `index.html`에 `viewport-fit=cover`, `src/index.css`에 `100dvh`·Safe-Area 변수·`.zk-btn` `touch-action: manipulation` 적용.
+  - **2.5D 렌더러 & 전 UI 반응형 전환 (`App.tsx`, `WorldRenderer25D.tsx`, `BunkerAndUI.tsx`, `ArmoryWorkbench.tsx`)**:
+    - `WorldRenderer25D.tsx`: `computeAdaptiveOrthoFrustum` + `ResizeObserver` + `orientationchange` 연동으로 모바일 세로·태블릿·PC 16:9·울트라와이드 21:9 비율별 시야 자동 보정.
+    - `BunkerAndUI.tsx`: 상단 바 모바일 래핑·가로 스크롤 탭, 벙커 3열/상인/저널/사격장(`max-w-[500px] aspect-[5/3]`)/모딩 모달/레이드 HUD 반응형 전환.
+    - `ArmoryWorkbench.tsx`: 반응형 3열·하단 파츠/장착존(`grid-cols-1 md:grid-cols-12`), 비율 유지 캔버스(`aspect-[520/172]`), 터치 기기 원탭 장착 지원.
+  - **검증 및 다중 해상도 브라우저 QA 완료**:
+    - `tests/viewport.test.ts` 3개 테스트 추가 및 `Tools/integrity_manifest.txt`(87개 경로) 갱신.
+    - 3단 검증 게이트: `sync_txt.ps1`(14/14 동기화) → `verify_compile.ps1`(0 Errors, `vite build` 2.40s) → `check_integrity.ps1`(87 paths & Vitest **31/31 PASS**).
+    - 브라우저 QA: PC(`1440×900`) 및 모바일 세로(`390×844`) 모두 가로 넘침 0건, 콘솔/네트워크 에러 0건, 이미지 누락 0건 확인.
+### 2026-12-15 03:34 — Step 16.5 [Log #20]: `NCR-007` 핫픽스 — AR-15·폴백 탄창 삽탄부 절단, 좌우 굴곡 반전(`flipX`) & 리시버 뒤 Z-Order 교정
+- **한 일 (Completed)**:
+  - **원인 규명**: `_game` PNG가 없는 폴백 탄창(`mod_ar15_magazine_30`, `30_2`, `pmag`, `pmag_green`, `60` 등)의 인벤토리 아이콘을 그대로 붙이면서 ① 상단 약 40% 급탄 립/삽탄부가 외부에 노출되어 탄창이 과도하게 길게 튀어나오고, ② AR-15 탄창 아이콘 자체가 개머리판 방향(왼쪽)으로 휘어 있어 총구 반대쪽으로 거꾸로 꺾이며, ③ 탄창이 `BASE_RECEIVER` 위 레이어에 그려지던 결함 수정.
+  - **수정 (`WorkbenchEngine.ts`, `ArmoryWorkbench.tsx`)**: `WORKBENCH_MODULAR_TUNING`에 `fallbackMagTopCropRatio: 0.40` 및 `fallbackMagFlipXIds` 추가, 하단 삽탄식 총기 탄창을 `BASE_RECEIVER` 뒤 레이어로 배치(상단 삽탄식 `HK_G11` 제외).
+  - **검증**: `tests/workshop_mods.test.ts` 회귀 테스트 추가 → 3단 검증 게이트(`sync_txt` 14/14 → `verify_compile` 0 Errors → `check_integrity` **32/32 PASS**) 및 M4A1·SCAR-L·AK-74 라이브 브라우저 QA(콘솔/네트워크 에러 0, 이미지 누락 0) 완료.
+### 2026-12-15 03:41 — Step 16.8 [Log #21]: `ECO-006` — 2560×1440(QHD) 워크벤치 무기 캔버스(`840×280`) · 파츠 아이콘 확대 & 강조 박스 제거
+- **한 일 (Completed)**:
+  - **원인 규명**: 오버홀 리시버(`64×32` 등)에 투명 여백이 크고 `520×172` 캔버스와 `max-h-9`/`max-h-12` 이미지 제약으로 인해 소형 `32×16` 파츠 아이콘과 총기가 QHD 화면에서 과도하게 작게 표시됨.
+  - **수정 (`ArmoryWorkbench.tsx`)**:
+    - `ModularWeaponCanvas`에서 초록색 강조 사각형(`#a3e635`)·빈 슬롯 `+` 마커 제거, `840×280` 캔버스(`aspect-[3/1]`) 및 `1×` 합성 결과의 알파 스캔 타이트 바운딩 박스 트리밍(`getImageData`)으로 정수 배율(11×~16×) 큼지막한 픽셀아트 렌더링 적용.
+    - 호환 파츠 그리드(`h-16 xl:h-20`, `w-full h-full object-contain`) 및 장착 칸(`h-44 xl:h-52`, `w-full h-24 xl:h-28`) 픽셀아트 업스케일링 적용.
+  - **검증**: `sync_txt` (14/14) → `verify_compile` (0 Errors, 2.32s) → `check_integrity` (87 paths, **32/32 PASS**) 및 `2560×1440` QHD 라이브 브라우저 QA(M4A1·`HK_G11` 큼지막한 렌더링, 콘솔 에러 0, 이미지 누락 0) 통과.
+- **남은 일 (Next Steps & Todo)**:
+  - 로컬 서버(`http://localhost:5173/`) 가동 유지 중. 필요 시 `git push`로 GitHub Pages 반영.
+
 ### 2026-12-08 16:14 — Step 13.9 [Log #16]: `NCR-005` — 본편 부착물 251/251 개별 분리·명명(`mods_named/<id>.png`) & 스코프 몸체 비훼손 수정 (`v0.3.6`)
 - **한 일 (Completed)**:
   - **부착물 251종 전수 분리 & 1:1 스크립트 ID 명명 (`Tools/build_mod_verified_map.mjs` → `Tools/mod_verified_map.json`)**:
@@ -178,3 +226,81 @@
 - **남은 일 (Next Steps & Future v1.1 Backlog)**:
   - GitHub 저장소 생성 후 `git push` (또는 GitHub Desktop Publish) → Settings → Pages → Source: `GitHub Actions` 설정으로 영구 URL 활성화.
   - 향후 `v1.1` 확장: 원작 인게임 총기별 완성 모딩 스크린샷/개별 레이어 에셋 추가 확보 시 `public/sprites/` 교체로 비주얼 고도화.
+
+### 2026-12-15 03:20 — Step 15 [Log #18]: `ECO-004` — 스팀 창작마당 4대 모드 통합 & 원작 동일 모듈러 조립/착탈 워크벤치 (`v1.1.0`)
+- **한 일 (Completed)**:
+  - **화이트리스트 4개 모드 우선순위 빌드 컴파일러 구축 (`Tools/sync_workshop_mods.mjs`, `package.json` `sync:mods`)**:
+    - 1순위 바닐라 베이스(`ZeroWeb Data/` 66정·251파츠 및 `public/sprites/` 폴백 무손실 보존) → 2순위 `3498157079` 오버홀(55정 `_base_game` + 132개 `_game` + 78개 인벤 PNG 추출, `WeaponSetWeaponModData` 좌표·`SpriteLoad` 피벗·`ItemSetName` 실명 적용, `15newweapon*` 신규 6종 및 `Dummies.script` 제외) → 3순위 `3586179887` ROF(64정 연사력 + `aa12`/`saiga12` 사격모드 오버라이드) → 4순위 `3787997812` VSS 리밸런스(`as_val` 데미지 `20`, `vintar_bc` 에르고 `75`/ROF `3`/반동 `40`, `handguard` `(28,13)` + 옵션(B) `grip` `(17,17)` 해금, VAL 탄창 3종 및 AK/AR 그립 3종 호환·탄창 스탯 반영) → 5순위 `3771153058` HK G11 K2(`HK_G11` 5.7x28mm, `HK_G11_special` 12.7x55mm 2종 + 전용 파츠 14종 + PNG 33장 `public/sprites/mods_g11/` 반영, 3점사 `Burst_Fire.script` 제외).
+  - **스프라이트 카탈로그 & 모딩/레이드 엔진 확장 (`sprite_catalog.ts`, `WorkbenchEngine.ts`, `Types.ts`, `items.ts`, `AudioEngine.ts`)**:
+    - 기존 테스트 계약(`VANILLA_WEAPON_IDS` 66, `getVanillaWeaponSummaries()` 66, `getAllModRecords()` 251, `VSS Vintorez` 명칭)을 100% 보존하면서 `getWorkbenchWeaponSummaries()`(68정) 및 `getWorkbenchModRecords()`(265종) 확장.
+    - `WORKBENCH_MODULAR_TUNING` 중앙화, `reload_speed` 부호 정규화(`-40` = 빠른 재장전), `HK_G11` 2종 단발/연사(`['semi', 'auto']`) 및 바닐라 `57x28`/`127x55` 탄종 연동.
+  - **원작 동일 1× 픽셀 모듈러 조립/착탈 렌더러 구현 (`ArmoryWorkbench.tsx`)**:
+    - 오버홀 55정 + G11 2정(57정)에 대해 가짜 사각형 마스킹(`destination-out`), 빨간 점선 박스, 가짜 회색 막대를 전면 제거하고 순수 리시버 `_base_game` + 장착 파츠 전체를 `(slot.x - xorig, slot.y - yorig)`로 정수 배율 합성(해제 시 해당 파츠만 즉시 소멸, 핸드가드 해제 시 실제 총열 노출, 총열 끝단 총구 추종 및 핸드가드 레일 오프셋 체인 연동). 미포함 11정 및 119개 파츠는 바닐라 폴백 경로로 안전 보호.
+  - **검증 및 브라우저 QA 완료**:
+    - `tests/workshop_mods.test.ts` 6개 테스트 추가 및 `Tools/integrity_manifest.txt`(85개 경로) 갱신.
+    - 3단 검증 게이트: `Tools/sync_txt.ps1`(13/13 동기화) → `Tools/verify_compile.ps1`(`tsc` 0 Errors, `vite build` 2.95s PASS) → `Tools/check_integrity.ps1`(85 paths & Vitest **28/28 PASS**).
+    - 로컬 Vite 브라우저 QA: M4A1·VSS(`vintar_bc`)·`HK_G11`·`HK_G11_special` 전수 점검 결과 이미지 누락 0건, 콘솔/페이지/네트워크 에러 0건 확인.
+- **남은 일 (Next Steps & Todo)**:
+  - 필요 시 `git add` / `git commit` / `git push`로 GitHub Pages 배포 반영(`v1.1.0`).
+  - 추후 추가 모드 또는 사운드 에셋 연동 시 `Tools/sync_workshop_mods.mjs` 화이트리스트 파이프라인을 통해 동일 우선순위 방식으로 무삭제 확장 가능.
+
+### 2026-12-15 03:26 — Step 16 [Log #19]: `ECO-005` — 모바일 · PC 웹 화면 비율 적응형 어댑터 & 반응형 UI 구축 (`v1.1.5`)
+- **한 일 (Completed)**:
+  - **중앙 뷰포트 · 화면비율 어댑터 구축 (`src/CoreEngine/ViewportAdapter.ts` + `.txt` 미러, `index.html`, `src/index.css`)**:
+    - `VIEWPORT_TUNING` 상수 블록 중앙화(`mobileMaxWidth`, `tabletMaxWidth`, `baseOrthoHalfHeight`, `minHorizontalHalfExtent`, `maxCameraAspect`).
+    - 기기 등급(`mobile`/`tablet`/`desktop`/`ultrawide`), 화면 방향(`portrait`/`landscape`), 터치 여부 감지 및 `--zk-vw`, `--zk-vh`, `--zk-ui-scale` CSS 변수 주입.
+    - `index.html`에 `viewport-fit=cover`, `src/index.css`에 `100dvh`·Safe-Area 변수·`.zk-btn` `touch-action: manipulation` 적용.
+  - **2.5D 렌더러 & 전 UI 반응형 전환 (`App.tsx`, `WorldRenderer25D.tsx`, `BunkerAndUI.tsx`, `ArmoryWorkbench.tsx`)**:
+    - `WorldRenderer25D.tsx`: `computeAdaptiveOrthoFrustum` + `ResizeObserver` + `orientationchange` 연동으로 모바일 세로·태블릿·PC 16:9·울트라와이드 21:9 비율별 시야 자동 보정.
+    - `BunkerAndUI.tsx`: 상단 바 모바일 래핑·가로 스크롤 탭, 벙커 3열/상인/저널/사격장(`max-w-[500px] aspect-[5/3]`)/모딩 모달/레이드 HUD 반응형 전환.
+    - `ArmoryWorkbench.tsx`: 반응형 3열·하단 파츠/장착존(`grid-cols-1 md:grid-cols-12`), 비율 유지 캔버스(`aspect-[520/172]`), 터치 기기 원탭 장착 지원.
+  - **검증 및 다중 해상도 브라우저 QA 완료**:
+    - `tests/viewport.test.ts` 3개 테스트 추가 및 `Tools/integrity_manifest.txt`(87개 경로) 갱신.
+    - 3단 검증 게이트: `sync_txt.ps1`(14/14 동기화) → `verify_compile.ps1`(0 Errors, `vite build` 2.40s) → `check_integrity.ps1`(87 paths & Vitest **31/31 PASS**).
+    - 브라우저 QA: PC(`1440×900`) 및 모바일 세로(`390×844`) 모두 가로 넘침 0건, 콘솔/네트워크 에러 0건, 이미지 누락 0건 확인.
+### 2026-12-15 03:34 — Step 16.5 [Log #20]: `NCR-007` 핫픽스 — AR-15·폴백 탄창 삽탄부 절단, 좌우 굴곡 반전(`flipX`) & 리시버 뒤 Z-Order 교정
+- **한 일 (Completed)**:
+  - **원인 규명**: `_game` PNG가 없는 폴백 탄창(`mod_ar15_magazine_30`, `30_2`, `pmag`, `pmag_green`, `60` 등)의 인벤토리 아이콘을 그대로 붙이면서 ① 상단 약 40% 급탄 립/삽탄부가 외부에 노출되어 탄창이 과도하게 길게 튀어나오고, ② AR-15 탄창 아이콘 자체가 개머리판 방향(왼쪽)으로 휘어 있어 총구 반대쪽으로 거꾸로 꺾이며, ③ 탄창이 `BASE_RECEIVER` 위 레이어에 그려지던 결함 수정.
+  - **수정 (`WorkbenchEngine.ts`, `ArmoryWorkbench.tsx`)**: `WORKBENCH_MODULAR_TUNING`에 `fallbackMagTopCropRatio: 0.40` 및 `fallbackMagFlipXIds` 추가, 하단 삽탄식 총기 탄창을 `BASE_RECEIVER` 뒤 레이어로 배치(상단 삽탄식 `HK_G11` 제외).
+  - **검증**: `tests/workshop_mods.test.ts` 회귀 테스트 추가 → 3단 검증 게이트(`sync_txt` 14/14 → `verify_compile` 0 Errors → `check_integrity` **32/32 PASS**) 및 M4A1·SCAR-L·AK-74 라이브 브라우저 QA(콘솔/네트워크 에러 0, 이미지 누락 0) 완료.
+### 2026-12-15 03:41 — Step 16.8 [Log #21]: `ECO-006` — 2560×1440(QHD) 워크벤치 무기 캔버스(`840×280`) · 파츠 아이콘 확대 & 강조 박스 제거
+- **한 일 (Completed)**:
+  - **원인 규명**: 오버홀 리시버(`64×32` 등)에 투명 여백이 크고 `520×172` 캔버스와 `max-h-9`/`max-h-12` 이미지 제약으로 인해 소형 `32×16` 파츠 아이콘과 총기가 QHD 화면에서 과도하게 작게 표시됨.
+  - **수정 (`ArmoryWorkbench.tsx`)**:
+    - `ModularWeaponCanvas`에서 초록색 강조 사각형(`#a3e635`)·빈 슬롯 `+` 마커 제거, `840×280` 캔버스(`aspect-[3/1]`) 및 `1×` 합성 결과의 알파 스캔 타이트 바운딩 박스 트리밍(`getImageData`)으로 정수 배율(11×~16×) 큼지막한 픽셀아트 렌더링 적용.
+    - 호환 파츠 그리드(`h-16 xl:h-20`, `w-full h-full object-contain`) 및 장착 칸(`h-44 xl:h-52`, `w-full h-24 xl:h-28`) 픽셀아트 업스케일링 적용.
+  - **검증**: `sync_txt` (14/14) → `verify_compile` (0 Errors, 2.32s) → `check_integrity` (87 paths, **32/32 PASS**) 및 `2560×1440` QHD 라이브 브라우저 QA(M4A1·`HK_G11` 큼지막한 렌더링, 콘솔 에러 0, 이미지 누락 0) 통과.
+### 2026-12-15 04:34 — Step 16.9 [Log #22]: `ECO-007` — Hi-Res 2-Pass 캔버스 합성, 핸드가드 레일 원점 교정, VSS 그립 슬롯 제거 및 14총기·부착물 고증 보정
+- **한 일 (Completed)**:
+  - **2-Pass Hi-Res 캔버스 합성 업그레이드 (`ArmoryWorkbench.tsx`)**: Pass 1(1× `scratch`)에서 알파 바운딩 박스와 정수 배율(`scale`)만 산출하고 Pass 2(`840×280` `hiOff`)에서 전체 레이어를 고해상도로 직접 합성하여 `mods_named/` 폴백 파츠(AK 그립·AK/AR 소염기·소음기·전방 손잡이·`mod_laser_verde`·`mod_val_handguard_1`·탄창·가늠쇠)가 4×4px로 뭉개지거나 색감이 흐려지는 결함 근본 해결.
+  - **핸드가드 레일 원점(`hgPlaced.ax/ay`) 버그 수정 (`ArmoryWorkbench.tsx`)**: Daniel Defense RIS II 9.5(`BLACK`, `FDE`, `Green`) 및 SCAR·M1A·P90·AUG·MP5·HK G11 등 `yorig !== 0` 핸드가드 18종의 `att_1`~`att_4` 레일 좌표를 이미지 좌상단(`hgPlaced.x, y`) 대신 게임 슬롯 원점(`hgPlaced.ax, ay`) 기준으로 교정해 포어그립 총열 침범 및 상단 레이저 부유 현상 일괄 해소.
+  - **VSS `grip` 슬롯 제거 & 재동기화 (`Tools/sync_workshop_mods.mjs`, `tests/workshop_mods.test.ts`)**: `vintar_bc`의 옵션(B) `grip` 슬롯을 제거(`3787997812` 호환 그립 데이터는 보존, 워크벤치 VSS `GRIP` 슬롯 `N/A` 비활성화)하고 `storageKey`를 `v4`로 갱신 및 `pruneInactiveSlotMods` 정화 적용.
+  - **파츠 고증·비율·총열 중심선 정밀 보정 (`WorkbenchEngine.ts`, `ArmoryWorkbench.tsx`)**:
+    - `fallbackMagTopCropRatio: 0.24` · `magazine: 11.2` + `mod_ar15_magazine_60`(D-60 드럼) / `mod_rpk_magazine`(95발 드럼) / `mod_ak74_magazine_60` 전용 오버라이드로 탄창 삽입 깊이·볼륨 정상화.
+    - `mod_ar15_iron_sight` / `mod_ak74_sight_1` 후방 리시버 밀착 오프셋(`offsetX: -3.2 / -3.5`, `offsetY: 1.05`) 적용.
+    - 2px 총열 중심선(`ay + 1.0`), `PWS CQB`·`KAC QDSS NT4` 2종·`Yankee Hill Annihilator`·AK 소염기 두께 상한(`brake: 2.9`, `silencer: 3.5`), `mod_groza_barrel_1~3` 일체형 피벗, `mod_val_handguard_1`, `mod_laser_verde` 채도 필터 보정.
+    - 바닐라 폴백 Path B(`famas`, `g36`, `rpk`, `santa_ak`) 전용 마스크·총구 끝단·`att_1` 오프셋(`PATH_B_WEAPON_PROFILES`) 및 `getOpaqueCropRect` 도입.
+  - **검증**: 3단 검증 게이트(`sync_txt` 14/14 → `verify_compile` 0 Errors → `check_integrity` 87 paths, Vitest **32/32 PASS**) 및 M4A1(DD RIS II 3종·D-60·PWS·NT4·Annihilator·BCM/DD포어그립·녹색레이저)·SCAR-L·AK-74·AK-12·AKM·AK-101·AK-15·AK-308·VSS·Groza-1/4·FAMAS·G36A1·RPK-16·Santa AK-74 라이브 브라우저 QA 완료(콘솔/네트워크 에러 0건, 시각적 정렬 정상 확인).
+### 2026-12-15 04:43 — Step 16.95 [Log #23]: `ECO-008` — G36A1 기본 탄창 1×(`6×7`) 실루엣 추출·전 호환 총기 적용 & FDE/Green/PMAG 위치 정렬
+- **한 일 (Completed)**:
+  - **1× `6×7` AR-15 30발 탄창 4종 생성 (`public/sprites/mods_ar15_game/`)**: `G36A1`(`wp1_024_r06c18_3x2.png`) 기본 탄창의 정확한 `6×7` 픽셀 실루엣과 색상을 추출해 `s_mod_ar15_magazine_30_game.png`(STANAG), `s_mod_ar15_magazine_pmag_game.png`(PMAG Black), `s_mod_ar15_magazine_30_2_game.png`(PMAG FDE), `s_mod_ar15_magazine_pmag_green_game.png`(PMAG Green) 생성.
+  - **내장 `_game` 스프라이트 연동 & G36A1 좌표 정렬 (`sprite_catalog.ts`, `ArmoryWorkbench.tsx`)**: `BUILT_IN_INGAME_MOD_SPRITES` 추가 및 `G36A1` Path B `magazineX: 0.585`, `magazineY: 0.568`, 마스크 `[0.50, 0.56, 0.20, 0.44]` 정렬로 `G36A1`·`M4A1`·`ADAR`·`SCAR-L` 전종에서 동일한 1× 픽셀 탄창 비율/위치 통일.
+  - **검증**: `tests/workshop_mods.test.ts` 회귀 테스트 추가 → 3단 검증 게이트(`sync_txt` 14/14 → `verify_compile` 0 Errors → `check_integrity` 87 paths, Vitest **33/33 PASS**) 및 `G36A1`·`M4A1`·`ADAR`·`SCAR-L` 전 탄창 라이브 브라우저 QA(콘솔/네트워크 에러 0) 완료.
+### 2026-12-15 05:20 — Step 17 [Log #24]: `ECO-009` — 인게임 스샷(`Portofolio`) 기반 M4A1 호환 누락 파츠 22종 1× 스프라이트 실측 추출 & 레일 `flipY` 복원 (`v1.2.0`)
+- **한 일 (Completed)**:
+  - **1× GameMaker 실측 추출 파이프라인 (`Tools/extract_portofolio_sprites.ps1` → `Tools/extracted_m4a1_manifest.json`)**:
+    - 2560×1440 인게임 워크벤치 스샷 12장(`Portofolio/*.jpg`)에서 `step = 32/3` (`10.6667px`) 그리드로 `s_mod_m4_base_game.png` 리시버를 정밀 템플릿 매칭(`meanRGBDiff 1.58~1.83`)하여, 기존 오버홀에 이미 있는 개머리판·핸드가드·총열은 건드리지 않고 누락된 M4A1 호환 파츠 22종(`mod_ar15_iron_sight`, `mod_ar15_grip_1/2/green`, `mod_ar15_magazine_30/30_2/pmag/pmag_green/60`, `mod_ar15_silencer_1/2`, `mod_foregrip_2/3/4/6/7/7_desert/7_green`, `mod_laser_verde/rosso`, `mod_torch_1/2`)의 순수 1× PNG를 `public/sprites/mods_ingame_extracted/`로 추출 완료.
+  - **내장 `_game` 스프라이트 카탈로그 및 원작 레일 `flipY` 미러링 (`sprite_catalog.ts`, `ArmoryWorkbench.tsx`)**:
+    - `BUILT_IN_INGAME_MOD_SPRITES` 22종 전체 교체 연동(더 이상 인벤토리 아이콘 억지 축소를 쓰지 않고 1× 실측 `_game` 레이어 사용 → M4A1뿐 아니라 `G36A1`, `ADAR`, `SCAR-L`, `AK-12`, `AK-74`, `VSS`, `HK G11` 등 호환 총기 전체에 자동 반영).
+    - 인게임 스샷 대조로 확인된 원작 레일 클램프 규칙(`att_4` 정방향, `att_2`/`att_3` 레이저·플래시라이트 `flipY` 수직 반전 및 `y = ay`)을 `ModularWeaponCanvas`에 구현.
+  - **검증**: `tests/workshop_mods.test.ts` 22종 실존 검증 → `sync_txt`(14/14) → `verify_compile`(0 Errors, 2.35s) → `check_integrity`(87 paths, Vitest **33/33 PASS**). 라이브 브라우저 QA로 인게임 스샷(`044613`, `045134`, `045255`, `045327~045340`, `045431`) 5개 M4A1 조합 + `G36A1`/`SCAR-L`/`AK-12` 1:1 시각 일치 및 콘솔 에러 0건 확인.
+- **남은 일 (Next Steps & Todo)**:
+  - 로컬 서버(`http://localhost:5173/`, `task-602`) 가동 유지 중. 추가 스샷 제공 시 동일 방식으로 타 총기 파츠도 1:1 추출 확장 가능.
+### 2026-12-15 05:42 — Step 18 [Log #25]: `v1.2.0` 패치 노트 문서화 및 Google Drive · 학교 PC GitHub Desktop 이관 가이드 갱신
+- **한 일 (Completed)**:
+  - **패치 노트 신규 작성 (`docs/PATCH_NOTES_v1.2.0.md`)**: `v1.1.0` ~ `v1.2.0` (`ECO-004` ~ `ECO-009`, `NCR-007`) 전체 내역(창작마당 4종 통합, PC·모바일 반응형 UI, Hi-Res 2-Pass/레일 앵커/VSS·14종 소총 보정, 인게임 스샷 22종 1× 추출 및 `flipY` 미러링, 3단 검증 결과)을 별도 `.md` 문서로 정리.
+  - **`.gitignore` 및 다중 PC 작업 가이드 업데이트 (`MULTI_PC_WORK_GUIDE.md`, `.gitignore`)**:
+    - 현재 워크스페이스에 `.git` 폴더가 없고 기존 원격 저장소 `StellaBlaster001/ZeroWeb_Zakov_Education` (`main` + `.github/workflows/deploy.yml` Pages 자동 배포)가 존재함을 확인.
+    - `.gitignore`에 `*.zip` 및 `기말과제(인간 파일 보관용)/` 추가 (Google Drive 백업용 폴더가 GitHub 공개 저장소에 실수로 푸시되지 않도록 차단).
+    - `MULTI_PC_WORK_GUIDE.md` 8장에 `프로젝트_압축하기.bat` 기반 Google Drive 백업, 학교 PC GitHub Desktop Clone(`.git` 유지) 후 안전 교체/커밋/푸시 절차 및 주의사항·피드백 기록.
+  - **검증**: 3단 검증 게이트(`sync_txt.ps1` → `verify_compile.ps1` → `check_integrity.ps1`) 재확인.

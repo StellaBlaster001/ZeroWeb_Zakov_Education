@@ -9,6 +9,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  WORKBENCH_MODULAR_TUNING,
   WORKBENCH_SLOTS,
   WORKBENCH_TUNING,
   computeWorkbenchStats,
@@ -21,7 +22,7 @@ import {
   getModularVisualState,
   getRemovalLockReason,
   getSlotStatuses,
-  getVanillaWeaponSummaries,
+  getWorkbenchWeaponSummaries,
   loadSavedWorkbenchBuilds,
   removeWorkbenchMod,
   saveWorkbenchBuilds,
@@ -30,6 +31,8 @@ import {
   type RawWeaponModRecord,
   type WorkbenchSlotId,
 } from './WorkbenchEngine';
+import type { ResolvedSpriteSpec } from '../Data/generated/sprite_catalog';
+import { useViewportMetrics } from './ViewportAdapter';
 import { ZEROWEB_COMPILE_REPORT } from '../Data/generated/vanilla_catalog';
 
 const MOD_TYPE_BADGE: Record<string, { short: string; color: string }> = {
@@ -47,7 +50,7 @@ const MOD_TYPE_BADGE: Record<string, { short: string; color: string }> = {
 };
 
 const TYPE_FILTERS: { id: string; label: string }[] = [
-  { id: 'all', label: '전체 (66)' },
+  { id: 'all', label: '전체' },
   { id: 'rifle', label: '돌격소총' },
   { id: 'dmr', label: 'DMR' },
   { id: 'smg', label: 'SMG' },
@@ -72,13 +75,136 @@ const SLOT_MASK_RECTS: Partial<Record<WorkbenchSlotId, [number, number, number, 
   brake: [0.90, 0.24, 0.10, 0.26],
 };
 
+interface PathBWeaponProfile {
+  maskRects?: Partial<Record<WorkbenchSlotId, [number, number, number, number]>>;
+  boreYRatio?: number;
+  receiverFrontRatio?: number;
+  receiverRearRatio?: number;
+  gripX?: number;
+  gripY?: number;
+  magazineX?: number;
+  magazineY?: number;
+  scopeX?: number;
+  scopeY?: number;
+  hgStartRatio?: number;
+  hgEndRatio?: number;
+  att1YOffsetRatio?: number;
+  muzzleInsetRatio?: number;
+}
+
+const PATH_B_WEAPON_PROFILES: Record<string, PathBWeaponProfile> = {
+  famas: {
+    maskRects: {
+      grip: [0.38, 0.60, 0.16, 0.38],
+      magazine: [0.15, 0.58, 0.17, 0.42],
+      handguard: [0.54, 0.34, 0.24, 0.26],
+      brake: [0.89, 0.28, 0.11, 0.22],
+    },
+    boreYRatio: 0.405,
+    receiverFrontRatio: 0.56,
+    receiverRearRatio: 0.22,
+    gripX: 0.45,
+    gripY: 0.56,
+    magazineX: 0.23,
+    magazineY: 0.56,
+    scopeX: 0.46,
+    scopeY: 0.10,
+    muzzleInsetRatio: 0.012,
+  },
+  g36: {
+    maskRects: {
+      stock: [0.0, 0.32, 0.27, 0.50],
+      magazine: [0.50, 0.56, 0.20, 0.44],
+      handguard: [0.60, 0.28, 0.24, 0.28],
+      barrel: [0.80, 0.30, 0.20, 0.24],
+    },
+    boreYRatio: 0.37,
+    receiverFrontRatio: 0.58,
+    receiverRearRatio: 0.26,
+    magazineX: 0.595,
+    magazineY: 0.568,
+    scopeX: 0.46,
+    scopeY: 0.13,
+  },
+  rpk: {
+    maskRects: {
+      stock: [0.0, 0.28, 0.27, 0.52],
+      grip: [0.27, 0.58, 0.13, 0.36],
+      magazine: [0.44, 0.57, 0.21, 0.43],
+      handguard: [0.58, 0.26, 0.28, 0.28],
+    },
+    boreYRatio: 0.295,
+    receiverFrontRatio: 0.55,
+    receiverRearRatio: 0.26,
+    gripX: 0.34,
+    gripY: 0.56,
+    magazineX: 0.52,
+    magazineY: 0.54,
+    scopeX: 0.43,
+    scopeY: 0.23,
+    muzzleInsetRatio: 0.012,
+  },
+  santa_ak: {
+    boreYRatio: 0.41,
+    hgStartRatio: 0.44,
+    hgEndRatio: 0.68,
+    att1YOffsetRatio: 0.04,
+    scopeX: 0.38,
+    scopeY: 0.27,
+  },
+};
+
+const OPAQUE_CROP_CACHE = new Map<string, { sx: number; sy: number; sw: number; sh: number }>();
+function getOpaqueCropRect(img: HTMLImageElement): { sx: number; sy: number; sw: number; sh: number } {
+  const key = img.src;
+  const cached = OPAQUE_CROP_CACHE.get(key);
+  if (cached) return cached;
+
+  const fallback = { sx: 0, sy: 0, sw: img.width, sh: img.height };
+  if (img.width <= 0 || img.height <= 0) return fallback;
+
+  try {
+    const tmp = document.createElement('canvas');
+    tmp.width = img.width;
+    tmp.height = img.height;
+    const tctx = tmp.getContext('2d');
+    if (!tctx) return fallback;
+    tctx.drawImage(img, 0, 0);
+    const data = tctx.getImageData(0, 0, img.width, img.height).data;
+    let minX = img.width;
+    let minY = img.height;
+    let maxX = -1;
+    let maxY = -1;
+    for (let y = 0; y < img.height; y++) {
+      const rowOff = y * img.width * 4;
+      for (let x = 0; x < img.width; x++) {
+        if (data[rowOff + x * 4 + 3] > 10) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX >= minX && maxY >= minY) {
+      const rect = { sx: minX, sy: minY, sw: maxX - minX + 1, sh: maxY - minY + 1 };
+      OPAQUE_CROP_CACHE.set(key, rect);
+      return rect;
+    }
+  } catch {
+    // Fallback gracefully on canvas read errors
+  }
+  return fallback;
+}
+
 // Weapon-body-proportional normalized target box ratios (relative to rendered weapon drawW / drawH).
 // Ensures every single mod across all 66 weapons (pistols, SMGs, rifles, DMRs, snipers) scales
 // harmoniously with the gun's actual silhouette — preventing oversized .50-cal-looking rifle barrels!
 function computeNormalizedModSize(
   slotId: WorkbenchSlotId,
   mod: RawWeaponModRecord,
-  modImg: HTMLImageElement,
+  cropW: number,
+  cropH: number,
   drawW: number,
   drawH: number,
   isPistol: boolean
@@ -87,35 +213,48 @@ function computeNormalizedModSize(
   let maxH = drawH * 0.26;
 
   if (slotId === 'barrel') {
-    const isLong = modImg.width >= 290;
+    const isLong = cropW >= 290;
     // Short barrel matches standard rifle barrel length; long barrel extends ~25% further without getting thick
     maxW = drawW * (isLong ? 0.56 : 0.44);
     maxH = drawH * (isLong ? 0.21 : 0.26);
   } else if (slotId === 'handguard') {
-    const isExtended = modImg.width >= 160;
+    const isExtended = cropW >= 160;
     maxW = drawW * (isExtended ? 0.37 : 0.24);
     maxH = drawH * 0.25;
   } else if (slotId === 'brake') {
     if (mod.type === 'silencer') {
-      const isLongSup = modImg.width >= 150;
+      const isLongSup = cropW >= 150;
       maxW = drawW * (isPistol ? 0.46 : isLongSup ? 0.30 : 0.20);
-      maxH = drawH * (isPistol ? 0.20 : isLongSup ? 0.20 : 0.17);
+      maxH = drawH * (isPistol ? 0.16 : 0.13);
     } else {
-      maxW = drawW * (isPistol ? 0.22 : 0.11);
-      maxH = drawH * (isPistol ? 0.18 : 0.15);
+      maxW = drawW * (isPistol ? 0.20 : 0.095);
+      maxH = drawH * (isPistol ? 0.14 : 0.11);
     }
   } else if (slotId === 'scope') {
     if (mod.scopeOptic) {
       maxW = drawW * 0.32;
       maxH = drawH * 0.26;
+    } else if (mod.id === 'mod_ar15_iron_sight' || mod.id === 'mod_ak74_sight_1') {
+      maxW = drawW * 0.08;
+      maxH = drawH * 0.14;
     } else {
       maxW = drawW * (isPistol ? 0.34 : 0.17);
       maxH = drawH * (isPistol ? 0.24 : 0.22);
     }
   } else if (slotId === 'magazine') {
-    const isDrum = (mod.magazineSize ?? 0) >= 50 || modImg.width / modImg.height > 0.78;
-    maxW = drawW * (isDrum ? 0.22 : 0.15);
-    maxH = drawH * (isDrum ? 0.46 : 0.42);
+    if (mod.ingameSprite) {
+      // Built-in 6x7 1x AR-15 mag sprite derived from G36A1 matches G36A1 baked-in proportions 1:1
+      maxW = drawW * 0.165;
+      maxH = drawH * 0.405;
+    } else {
+      const isDrum =
+        mod.id === 'mod_ar15_magazine_60' ||
+        mod.id === 'mod_rpk_magazine' ||
+        (mod.magazineSize ?? 0) >= 50 ||
+        cropW / Math.max(1, cropH) > 0.78;
+      maxW = drawW * (isDrum ? 0.23 : 0.16);
+      maxH = drawH * (isDrum ? 0.50 : 0.46);
+    }
   } else if (slotId === 'stock') {
     maxW = drawW * 0.31;
     maxH = drawH * 0.44;
@@ -123,19 +262,19 @@ function computeNormalizedModSize(
     maxW = drawW * 0.13;
     maxH = drawH * 0.32;
   } else if (slotId === 'att_1') {
-    maxW = drawW * 0.14;
-    maxH = drawH * 0.24;
+    maxW = drawW * 0.13;
+    maxH = drawH * 0.23;
   } else {
     // att_2, att_3, att_4 (lasers & tactical torches)
-    maxW = drawW * (isPistol ? 0.28 : 0.13);
-    maxH = drawH * (isPistol ? 0.18 : 0.13);
+    maxW = drawW * (isPistol ? 0.26 : 0.12);
+    maxH = drawH * (isPistol ? 0.15 : 0.11);
   }
 
   // Strictly preserve original pixel-art aspect ratio (no stretching)
-  const fit = Math.min(maxW / modImg.width, maxH / modImg.height);
+  const fit = Math.min(maxW / Math.max(1, cropW), maxH / Math.max(1, cropH));
   return {
-    mw: Math.max(12, Math.round(modImg.width * fit)),
-    mh: Math.max(8, Math.round(modImg.height * fit)),
+    mw: Math.max(12, Math.round(cropW * fit)),
+    mh: Math.max(8, Math.round(cropH * fit)),
   };
 }
 
@@ -159,17 +298,115 @@ function loadImageCached(url: string): Promise<HTMLImageElement | null> {
 }
 
 interface ModularWeaponCanvasProps {
+  weaponId: string;
   weaponSpriteUrl: string | null;
+  weaponIngameSpec: ResolvedSpriteSpec | null;
+  hasBarrelSlot: boolean;
   weaponName: string;
   visualSlots: ModularSlotVisual[];
-  selectedSlot: WorkbenchSlotId;
+}
+
+interface Fallback1xMetrics {
+  w: number;
+  h: number;
+  xorig: number;
+  yorig: number;
+  srcY: number;
+  srcH: number;
+  flipX: boolean;
+  offsetX: number;
+  offsetY: number;
+  canvasFilter: string | null;
+}
+
+function getFallback1xModMetrics(
+  mod: RawWeaponModRecord,
+  img: HTMLImageElement
+): Fallback1xMetrics {
+  const override = WORKBENCH_MODULAR_TUNING.fallbackModOverrides[mod.id];
+  const div = WORKBENCH_MODULAR_TUNING.fallbackScaleDivisorByType[mod.type] ?? 12.0;
+  const isMag = mod.type === 'magazine';
+  const cropRatio = isMag
+    ? (override?.cropTop ?? WORKBENCH_MODULAR_TUNING.fallbackMagTopCropRatio)
+    : (override?.cropTop ?? 0);
+  const srcY = Math.round(img.height * cropRatio);
+  const srcH = Math.max(1, img.height - srcY);
+  const flipX =
+    override?.flipX !== undefined
+      ? override.flipX
+      : isMag && WORKBENCH_MODULAR_TUNING.fallbackMagFlipXIds.includes(mod.id);
+
+  let w: number;
+  let h: number;
+  if (override?.targetW !== undefined && override?.targetH !== undefined) {
+    w = override.targetW;
+    h = override.targetH;
+  } else {
+    const rawW = img.width / div;
+    const rawH = srcH / div;
+    const typeMaxH = WORKBENCH_MODULAR_TUNING.fallbackMaxHeightByType[mod.type];
+    const maxHLimit =
+      typeMaxH !== undefined
+        ? Math.min(WORKBENCH_MODULAR_TUNING.fallbackMaxHeightPx, typeMaxH)
+        : WORKBENCH_MODULAR_TUNING.fallbackMaxHeightPx;
+    const fit = Math.min(
+      1,
+      WORKBENCH_MODULAR_TUNING.fallbackMaxWidthPx / Math.max(0.1, rawW),
+      maxHLimit / Math.max(0.1, rawH)
+    );
+    w = Math.max(WORKBENCH_MODULAR_TUNING.fallbackMinPx, rawW * fit);
+    h = Math.max(WORKBENCH_MODULAR_TUNING.fallbackMinPx * 0.85, rawH * fit);
+  }
+
+  let xorig = w / 2;
+  let yorig = h / 2;
+  if (isMag) {
+    xorig = 0.3;
+    yorig = 0.2;
+  } else if (mod.type === 'handguard') {
+    xorig = 0;
+    yorig = 0;
+  } else if (mod.type === 'stock') {
+    xorig = Math.max(0, w - 1.0);
+    yorig = 0;
+  } else if (mod.type === 'grip') {
+    xorig = Math.max(0, w - 1.1);
+    yorig = 0.5;
+  } else if (mod.type === 'scope') {
+    xorig = w / 2;
+    yorig = Math.max(0, h - 0.5);
+  } else if (mod.type === 'foregrip') {
+    xorig = w / 2;
+    yorig = 0.3;
+  } else if (mod.type === 'barrel' || mod.type === 'brake' || mod.type === 'silencer') {
+    xorig = 0;
+    yorig = h / 2;
+  }
+
+  if (override?.xorig !== undefined) xorig = override.xorig;
+  if (override?.yorig !== undefined) yorig = override.yorig;
+
+  return {
+    w,
+    h,
+    xorig,
+    yorig,
+    srcY,
+    srcH,
+    flipX,
+    offsetX: override?.offsetX ?? 0,
+    offsetY: override?.offsetY ?? 0,
+    canvasFilter: override?.canvasFilter ?? null,
+  };
 }
 
 const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
+  weaponId,
   weaponSpriteUrl,
+  weaponIngameSpec,
+  hasBarrelSlot,
   weaponName,
   visualSlots,
-  selectedSlot,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -184,21 +421,318 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
     const CH = canvas.height;
 
     (async () => {
+      // =====================================================================
+      // PATH A: Native GameMaker 1x Modular Assembly (55 Overhaul + 2 HK G11)
+      // Uses 1x scratch pass ONLY to compute exact tight bounds & integer scale,
+      // then composites all layers directly at full Hi-Res (`CW×CH`) so
+      // `mods_named/` fallback PNGs never get crushed down to 4×4 pixels!
+      // =====================================================================
+      if (weaponIngameSpec) {
+        const baseImg = await loadImageCached(weaponIngameSpec.url);
+        if (cancelled) return;
+
+        const equippedVisuals = visualSlots.filter((v) => v.isEquipped && v.mod);
+        const loadedMods = new Map<WorkbenchSlotId, HTMLImageElement>();
+        await Promise.all(
+          equippedVisuals.map(async (v) => {
+            if (!v.mod) return;
+            const url = v.mod.ingameSprite?.url ?? v.mod.invSpriteUrl ?? v.mod.spriteUrl;
+            if (!url) return;
+            const img = await loadImageCached(url);
+            if (img) loadedMods.set(v.slot, img);
+          })
+        );
+        if (cancelled) return;
+
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.imageSmoothingEnabled = false;
+
+        if (!baseImg) {
+          ctx.fillStyle = '#e5e5e5';
+          ctx.font = 'bold 20px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(weaponName, CW / 2, CH / 2);
+          return;
+        }
+
+        const baseW = weaponIngameSpec.w || baseImg.width;
+        const baseH = weaponIngameSpec.h || baseImg.height;
+
+        interface PlacedMod1x {
+          slot: WorkbenchSlotId;
+          img: HTMLImageElement;
+          x: number;
+          y: number;
+          w: number;
+          h: number;
+          ax: number;
+          ay: number;
+          srcY: number;
+          srcH: number;
+          flipX: boolean;
+          flipY: boolean;
+          canvasFilter: string | null;
+        }
+        const placedBySlot = new Map<WorkbenchSlotId, PlacedMod1x>();
+
+        const resolveSlotPlacement = (
+          v: ModularSlotVisual,
+          ax: number,
+          ay: number
+        ): PlacedMod1x | null => {
+          const img = loadedMods.get(v.slot);
+          if (!v.mod || !img) return null;
+          const isRailMirror =
+            Boolean(v.mod.ingameSprite) &&
+            (v.mod.type === 'laser' || v.mod.type === 'torch') &&
+            (v.slot === 'att_2' || v.slot === 'att_3');
+          const m: Fallback1xMetrics = v.mod.ingameSprite
+            ? {
+                w: v.mod.ingameSprite.w || img.width,
+                h: v.mod.ingameSprite.h || img.height,
+                xorig: v.mod.ingameSprite.xorig,
+                yorig: isRailMirror ? 0 : v.mod.ingameSprite.yorig,
+                srcY: 0,
+                srcH: img.height,
+                flipX: false,
+                offsetX: 0,
+                offsetY: 0,
+                canvasFilter: null,
+              }
+            : getFallback1xModMetrics(v.mod, img);
+          const placed: PlacedMod1x = {
+            slot: v.slot,
+            img,
+            x: ax + m.offsetX - m.xorig,
+            y: ay + m.offsetY - m.yorig,
+            w: m.w,
+            h: m.h,
+            ax,
+            ay,
+            srcY: m.srcY,
+            srcH: m.srcH,
+            flipX: m.flipX,
+            flipY: isRailMirror,
+            canvasFilter: m.canvasFilter,
+          };
+          placedBySlot.set(v.slot, placed);
+          return placed;
+        };
+
+        // Resolve barrel & handguard first so muzzle & rail attachments chain off their exact geometry
+        const barrelVis = equippedVisuals.find((v) => v.slot === 'barrel');
+        const barrelPlaced = barrelVis
+          ? resolveSlotPlacement(barrelVis, barrelVis.slotX ?? 28, barrelVis.slotY ?? 15)
+          : null;
+
+        const hgVis = equippedVisuals.find((v) => v.slot === 'handguard');
+        const hgPlaced = hgVis
+          ? resolveSlotPlacement(hgVis, hgVis.slotX ?? 28, hgVis.slotY ?? 14)
+          : null;
+
+        for (const v of equippedVisuals) {
+          if (v.slot === 'barrel' || v.slot === 'handguard') continue;
+          let ax = v.slotX ?? 24;
+          let ay = v.slotY ?? 14;
+          const isFallback = !v.mod?.ingameSprite;
+          if (v.slot === 'brake' && hasBarrelSlot && barrelPlaced) {
+            // 2px-tall barrels (AK/AR/Mk47/SCAR) have bore centered at ay + 1.0
+            ax = isFallback ? barrelPlaced.x + barrelPlaced.w - 0.5 : barrelPlaced.x + barrelPlaced.w - 1;
+            ay = isFallback ? barrelPlaced.ay + 1.0 : barrelPlaced.ay;
+          } else if (
+            v.slot === 'brake' &&
+            !hasBarrelSlot &&
+            isFallback &&
+            v.mod &&
+            !WORKBENCH_MODULAR_TUNING.fallbackModOverrides[v.mod.id]
+          ) {
+            // Unbarrelled fixed-bore receivers (e.g., AKS-74U): align muzzle to 2px bore centerline
+            ay = (v.slotY ?? 14) + 0.8;
+          } else if (
+            (v.slot === 'att_1' || v.slot === 'att_2' || v.slot === 'att_3' || v.slot === 'att_4') &&
+            v.unlockedBy === 'handguard' &&
+            hgPlaced &&
+            v.railOffset
+          ) {
+            ax = hgPlaced.ax + v.railOffset.x;
+            ay = hgPlaced.ay + v.railOffset.y;
+          }
+          resolveSlotPlacement(v, ax, ay);
+        }
+
+        // Authentic ZERO Sievert Z-order:
+        // Bottom-loading magazines sit BEHIND the receiver's magwell wall; top-loading G11 mags sit ON TOP.
+        const isTopLoadingMag = weaponIngameSpec.source === 'g11';
+        const zOrder: (WorkbenchSlotId | 'BASE_RECEIVER')[] = isTopLoadingMag
+          ? [
+              'stock',
+              'barrel',
+              'brake',
+              'BASE_RECEIVER',
+              'magazine',
+              'grip',
+              'handguard',
+              'scope',
+              'att_1',
+              'att_2',
+              'att_3',
+              'att_4',
+            ]
+          : [
+              'stock',
+              'barrel',
+              'brake',
+              'magazine',
+              'BASE_RECEIVER',
+              'grip',
+              'handguard',
+              'scope',
+              'att_1',
+              'att_2',
+              'att_3',
+              'att_4',
+            ];
+
+        // Pass 1: Draw onto 1x scratch canvas solely to scan tight opaque bounding box
+        const S1W = 160;
+        const S1H = 80;
+        const ox1 = 40;
+        const oy1 = 24;
+        const scratch = document.createElement('canvas');
+        scratch.width = S1W;
+        scratch.height = S1H;
+        const sctx = scratch.getContext('2d');
+        if (!sctx) return;
+        sctx.imageSmoothingEnabled = false;
+
+        for (const layer of zOrder) {
+          if (layer === 'BASE_RECEIVER') {
+            sctx.drawImage(baseImg, ox1, oy1, baseW, baseH);
+            continue;
+          }
+          const p = placedBySlot.get(layer);
+          if (!p) continue;
+          const dx = Math.round(ox1 + p.x);
+          const dy = Math.round(oy1 + p.y);
+          const dw = Math.max(1, Math.round(p.w));
+          const dh = Math.max(1, Math.round(p.h));
+          if (p.flipX || p.flipY) {
+            sctx.save();
+            sctx.translate(dx + (p.flipX ? dw : 0), dy + (p.flipY ? dh : 0));
+            sctx.scale(p.flipX ? -1 : 1, p.flipY ? -1 : 1);
+            sctx.drawImage(p.img, 0, p.srcY, p.img.width, p.srcH, 0, 0, dw, dh);
+            sctx.restore();
+          } else {
+            sctx.drawImage(p.img, 0, p.srcY, p.img.width, p.srcH, dx, dy, dw, dh);
+          }
+        }
+
+        const pxData = sctx.getImageData(0, 0, S1W, S1H).data;
+        let cMinX = S1W;
+        let cMinY = S1H;
+        let cMaxX = -1;
+        let cMaxY = -1;
+        for (let py = 0; py < S1H; py++) {
+          const rowOff = py * S1W * 4;
+          for (let px = 0; px < S1W; px++) {
+            if (pxData[rowOff + px * 4 + 3] > 10) {
+              if (px < cMinX) cMinX = px;
+              if (px > cMaxX) cMaxX = px;
+              if (py < cMinY) cMinY = py;
+              if (py > cMaxY) cMaxY = py;
+            }
+          }
+        }
+        if (cMaxX < cMinX || cMaxY < cMinY) {
+          cMinX = ox1;
+          cMinY = oy1;
+          cMaxX = ox1 + baseW - 1;
+          cMaxY = oy1 + baseH - 1;
+        }
+
+        const contentW = cMaxX - cMinX + 1;
+        const contentH = cMaxY - cMinY + 1;
+        const effectiveW = Math.max(contentW, 34);
+        const effectiveH = Math.max(contentH, 16);
+        const scale = Math.max(3, Math.floor(Math.min((CW - 32) / effectiveW, (CH - 24) / effectiveH)));
+        const drawW = contentW * scale;
+        const drawH = contentH * scale;
+        const ox = Math.round((CW - drawW) / 2);
+        const oy = Math.round((CH - drawH) / 2);
+
+        // Pass 2: Full Hi-Res Composite onto offscreen `CW×CH` canvas so native 1x PNGs
+        // stay integer-scaled while hi-res `mods_named/` PNGs preserve sharp pixel art & vivid colors!
+        const hiOff = document.createElement('canvas');
+        hiOff.width = CW;
+        hiOff.height = CH;
+        const hctx = hiOff.getContext('2d');
+        if (!hctx) return;
+        hctx.imageSmoothingEnabled = false;
+
+        for (const layer of zOrder) {
+          if (layer === 'BASE_RECEIVER') {
+            const bx = Math.round(ox + (ox1 - cMinX) * scale);
+            const by = Math.round(oy + (oy1 - cMinY) * scale);
+            hctx.drawImage(baseImg, bx, by, baseW * scale, baseH * scale);
+            continue;
+          }
+          const p = placedBySlot.get(layer);
+          if (!p) continue;
+          const dx = Math.round(ox + (ox1 + p.x - cMinX) * scale);
+          const dy = Math.round(oy + (oy1 + p.y - cMinY) * scale);
+          const dw = Math.max(4, Math.round(p.w * scale));
+          const dh = Math.max(4, Math.round(p.h * scale));
+
+          hctx.save();
+          if (p.canvasFilter) {
+            hctx.filter = p.canvasFilter;
+          }
+          if (p.flipX || p.flipY) {
+            hctx.translate(dx + (p.flipX ? dw : 0), dy + (p.flipY ? dh : 0));
+            hctx.scale(p.flipX ? -1 : 1, p.flipY ? -1 : 1);
+            hctx.drawImage(p.img, 0, p.srcY, p.img.width, p.srcH, 0, 0, dw, dh);
+          } else {
+            hctx.drawImage(p.img, 0, p.srcY, p.img.width, p.srcH, dx, dy, dw, dh);
+          }
+          hctx.restore();
+        }
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.shadowColor = 'rgba(0,0,0,0.65)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
+        ctx.drawImage(hiOff, 0, 0);
+        ctx.restore();
+        return;
+      }
+
+      // =====================================================================
+      // PATH B: Vanilla Fallback (11 weapons without Overhaul `_base_game`)
+      // Uses weapon-specific mask & anchor profiles (`PATH_B_WEAPON_PROFILES`),
+      // tight-cropped hi-res `mods_named` PNGs, and realistic attachment offsets.
+      // =====================================================================
       const baseImg = weaponSpriteUrl ? await loadImageCached(weaponSpriteUrl) : null;
       if (cancelled) return;
 
-      // Preload all custom-attached mod sprites (plus handguard if barrel is custom-replaced so handguard stays on top!)
+      const profile = PATH_B_WEAPON_PROFILES[weaponId];
       const barrelReplaced = visualSlots.some((v) => v.slot === 'barrel' && v.isCustomAttached);
       const customSlots = visualSlots.filter(
         (v) =>
           (v.isCustomAttached || (barrelReplaced && v.slot === 'handguard' && Boolean(v.mod))) &&
-          v.mod?.spriteUrl
+          Boolean((v.slot === 'magazine' ? v.mod?.ingameSprite?.url : null) ?? v.mod?.spriteUrl ?? v.mod?.invSpriteUrl)
       );
       const loadedMods = new Map<WorkbenchSlotId, HTMLImageElement>();
       await Promise.all(
         customSlots.map(async (v) => {
-          if (!v.mod?.spriteUrl) return;
-          const img = await loadImageCached(v.mod.spriteUrl);
+          // For magazines with a 1x `_game` sprite (e.g. G36A1-derived AR-15 mags), use it directly;
+          // otherwise prefer tight-cropped hi-res `spriteUrl` (mods_named/) over padded Overhaul `invSpriteUrl`.
+          const url =
+            (v.slot === 'magazine' && v.mod?.ingameSprite?.url)
+              ? v.mod.ingameSprite.url
+              : (v.mod?.spriteUrl ?? v.mod?.invSpriteUrl);
+          if (!url) return;
+          const img = await loadImageCached(url);
           if (img) loadedMods.set(v.slot, img);
         })
       );
@@ -215,16 +749,14 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
         return;
       }
 
-      // Compute weapon bounding box with generous right/top/bottom headroom for long barrels, suppressors & optics
-      const maxW = CW * 0.56;
-      const maxH = CH * 0.54;
+      const maxW = CW * 0.78;
+      const maxH = CH * 0.76;
       const scale = Math.min(maxW / baseImg.width, maxH / baseImg.height);
       const drawW = Math.round(baseImg.width * scale);
       const drawH = Math.round(baseImg.height * scale);
-      const drawX = Math.round((CW - drawW) / 2) - 32;
-      const drawY = Math.round((CH - drawH) / 2) + 6;
+      const drawX = Math.round((CW - drawW) / 2) - 20;
+      const drawY = Math.round((CH - drawH) / 2) + 4;
 
-      // Step 1: Draw base weapon onto an offscreen canvas so we can cleanly mask out detached parts
       const off = document.createElement('canvas');
       off.width = CW;
       off.height = CH;
@@ -233,10 +765,7 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
       octx.imageSmoothingEnabled = false;
       octx.drawImage(baseImg, drawX, drawY, drawW, drawH);
 
-      // Step 2: Mask out ONLY REMOVED factory structural parts (never carve the receiver when mounting optics/attachments!)
-      const barrelRemoved = visualSlots.some((v) => v.slot === 'barrel' && v.isRemoved);
-      const handguardRemoved = visualSlots.some((v) => v.slot === 'handguard' && v.isRemoved);
-
+      // Cleanly mask out removed structural parts using weapon profile when available
       octx.globalCompositeOperation = 'destination-out';
       for (const v of visualSlots) {
         const isStructuralReplace =
@@ -247,7 +776,7 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
             v.slot === 'magazine' ||
             v.slot === 'grip');
         if (!v.isRemoved && !isStructuralReplace) continue;
-        const rect = SLOT_MASK_RECTS[v.slot];
+        const rect = profile?.maskRects?.[v.slot] ?? SLOT_MASK_RECTS[v.slot];
         if (!rect) continue;
         const [rx, ry, rw, rh] = rect;
         octx.fillStyle = '#000';
@@ -260,25 +789,6 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
       }
       octx.globalCompositeOperation = 'source-over';
 
-      // If handguard was removed while barrel is still installed, draw a thin exposed gas-tube/barrel rod!
-      if (handguardRemoved && !barrelRemoved) {
-        octx.fillStyle = '#25292d';
-        octx.fillRect(
-          Math.round(drawX + drawW * 0.56),
-          Math.round(drawY + drawH * 0.41),
-          Math.round(drawW * 0.25),
-          Math.max(4, Math.round(drawH * 0.08))
-        );
-        octx.fillStyle = '#4a525a';
-        octx.fillRect(
-          Math.round(drawX + drawW * 0.56),
-          Math.round(drawY + drawH * 0.41),
-          Math.round(drawW * 0.25),
-          2
-        );
-      }
-
-      // Draw masked weapon onto main canvas with crisp shadow
       ctx.save();
       ctx.shadowColor = 'rgba(0,0,0,0.65)';
       ctx.shadowBlur = 8;
@@ -286,40 +796,17 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
       ctx.drawImage(off, 0, 0);
       ctx.restore();
 
-      // Step 3: Draw ghost dashed outlines for REMOVED factory parts so user clearly sees what was stripped
-      for (const v of visualSlots) {
-        if (!v.isRemoved) continue;
-        const rect = SLOT_MASK_RECTS[v.slot];
-        if (!rect) continue;
-        const [rx, ry, rw, rh] = rect;
-        const bx = Math.round(drawX + drawW * rx);
-        const by = Math.round(drawY + drawH * ry);
-        const bw = Math.round(drawW * rw);
-        const bh = Math.round(drawH * rh);
-        ctx.save();
-        ctx.strokeStyle = v.slot === selectedSlot ? '#fbbf24' : 'rgba(239, 68, 68, 0.72)';
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([4, 3]);
-        ctx.strokeRect(bx, by, bw, bh);
-        ctx.fillStyle = 'rgba(239, 68, 68, 0.14)';
-        ctx.fillRect(bx, by, bw, bh);
-        ctx.fillStyle = '#fecaca';
-        ctx.font = 'bold 9px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`-${v.slot.toUpperCase()}`, bx + bw / 2, by + bh / 2 + 3);
-        ctx.restore();
-      }
-
-      // Step 4: Composite custom-attached cropped PNG mods using weapon-body-proportional normalized sizing!
-      // Track dynamic barrel tip X and handguard span X so muzzle devices & rail attachments
-      // automatically shift forward when longer barrels or extended handguards are installed.
+      const baseCrop = getOpaqueCropRect(baseImg);
       const isPistol = baseImg.width < 120;
-      const boreY = Math.round(drawY + drawH * (isPistol ? 0.28 : 0.35));
-      const receiverFrontX = Math.round(drawX + drawW * 0.52);
-      const receiverRearX = Math.round(drawX + drawW * 0.28);
-      let dynamicBarrelTipX = drawX + drawW;
-      let dynamicHgStartX = receiverFrontX;
-      let dynamicHgEndX = Math.round(drawX + drawW * 0.80);
+      const boreY = Math.round(drawY + drawH * (profile?.boreYRatio ?? (isPistol ? 0.28 : 0.35)));
+      const receiverFrontX = Math.round(drawX + drawW * (profile?.receiverFrontRatio ?? 0.52));
+      const receiverRearX = Math.round(drawX + drawW * (profile?.receiverRearRatio ?? 0.28));
+      const baseOpaqueRightX = drawX + drawW * ((baseCrop.sx + baseCrop.sw) / Math.max(1, baseImg.width));
+      let dynamicBarrelTipX = Math.round(
+        baseOpaqueRightX - drawW * (profile?.muzzleInsetRatio ?? 0.008)
+      );
+      let dynamicHgStartX = Math.round(drawX + drawW * (profile?.hgStartRatio ?? (profile?.receiverFrontRatio ?? 0.52)));
+      let dynamicHgEndX = Math.round(drawX + drawW * (profile?.hgEndRatio ?? 0.80));
 
       const drawOrder: WorkbenchSlotId[] = [
         'barrel',
@@ -342,9 +829,26 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
         const modImg = loadedMods.get(slotId);
         if (!modImg) continue;
 
-        const { mw, mh } = computeNormalizedModSize(slotId, v.mod, modImg, drawW, drawH, isPistol);
+        const crop = getOpaqueCropRect(modImg);
+        const override = WORKBENCH_MODULAR_TUNING.fallbackModOverrides[v.mod.id];
+        const isFallbackMag = slotId === 'magazine' && !v.mod.ingameSprite;
+        const cropRatio = isFallbackMag
+          ? (override?.cropTop ?? WORKBENCH_MODULAR_TUNING.fallbackMagTopCropRatio)
+          : (override?.cropTop ?? 0);
+        const effSrcY = crop.sy + Math.round(crop.sh * cropRatio);
+        const effSrcH = Math.max(1, crop.sh - Math.round(crop.sh * cropRatio));
 
-        // Anchor each part by its true mechanical attachment edge (not arbitrary center)
+        const { mw, mh } = computeNormalizedModSize(
+          slotId,
+          v.mod,
+          crop.sw,
+          crop.sh,
+          drawW,
+          drawH,
+          isPistol
+        );
+        const drawMh = isFallbackMag ? Math.max(8, Math.round(mh * (effSrcH / Math.max(1, crop.sh)))) : mh;
+
         let mx = Math.round(drawX + drawW * v.anchorX - mw / 2);
         let my = Math.round(boreY - mh / 2);
 
@@ -361,20 +865,22 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
           mx = receiverRearX - mw + 4;
           my = Math.round(drawY + drawH * 0.48 - mh / 2);
         } else if (slotId === 'grip') {
-          mx = Math.round(drawX + drawW * 0.34 - mw / 2);
-          my = Math.round(drawY + drawH * 0.55);
+          mx = Math.round(drawX + drawW * (profile?.gripX ?? 0.34) - mw / 2);
+          my = Math.round(drawY + drawH * (profile?.gripY ?? 0.55));
         } else if (slotId === 'magazine') {
-          mx = Math.round(drawX + drawW * 0.51 - mw / 2);
-          my = Math.round(drawY + drawH * 0.53);
+          mx = Math.round(drawX + drawW * (profile?.magazineX ?? 0.51) - mw / 2);
+          my = Math.round(drawY + drawH * (profile?.magazineY ?? 0.53));
         } else if (slotId === 'scope') {
-          mx = Math.round(drawX + drawW * (isPistol ? 0.42 : 0.44) - mw / 2);
-          my = Math.round(drawY + drawH * (isPistol ? 0.14 : 0.22) - mh * 0.86);
+          const baseScopeX = drawX + drawW * (profile?.scopeX ?? (isPistol ? 0.42 : 0.44)) - mw / 2;
+          const isRearIron = v.mod.id === 'mod_ar15_iron_sight' || v.mod.id === 'mod_ak74_sight_1';
+          mx = Math.round(baseScopeX - (isRearIron ? drawW * 0.09 : 0));
+          my = Math.round(drawY + drawH * (profile?.scopeY ?? (isPistol ? 0.14 : 0.22)) - mh * 0.86);
         } else if (slotId === 'brake') {
           mx = dynamicBarrelTipX - 3;
           my = Math.round(boreY - mh / 2);
         } else if (slotId === 'att_1') {
           mx = Math.round(dynamicHgStartX + (dynamicHgEndX - dynamicHgStartX) * 0.44 - mw / 2);
-          my = Math.round(boreY + drawH * 0.13);
+          my = Math.round(boreY + drawH * (profile?.att1YOffsetRatio ?? 0.13));
         } else if (slotId === 'att_2') {
           mx = isPistol
             ? Math.round(drawX + drawW * 0.78 - mw / 2)
@@ -389,43 +895,50 @@ const ModularWeaponCanvas: React.FC<ModularWeaponCanvasProps> = ({
         }
 
         mx = Math.max(2, Math.min(CW - mw - 2, mx));
-        my = Math.max(2, Math.min(CH - mh - 2, my));
+        my = Math.max(2, Math.min(CH - drawMh - 2, my));
 
         ctx.save();
+        ctx.imageSmoothingEnabled = false;
         ctx.shadowColor = 'rgba(0,0,0,0.6)';
         ctx.shadowBlur = 4;
-        ctx.drawImage(modImg, mx, my, mw, mh);
-        ctx.restore();
-
-        // Subtle highlight ring if this slot is currently selected
-        if (slotId === selectedSlot) {
-          ctx.save();
-          ctx.strokeStyle = '#a3e635';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(mx - 2, my - 2, mw + 4, mh + 4);
-          ctx.restore();
+        if (override?.canvasFilter) {
+          ctx.filter = override.canvasFilter;
         }
+        const flipX =
+          isFallbackMag &&
+          (override?.flipX !== undefined
+            ? override.flipX
+            : WORKBENCH_MODULAR_TUNING.fallbackMagFlipXIds.includes(v.mod.id));
+        if (flipX) {
+          ctx.translate(mx + mw, my);
+          ctx.scale(-1, 1);
+          ctx.drawImage(modImg, crop.sx, effSrcY, crop.sw, effSrcH, 0, 0, mw, drawMh);
+        } else {
+          ctx.drawImage(modImg, crop.sx, effSrcY, crop.sw, effSrcH, mx, my, mw, drawMh);
+        }
+        ctx.restore();
       }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [weaponSpriteUrl, weaponName, visualSlots, selectedSlot]);
+  }, [weaponId, weaponSpriteUrl, weaponIngameSpec, hasBarrelSlot, weaponName, visualSlots]);
 
   return (
     <canvas
       ref={canvasRef}
-      width={520}
-      height={172}
+      width={840}
+      height={280}
       style={{ imageRendering: 'pixelated' }}
-      className="w-full max-w-[520px] h-[172px] mx-auto"
+      className="w-full max-w-[840px] aspect-[3/1] h-auto mx-auto"
     />
   );
 };
 
 export const ArmoryWorkbench: React.FC = () => {
-  const weapons = useMemo(() => getVanillaWeaponSummaries(), []);
+  const viewport = useViewportMetrics();
+  const weapons = useMemo(() => getWorkbenchWeaponSummaries(), []);
   const [builds, setBuilds] = useState<Record<string, EquippedModsMap>>(() => loadSavedWorkbenchBuilds());
   const [selectedWeaponId, setSelectedWeaponId] = useState<string>(() => {
     const found = weapons.find((w) => w.id === WORKBENCH_TUNING.defaultWeaponId);
@@ -642,10 +1155,10 @@ export const ArmoryWorkbench: React.FC = () => {
   return (
     <div className="h-full flex flex-col bg-[#2b2b2b] text-[#e5e5e5] select-none overflow-hidden">
       {/* Top Weapon Selector & PLM Data Bar */}
-      <div className="px-5 py-3 bg-[#1f221e] border-b border-black flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="px-3 md:px-5 py-2.5 md:py-3 bg-[#1f221e] border-b border-black flex flex-wrap items-center justify-between gap-2.5 md:gap-3">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full lg:w-auto">
           <span className="text-xs font-bold text-[#b8d48c] uppercase tracking-wider mr-1">
-            무기고 · 워크벤치 (본편 66정 / 11슬롯)
+            무기고 · 워크벤치 ({weapons.length}정 / 11슬롯)
           </span>
           {TYPE_FILTERS.map((f) => (
             <button
@@ -657,7 +1170,7 @@ export const ArmoryWorkbench: React.FC = () => {
                   : 'bg-[#2a2e28] border-[#40463d] text-[#b4baa8] hover:bg-[#343a31]'
               }`}
             >
-              {f.label}
+              {f.id === 'all' ? `${f.label} (${weapons.length})` : f.label}
             </button>
           ))}
           <input
@@ -665,13 +1178,13 @@ export const ArmoryWorkbench: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="총기 검색 (예: ak, m4, glock, vss...)"
-            className="px-2.5 py-1 text-xs bg-[#141613] border border-[#444c40] rounded text-white w-48 focus:outline-none focus:border-[#88b366]"
+            className="px-2.5 py-1 text-xs bg-[#141613] border border-[#444c40] rounded text-white w-full sm:w-48 focus:outline-none focus:border-[#88b366]"
           />
           <select
             aria-label="본편 무기 선택"
             value={selectedWeaponId}
             onChange={(e) => handleSelectWeapon(e.target.value)}
-            className="px-2.5 py-1 text-xs bg-[#141613] border border-[#6e8f52] rounded text-[#e8f0df] font-bold min-w-[210px]"
+            className="px-2.5 py-1 text-xs bg-[#141613] border border-[#6e8f52] rounded text-[#e8f0df] font-bold w-full sm:w-auto sm:min-w-[210px]"
           >
             {filteredWeapons.map((w) => (
               <option key={w.id} value={w.id}>
@@ -681,7 +1194,7 @@ export const ArmoryWorkbench: React.FC = () => {
           </select>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleResetToFactory}
             className="px-2.5 py-1 text-xs rounded bg-[#363a33] hover:bg-[#454b41] border border-[#545c4f] text-[#e4e4dc] cursor-pointer"
@@ -700,7 +1213,7 @@ export const ArmoryWorkbench: React.FC = () => {
       </div>
 
       {/* Main Workbench 3-Column Body */}
-      <div className="flex-1 min-h-0 grid grid-cols-12 gap-5 p-5 overflow-auto">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-5 p-3 lg:p-5 overflow-auto">
         {/* LEFT COLUMN: 11 Modding Slots List */}
         <div className="col-span-12 lg:col-span-3 flex flex-col justify-between bg-[#252525] border-2 border-black p-3">
           <div className="space-y-1">
@@ -777,7 +1290,7 @@ export const ArmoryWorkbench: React.FC = () => {
         {/* CENTER COLUMN: Modular Canvas Preview (Top) + Drag&Drop Grids (Bottom) */}
         <div className="col-span-12 lg:col-span-5 flex flex-col gap-4">
           {/* Center-Top: Modular Weapon Assembly Canvas Preview */}
-          <div className="bg-[#565656] border-2 border-black p-3.5 flex flex-col justify-between min-h-[240px] relative">
+          <div className="bg-[#565656] border-2 border-black p-3.5 flex flex-col justify-between min-h-[280px] xl:min-h-[340px] relative">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -816,10 +1329,14 @@ export const ArmoryWorkbench: React.FC = () => {
             {/* Real-time Modular Disassembly & Attachment Composite Canvas */}
             <div className="flex-1 flex items-center justify-center py-1">
               <ModularWeaponCanvas
+                weaponId={currentWeapon?.id ?? ''}
                 weaponSpriteUrl={currentWeapon?.spriteUrl ?? null}
+                weaponIngameSpec={currentWeapon?.ingameSprite ?? null}
+                hasBarrelSlot={Boolean(
+                  slotStatuses.find((s) => s.id === 'barrel' && s.unlockedBy === 'weapon')
+                )}
                 weaponName={currentWeapon?.name ?? ''}
                 visualSlots={modularVisualSlots}
-                selectedSlot={selectedSlot}
               />
             </div>
 
@@ -845,7 +1362,7 @@ export const ArmoryWorkbench: React.FC = () => {
           </div>
 
           {/* Center-Bottom: Drag Source Grid (Left) + Equipped Drop Zone & REMOVE (Right) */}
-          <div className="flex-1 grid grid-cols-12 gap-4 min-h-[260px]">
+          <div className="flex-1 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 min-h-[260px]">
             {/* Compatible Parts Grid with Real Cropped Mod PNG Sprites */}
             <div
               onDragOver={(e) => {
@@ -854,7 +1371,7 @@ export const ArmoryWorkbench: React.FC = () => {
               }}
               onDragLeave={() => setIsOverGridZone(false)}
               onDrop={onDropToGridZone}
-              className={`col-span-7 bg-[#4d4d4d] border-2 p-2.5 flex flex-col transition-colors ${
+              className={`col-span-1 md:col-span-7 bg-[#4d4d4d] border-2 p-2.5 flex flex-col transition-colors ${
                 isOverGridZone ? 'border-amber-400 bg-[#575447]' : 'border-black'
               }`}
             >
@@ -862,7 +1379,9 @@ export const ArmoryWorkbench: React.FC = () => {
                 <span className="font-mono text-xs font-bold text-white">
                   {activeSlotMeta.label} 호환 파츠 ({compatibleMods.length})
                 </span>
-                <span className="text-[10px] text-[#d5dbd0]">드래그 / 더블클릭</span>
+                <span className="text-[10px] text-[#d5dbd0]">
+                  {viewport.isTouch ? '탭하여 장착' : '드래그 / 더블클릭'}
+                </span>
               </div>
 
               {equipBlockReason ? (
@@ -891,14 +1410,15 @@ export const ArmoryWorkbench: React.FC = () => {
                   이 슬롯에 호환되는 본편 등록 파츠가 없습니다.
                 </div>
               ) : (
-                <div className="grid grid-cols-3 gap-1.5 overflow-y-auto pr-1 max-h-[260px]">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 overflow-y-auto pr-1 max-h-[340px] xl:max-h-[420px]">
                   {compatibleMods.map((mod) => {
                     const isEquipped = activeSlotStatus.equippedModId === mod.id;
                     const badge = MOD_TYPE_BADGE[mod.type] ?? { short: 'MOD', color: '#555' };
+                    const cardImgUrl = mod.invSpriteUrl ?? mod.spriteUrl;
                     return (
                       <div
                         key={mod.id}
-                        draggable
+                        draggable={!viewport.isTouch}
                         onDragStart={(e) => {
                           e.dataTransfer.setData('text/plain', mod.id);
                           e.dataTransfer.setData('application/x-zk-from', 'grid');
@@ -911,6 +1431,9 @@ export const ArmoryWorkbench: React.FC = () => {
                         }}
                         onMouseEnter={() => setHoveredModId(mod.id)}
                         onMouseLeave={() => setHoveredModId(null)}
+                        onClick={() => {
+                          if (viewport.isTouch) handleEquip(mod.id);
+                        }}
                         onDoubleClick={() => handleEquip(mod.id)}
                         title={`${mod.name}\n타입: ${mod.type}\nDMG ${mod.damage >= 0 ? '+' : ''}${mod.damage} / ACC ${mod.acc >= 0 ? '+' : ''}${mod.acc} / REC ${mod.recoil >= 0 ? '+' : ''}${mod.recoil} / ERGO ${mod.ergo >= 0 ? '+' : ''}${mod.ergo}${mod.magazineSize ? ` / MAG ${mod.magazineSize}` : ''}`}
                         className={`p-1.5 border text-left cursor-grab active:cursor-grabbing transition-all flex flex-col ${
@@ -920,14 +1443,14 @@ export const ArmoryWorkbench: React.FC = () => {
                         }`}
                       >
                         {/* Real Cropped Attachment PNG Sprite Preview */}
-                        <div className="h-11 mb-1 bg-[#2c2f2c] border border-black/40 rounded flex items-center justify-center overflow-hidden relative">
-                          {mod.spriteUrl ? (
+                        <div className="h-16 xl:h-20 p-1.5 mb-1 bg-[#2c2f2c] border border-black/40 rounded flex items-center justify-center overflow-hidden relative">
+                          {cardImgUrl ? (
                             <img
-                              src={mod.spriteUrl}
+                              src={cardImgUrl}
                               alt={mod.name}
                               loading="lazy"
                               style={{ imageRendering: 'pixelated' }}
-                              className="max-h-9 max-w-[92%] object-contain"
+                              className="w-full h-full object-contain"
                             />
                           ) : (
                             <span
@@ -977,7 +1500,7 @@ export const ArmoryWorkbench: React.FC = () => {
             </div>
 
             {/* Active Slot Drop Target + Realistic Disassembly Lock REMOVE Button */}
-            <div className="col-span-5 flex flex-col items-center gap-2">
+            <div className="col-span-1 md:col-span-5 flex flex-col items-center gap-2">
               <div
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -985,7 +1508,7 @@ export const ArmoryWorkbench: React.FC = () => {
                 }}
                 onDragLeave={() => setIsOverEquipZone(false)}
                 onDrop={onDropToEquipZone}
-                className={`w-full h-36 border-2 flex flex-col items-center justify-center p-2.5 text-center transition-all ${
+                className={`w-full h-44 xl:h-52 border-2 flex flex-col items-center justify-center p-2.5 text-center transition-all ${
                   isOverEquipZone
                     ? 'bg-[#3e5735] border-[#9be87a] scale-[1.02]'
                     : 'bg-[#4d4d4d] border-black'
@@ -1011,12 +1534,12 @@ export const ArmoryWorkbench: React.FC = () => {
                         : 'border-[#82b56e] cursor-grab active:cursor-grabbing'
                     }`}
                   >
-                    {equippedInSlotMod.spriteUrl && (
+                    {(equippedInSlotMod.invSpriteUrl ?? equippedInSlotMod.spriteUrl) && (
                       <img
-                        src={equippedInSlotMod.spriteUrl}
+                        src={equippedInSlotMod.invSpriteUrl ?? equippedInSlotMod.spriteUrl ?? undefined}
                         alt={equippedInSlotMod.name}
                         style={{ imageRendering: 'pixelated' }}
-                        className="max-h-12 max-w-[90%] object-contain mb-1"
+                        className="w-full h-24 xl:h-28 object-contain mb-1.5"
                       />
                     )}
                     <div className="text-[11px] font-bold text-white leading-snug line-clamp-2">
@@ -1157,14 +1680,14 @@ export const ArmoryWorkbench: React.FC = () => {
             <div>{feedbackMsg}</div>
           </div>
 
-          {/* PLM Compiled 46-Dataset Summary Card */}
+          {/* PLM Compiled Dataset + Whitelisted Workshop Mods Summary Card */}
           <div className="bg-[#232522] border border-[#3a4037] p-3.5 text-[11px] text-[#b8c0b2] space-y-1.5">
             <div className="font-mono text-xs font-bold text-[#c7dc9f] mb-1">
-              📦 PLM v0.3.5 통합 데이터 현황 (본편 100% · 모드 파츠 보류)
+              📦 PLM 통합 데이터 현황 (바닐라 + 4개 창작마당 모드)
             </div>
             <div className="grid grid-cols-2 gap-x-3 gap-y-1 font-mono">
-              <div>본편 무기: <span className="text-white">{ZEROWEB_COMPILE_REPORT.categoryCounts.weapons}</span></div>
-              <div>본편 부착물: <span className="text-white">{ZEROWEB_COMPILE_REPORT.categoryCounts.weaponMods}</span></div>
+              <div>플레이 무기: <span className="text-white">{weapons.length} (바닐라 66 + G11 2)</span></div>
+              <div>부착물: <span className="text-white">{ZEROWEB_COMPILE_REPORT.categoryCounts.weaponMods + 14} (251 + G11 14)</span></div>
               <div>탄약: <span className="text-white">{ZEROWEB_COMPILE_REPORT.categoryCounts.ammo}</span></div>
               <div>방어구: <span className="text-white">{ZEROWEB_COMPILE_REPORT.categoryCounts.armor}</span></div>
               <div>가방: <span className="text-white">{ZEROWEB_COMPILE_REPORT.categoryCounts.backpacks}</span></div>
@@ -1173,7 +1696,7 @@ export const ArmoryWorkbench: React.FC = () => {
               <div>NPC/상인: <span className="text-white">{ZEROWEB_COMPILE_REPORT.categoryCounts.npcs}/{ZEROWEB_COMPILE_REPORT.categoryCounts.traders}</span></div>
             </div>
             <div className="pt-1 text-[10px] text-[#8c9486]">
-              * 커스텀 모드 파츠(58+α)는 _Archive_Hold/mod_parts_dummy_hold.json에 보류 보관됨.
+              * 화이트리스트: 3498157079(오버홀) → 3586179887(ROF) → 3787997812(VSS) → 3771153058(HK G11)
             </div>
           </div>
         </div>

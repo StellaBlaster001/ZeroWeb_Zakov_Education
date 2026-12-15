@@ -5,6 +5,7 @@
 
 import { useState, Component, type ErrorInfo, type ReactNode } from 'react';
 import { useGameStore } from './CoreEngine/GameStore';
+import { useViewportMetrics } from './CoreEngine/ViewportAdapter';
 import { WorldRenderer25D } from './CoreEngine/WorldRenderer25D';
 import { BunkerAndUI } from './CoreEngine/BunkerAndUI';
 import type { LootContainer } from './CoreEngine/MapGenerator';
@@ -52,12 +53,21 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
 }
 
 export default function App() {
+  useViewportMetrics();
   const inRaid = useGameStore((s) => s.inRaid);
   const [activeLoot, setActiveLoot] = useState<LootContainer | null>(null);
 
   return (
     <ErrorBoundary>
-      <div className="relative w-full h-full bg-[#0d0f0c] overflow-hidden select-none">
+      <div
+        className="relative w-full h-[100dvh] bg-[#0d0f0c] overflow-hidden select-none"
+        style={{
+          paddingTop: 'var(--zk-sat, 0px)',
+          paddingBottom: 'var(--zk-sab, 0px)',
+          paddingLeft: 'var(--zk-sal, 0px)',
+          paddingRight: 'var(--zk-sar, 0px)',
+        }}
+      >
         {inRaid ? (
           <>
             <WorldRenderer25D onOpenLoot={(container) => setActiveLoot(container)} />

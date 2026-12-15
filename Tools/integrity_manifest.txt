@@ -103,3 +103,13 @@ tests/workbench.test.ts
 # --- Step 14: GitHub Pages Release & Final Documentation (v1.0.0) ---
 README.md
 .github/workflows/deploy.yml
+
+# --- Step 15: Whitelisted 4-Mod Workshop Integration & Native Modular Workbench ---
+Tools/sync_workshop_mods.mjs
+src/Data/generated/workshop_overlay.json
+src/Data/generated/workshop_catalog.ts
+tests/workshop_mods.test.ts
+
+# --- Step 16: Adaptive PC & Mobile Aspect-Ratio Viewport ---
+src/CoreEngine/ViewportAdapter.ts
+tests/viewport.test.ts

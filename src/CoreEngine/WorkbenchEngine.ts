@@ -5,16 +5,24 @@
 // pistol optic blocking, Eastern/Western bloc scope rules, and exact weapon.json stats.
 
 import {
+  PLAYABLE_WEAPON_IDS,
+  VANILLA_MOD_IDS,
   VANILLA_WEAPON_IDS,
   ZEROWEB_AMMO,
   ZEROWEB_WEAPONS,
   ZEROWEB_RAW_BUNDLE,
 } from '../Data/generated/vanilla_catalog';
 import {
+  getModIngameSpriteSpec,
+  getModInvSpriteUrl,
   getVanillaModSpriteUrl,
   getVanillaWeaponSpriteEntry,
+  getWeaponIngameSpriteSpec,
+  getWeaponInvSpriteUrl,
   resolvePublicSpriteUrl,
+  type ResolvedSpriteSpec,
 } from '../Data/generated/sprite_catalog';
+import { WORKSHOP_ITEM_NAMES } from '../Data/generated/workshop_catalog';
 
 // === Tuning Parameters (인간 개발자 직접 조절 영역) ===
 export const WORKBENCH_TUNING = {
@@ -26,10 +34,159 @@ export const WORKBENCH_TUNING = {
   maxRecoilBar: 150,
   /** ERGONOMICS 10칸 세그먼트 바의 최대 기준치 (기본: 100) */
   maxErgoBar: 100,
-  /** 워크벤치 커스텀 빌드 localStorage 키 (v2: NCR-004 교정 이후 클린 베이스라인) */
-  storageKey: 'zeroweb_zakov_workbench_builds_v2',
+  /** 워크벤치 커스텀 빌드 localStorage 키 (v4: VSS 그립 슬롯 제거 + 파츠 정밀 배율/오프셋 튜닝) */
+  storageKey: 'zeroweb_zakov_workbench_builds_v4',
   /** 워크벤치 초기 선택 기본 무기 ID */
   defaultWeaponId: 'm4a1',
+} as const;
+
+export interface FallbackModOverride {
+  cropTop?: number;
+  targetW?: number;
+  targetH?: number;
+  xorig?: number;
+  yorig?: number;
+  offsetX?: number;
+  offsetY?: number;
+  flipX?: boolean;
+  canvasFilter?: string;
+}
+
+export const WORKBENCH_MODULAR_TUNING = {
+  /**
+   * 오버홀 `_game` PNG가 없는 바닐라 폴백 파츠(119종, `mods_named/*.png`)를
+   * GameMaker 1x 리시버 좌표계(48x32 / 64x32)로 축소 환산하는 파츠 타입별 나눗수.
+   * 수치를 키우면 해당 폴백 파츠가 더 작게 그려지고, 낮추면 더 크게 그려짐.
+   */
+  fallbackScaleDivisorByType: {
+    magazine: 11.2,
+    stock: 8.7,
+    barrel: 14.5,
+    handguard: 10.5,
+    grip: 12.2,
+    brake: 15.0,
+    silencer: 11.2,
+    foregrip: 12.0,
+    scope: 13.0,
+    laser: 13.5,
+    torch: 13.0,
+    not_a_mod: 12.0,
+  } as Record<string, number>,
+  /** 총열 굵기(2px)와 조화를 맞추기 위한 폴백 총구/소음기 1x 최대 높이 제한 */
+  fallbackMaxHeightByType: {
+    brake: 2.9,
+    silencer: 3.5,
+  } as Record<string, number>,
+  /** 폴백 파츠 1x 축소 후 최소 픽셀 크기(px) — 소형 파츠가 1px 미만으로 사라지는 현상 방지 */
+  fallbackMinPx: 2.2,
+  /** 폴백 파츠 1x 축소 후 최대 가로/세로 클램프(px) */
+  fallbackMaxWidthPx: 28,
+  fallbackMaxHeightPx: 14,
+  /**
+   * `_game` PNG가 없는 폴백 탄창(AR-15, AK-74 등)은 인벤토리 아이콘 상단(삽탄구 내부 진입부)만
+   * 적정 비율(24%) 잘라내고 리시버 뒤로 결합해야 실제 탄창 길이 및 돌출감이 자연스러움 (기본: 0.24)
+   */
+  fallbackMagTopCropRatio: 0.24,
+  /**
+   * 인벤토리 아이콘 자체가 왼쪽(개머리판 방향)으로 휘어진 탄창 ID 목록.
+   * 총기 장착 시 좌우 반전(flipX)하여 총구 방향(오른쪽)으로 휘도록 교정.
+   */
+  fallbackMagFlipXIds: [
+    'mod_ar15_magazine_30',
+    'mod_ar15_magazine_30_2',
+    'mod_ar15_magazine_pmag',
+    'mod_ar15_magazine_pmag_green',
+    'mod_sv98_magazine5',
+    'mod_sv98_magazine10',
+  ] as readonly string[],
+  /**
+   * 개별 폴백 파츠의 1x 비율·피벗·오프셋·색감 정밀 오버라이드
+   * (드럼탄창/가늠쇠/그로자 일체형 총열/VSS 핸드가드/전술 녹색 레이저 등 고증 보정)
+   */
+  fallbackModOverrides: {
+    mod_ar15_magazine_60: {
+      cropTop: 0.30,
+      targetW: 7.4,
+      targetH: 8.8,
+      xorig: 1.4,
+      yorig: 0.2,
+      flipX: false,
+    },
+    mod_rpk_magazine: {
+      cropTop: 0.06,
+      targetW: 9.2,
+      targetH: 9.2,
+      xorig: 2.0,
+      yorig: 0.2,
+      flipX: false,
+    },
+    mod_ak74_magazine_60: {
+      cropTop: 0.20,
+      targetW: 7.4,
+      targetH: 8.6,
+      xorig: 0.6,
+      yorig: 0.2,
+    },
+    mod_ar15_iron_sight: {
+      targetW: 2.8,
+      targetH: 3.1,
+      xorig: 1.4,
+      yorig: 3.0,
+      offsetX: -3.2,
+      offsetY: 1.05,
+    },
+    mod_ak74_sight_1: {
+      targetW: 3.2,
+      targetH: 2.5,
+      xorig: 1.6,
+      yorig: 2.4,
+      offsetX: -3.5,
+      offsetY: 1.05,
+    },
+    mod_val_handguard_1: {
+      targetW: 10.5,
+      targetH: 4.0,
+      xorig: 0,
+      yorig: 0.35,
+    },
+    mod_groza_barrel_1: {
+      targetW: 6.5,
+      targetH: 2.4,
+      xorig: 0,
+      yorig: 1.2,
+    },
+    mod_groza_barrel_2: {
+      targetW: 6.2,
+      targetH: 6.8,
+      xorig: 0,
+      yorig: 1.1,
+    },
+    mod_groza_barrel_3: {
+      targetW: 11.2,
+      targetH: 6.5,
+      xorig: 0,
+      yorig: 1.1,
+    },
+    mod_groza_handguard_1: {
+      targetW: 6.8,
+      targetH: 3.2,
+      xorig: 0,
+      yorig: 0.2,
+    },
+    mod_groza_handguard_2: {
+      targetW: 6.8,
+      targetH: 5.4,
+      xorig: 0,
+      yorig: 0.4,
+    },
+    mod_laser_verde: {
+      targetW: 5.8,
+      targetH: 2.9,
+      xorig: 2.9,
+      yorig: 1.45,
+      canvasFilter: 'saturate(1.75) brightness(1.15) contrast(1.08)',
+    },
+  } as Record<string, FallbackModOverride>,
 } as const;
 
 export type WorkbenchSlotId =
@@ -136,6 +293,17 @@ export const REAL_WEAPON_NAMES: Record<string, string> = {
   vector: 'KRISS Vector (.45 ACP)',
   vector_9x19: 'KRISS Vector (9x19mm)',
   vintar_bc: 'VSS Vintorez',
+  HK_G11: 'HK G11 K2',
+  HK_G11_special: 'HK G11 K2 12.7mm Special',
+};
+
+// Existing automated tests & core weapon names pinned to preserve backward compatibility
+const PINNED_WEAPON_NAMES: Record<string, string> = {
+  aa12: 'AA-12',
+  glock_17_1: 'Glock 17',
+  ak_74: 'AK-74',
+  m4a1: 'M4A1',
+  vintar_bc: 'VSS Vintorez',
 };
 
 // Eastern-bloc & Hybrid (East+West) weapon classification for realistic optic/rail compatibility
@@ -159,7 +327,13 @@ export function getWeaponBloc(weaponId: string): WeaponBloc {
 }
 
 export function getRealWeaponName(weaponId: string): string {
-  return REAL_WEAPON_NAMES[weaponId] ?? ZEROWEB_WEAPONS[weaponId]?.basic?.name ?? weaponId;
+  return (
+    PINNED_WEAPON_NAMES[weaponId] ??
+    WORKSHOP_ITEM_NAMES[weaponId] ??
+    REAL_WEAPON_NAMES[weaponId] ??
+    ZEROWEB_WEAPONS[weaponId]?.basic?.name ??
+    weaponId
+  );
 }
 
 // Convert ZERO Sievert license-avoiding attachment names back to real-world firearm/optic terminology
@@ -232,6 +406,8 @@ export interface RawWeaponModRecord {
   weight: number;
   spriteInv: string;
   spriteUrl: string | null;
+  invSpriteUrl: string | null;
+  ingameSprite: ResolvedSpriteSpec | null;
   type: string;
   positions: WorkbenchSlotId[];
   weaponAll: boolean;
@@ -257,8 +433,13 @@ export interface RemovalLockInfo {
 export interface ModularSlotVisual {
   slot: WorkbenchSlotId;
   existsOnWeapon: boolean;
+  isEquipped: boolean;
   isRemoved: boolean;
   isCustomAttached: boolean;
+  unlockedBy: 'weapon' | 'handguard' | null;
+  slotX: number | null;
+  slotY: number | null;
+  railOffset: { x: number; y: number } | null;
   mod: RawWeaponModRecord | null;
   /** Normalized 0..1 anchor X on weapon silhouette (left=0 stock, right=1 muzzle) */
   anchorX: number;
@@ -305,15 +486,18 @@ export interface VanillaWeaponSummary {
   fireMode: string;
   value: number;
   spriteUrl: string | null;
+  ingameSprite: ResolvedSpriteSpec | null;
   gridW: number;
   gridH: number;
   moddable: boolean;
 }
 
 const VALID_SLOT_SET = new Set<string>(WORKBENCH_SLOTS.map((s) => s.id));
+const VANILLA_MOD_ID_SET = new Set<string>(VANILLA_MOD_IDS);
 
 // Parse w_mod dataset once into strongly typed records
 const ALL_MODS_LIST: RawWeaponModRecord[] = [];
+const VANILLA_MODS_LIST: RawWeaponModRecord[] = [];
 const MOD_BY_ID: Record<string, RawWeaponModRecord> = {};
 
 (function initModIndex() {
@@ -333,15 +517,19 @@ const MOD_BY_ID: Record<string, RawWeaponModRecord> = {};
       }
     }
     const rawGameName = String(basic.name || id);
+    const resolvedInvUrl = getModInvSpriteUrl(id);
+    const vanillaUrl = getVanillaModSpriteUrl(id);
 
     const rec: RawWeaponModRecord = {
       id,
-      name: normalizeRealModName(rawGameName),
+      name: WORKSHOP_ITEM_NAMES[id] ?? normalizeRealModName(rawGameName),
       rawGameName,
       value: Number(basic.value ?? 0),
       weight: Number(basic.weight ?? 0.1),
       spriteInv: String(basic.sprite_inv || ''),
-      spriteUrl: getVanillaModSpriteUrl(id),
+      spriteUrl: vanillaUrl ?? resolvedInvUrl,
+      invSpriteUrl: resolvedInvUrl ?? vanillaUrl,
+      ingameSprite: getModIngameSpriteSpec(id),
       type: String(wm.type || 'not_a_mod'),
       positions,
       weaponAll: Boolean(wm.weapon_all),
@@ -358,9 +546,13 @@ const MOD_BY_ID: Record<string, RawWeaponModRecord> = {};
       railOffsets,
     };
     ALL_MODS_LIST.push(rec);
+    if (VANILLA_MOD_ID_SET.has(id)) {
+      VANILLA_MODS_LIST.push(rec);
+    }
     MOD_BY_ID[id] = rec;
   }
   ALL_MODS_LIST.sort((a, b) => a.name.localeCompare(b.name));
+  VANILLA_MODS_LIST.sort((a, b) => a.name.localeCompare(b.name));
 })();
 
 export function getModRecord(modId: string | null | undefined): RawWeaponModRecord | null {
@@ -368,32 +560,48 @@ export function getModRecord(modId: string | null | undefined): RawWeaponModReco
   return MOD_BY_ID[modId] ?? null;
 }
 
+/** Returns the 251 vanilla weapon mods (preserved for existing test compatibility). */
 export function getAllModRecords(): readonly RawWeaponModRecord[] {
+  return VANILLA_MODS_LIST;
+}
+
+/** Returns all 265 weapon mods (251 vanilla + 14 HK G11 K2 mods). */
+export function getWorkbenchModRecords(): readonly RawWeaponModRecord[] {
   return ALL_MODS_LIST;
 }
 
+function buildWeaponSummary(id: string): VanillaWeaponSummary {
+  const entry = ZEROWEB_WEAPONS[id];
+  const sp = getVanillaWeaponSpriteEntry(id);
+  const ammoId = entry.weapon.ammo;
+  const ammoName = ZEROWEB_AMMO[ammoId]?.basic?.name ?? ammoId;
+  const invUrl = getWeaponInvSpriteUrl(id);
+  return {
+    id,
+    name: getRealWeaponName(id),
+    rawGameName: entry.basic.name,
+    bloc: getWeaponBloc(id),
+    type: String(entry.weapon.type || 'weapon'),
+    caliber: String(entry.weapon.caliber || ''),
+    ammoName,
+    fireMode: String(entry.weapon.fire_mode || 'semi_automatic'),
+    value: Number(entry.basic.value ?? 0),
+    spriteUrl: invUrl ?? (sp ? resolvePublicSpriteUrl(sp.path) : null),
+    ingameSprite: getWeaponIngameSpriteSpec(id),
+    gridW: sp?.gridW ?? 4,
+    gridH: sp?.gridH ?? 2,
+    moddable: entry.weapon.moddable !== false,
+  };
+}
+
+/** Returns the 66 vanilla weapons (preserved for existing test compatibility). */
 export function getVanillaWeaponSummaries(): VanillaWeaponSummary[] {
-  return VANILLA_WEAPON_IDS.map((id) => {
-    const entry = ZEROWEB_WEAPONS[id];
-    const sp = getVanillaWeaponSpriteEntry(id);
-    const ammoId = entry.weapon.ammo;
-    const ammoName = ZEROWEB_AMMO[ammoId]?.basic?.name ?? ammoId;
-    return {
-      id,
-      name: getRealWeaponName(id),
-      rawGameName: entry.basic.name,
-      bloc: getWeaponBloc(id),
-      type: String(entry.weapon.type || 'weapon'),
-      caliber: String(entry.weapon.caliber || ''),
-      ammoName,
-      fireMode: String(entry.weapon.fire_mode || 'semi_automatic'),
-      value: Number(entry.basic.value ?? 0),
-      spriteUrl: sp ? resolvePublicSpriteUrl(sp.path) : null,
-      gridW: sp?.gridW ?? 3,
-      gridH: sp?.gridH ?? 2,
-      moddable: entry.weapon.moddable !== false,
-    };
-  });
+  return VANILLA_WEAPON_IDS.map(buildWeaponSummary);
+}
+
+/** Returns all 68 playable workbench weapons (66 vanilla + HK_G11 + HK_G11_special). */
+export function getWorkbenchWeaponSummaries(): VanillaWeaponSummary[] {
+  return PLAYABLE_WEAPON_IDS.map(buildWeaponSummary);
 }
 
 /**
@@ -597,6 +805,7 @@ export function getModularVisualState(weaponId: string, equipped: EquippedModsMa
   const modsSpec = entry?.weapon?.mods ?? {};
   const defaults = getDefaultLoadout(weaponId);
   const statuses = getSlotStatuses(weaponId, equipped);
+  const hgMod = getModRecord(equipped.handguard);
 
   // Derive weapon coordinate bounds from weapon.json mods[slot].x/y when available
   const xs: number[] = [];
@@ -616,8 +825,9 @@ export function getModularVisualState(weaponId: string, equipped: EquippedModsMa
     const st = statuses.find((s) => s.id === slotMeta.id)!;
     const wSpec = modsSpec[slotMeta.id];
     const defaultId = defaults[slotMeta.id] ?? null;
-    const currentId = equipped[slotMeta.id] ?? null;
+    const currentId = st.active ? (equipped[slotMeta.id] ?? null) : null;
     const mod = getModRecord(currentId);
+    const railOffset = st.unlockedBy === 'handguard' ? (hgMod?.railOffsets[slotMeta.id] ?? null) : null;
 
     // If weapon natively has a factory part (or required part) in this slot and user removed it -> mask out!
     const isRemoved = Boolean(defaultId && !currentId);
@@ -638,8 +848,13 @@ export function getModularVisualState(weaponId: string, equipped: EquippedModsMa
     return {
       slot: slotMeta.id,
       existsOnWeapon: st.active,
+      isEquipped: Boolean(currentId && mod),
       isRemoved,
       isCustomAttached,
+      unlockedBy: st.unlockedBy,
+      slotX: typeof wSpec?.x === 'number' ? wSpec.x : null,
+      slotY: typeof wSpec?.y === 'number' ? wSpec.y : null,
+      railOffset,
       mod,
       anchorX,
       anchorY,
@@ -747,7 +962,8 @@ export function computeWorkbenchStats(weaponId: string, equipped: EquippedModsMa
   const rofFrames = Math.max(1, Number(entry.weapon.rate_of_fire ?? 10));
   const rpm = Math.round(3600 / rofFrames);
   const baseReloadSec = Math.max(0.5, Number(entry.weapon.reload_time ?? 25) / 10);
-  const reloadSec = Math.max(0.4, Number((baseReloadSec * (1 - reloadBonusPct / 100)).toFixed(2)));
+  // In ZERO Sievert w_mod.json, negative reload_speed (e.g., -25, -40) means faster reload!
+  const reloadSec = Math.max(0.4, Number((baseReloadSec * (1 + reloadBonusPct / 100)).toFixed(2)));
 
   return {
     damage,
@@ -775,7 +991,14 @@ export function loadSavedWorkbenchBuilds(): Record<string, EquippedModsMap> {
     const raw = window.localStorage.getItem(WORKBENCH_TUNING.storageKey);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? parsed : {};
+    if (!parsed || typeof parsed !== 'object') return {};
+    const sanitized: Record<string, EquippedModsMap> = {};
+    for (const [wid, mods] of Object.entries(parsed)) {
+      if (ZEROWEB_WEAPONS[wid] && mods && typeof mods === 'object') {
+        sanitized[wid] = pruneInactiveSlotMods(wid, mods as EquippedModsMap);
+      }
+    }
+    return sanitized;
   } catch {
     return {};
   }

@@ -11,6 +11,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useGameStore } from './GameStore';
+import { computeAdaptiveOrthoFrustum, VIEWPORT_TUNING } from './ViewportAdapter';
 import { generateWorldMap, type GeneratedMap, type LootContainer } from './MapGenerator';
 import { AiManager, type NpcEntity } from './AIController';
 import { FoVSystem } from './FoVSystem';
@@ -70,10 +71,16 @@ export const WorldRenderer25D: React.FC<WorldRendererProps> = ({ onOpenLoot }) =
       timeOfDay === 'night' ? '#090d0b' : timeOfDay === 'dusk' ? '#33231e' : '#889a7f'
     );
 
-    // Closer Zoom (d = 9.2) so characters and terrain have strong presence
-    const aspect = width / height;
-    const d = 9.2;
-    const camera = new THREE.OrthographicCamera(-d * aspect, d * aspect, d, -d, 1, 150);
+    // Adaptive aspect-ratio OrthographicCamera (supports mobile portrait, 16:9 PC, and 21:9 ultrawide)
+    const initFrustum = computeAdaptiveOrthoFrustum(width, height, VIEWPORT_TUNING.baseOrthoHalfHeight);
+    const camera = new THREE.OrthographicCamera(
+      initFrustum.left,
+      initFrustum.right,
+      initFrustum.top,
+      initFrustum.bottom,
+      1,
+      150
+    );
     camera.rotation.order = 'YXZ';
     camera.rotation.y = -Math.PI / 4; // -45 deg isometric yaw
     camera.rotation.x = Math.atan(-1 / Math.sqrt(2)); // ~35.26 deg isometric pitch
@@ -699,19 +706,25 @@ export const WorldRenderer25D: React.FC<WorldRendererProps> = ({ onOpenLoot }) =
 
     const onResize = () => {
       if (!container) return;
-      width = container.clientWidth;
-      height = container.clientHeight;
-      const asp = width / height;
-      camera.left = -d * asp;
-      camera.right = d * asp;
-      camera.top = d;
-      camera.bottom = -d;
+      width = container.clientWidth || window.innerWidth;
+      height = container.clientHeight || window.innerHeight;
+      if (width <= 0 || height <= 0) return;
+      const frustum = computeAdaptiveOrthoFrustum(width, height, VIEWPORT_TUNING.baseOrthoHalfHeight);
+      camera.left = frustum.left;
+      camera.right = frustum.right;
+      camera.top = frustum.top;
+      camera.bottom = frustum.bottom;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderTarget.setSize(width, height);
       postMat.uniforms.uResolution.value.set(width, height);
     };
     window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    const resizeObs =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => onResize()) : null;
+    resizeObs?.observe(container);
 
     return () => {
       cancelAnimationFrame(animId);
@@ -722,6 +735,8 @@ export const WorldRenderer25D: React.FC<WorldRendererProps> = ({ onOpenLoot }) =
       renderer.domElement.removeEventListener('mousemove', onMouseMove);
       renderer.domElement.removeEventListener('contextmenu', onContextMenu);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+      resizeObs?.disconnect();
 
       mapData.dispose();
       renderer.dispose();

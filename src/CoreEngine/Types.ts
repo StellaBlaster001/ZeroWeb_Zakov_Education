@@ -1,7 +1,7 @@
 // ZERO WEB : ZAKOV - Shared type definitions (SOAP-style data contracts)
 // Every runtime system depends on these contracts only, never on each other's internals.
 
-export type Caliber = '9x18' | '9x19' | '545x39' | '556x45' | '762x39' | '762x54' | '12ga';
+export type Caliber = '9x18' | '9x19' | '545x39' | '556x45' | '762x39' | '762x54' | '12ga' | '57x28' | '127x55';
 export type AmmoGrade = 'FMJ' | 'PS' | 'AP';
 export type ModSlot = 'barrel' | 'scope' | 'magazine' | 'stock' | 'muzzle' | 'tactical' | 'grip' | 'handguard';
 export const MOD_SLOTS: ModSlot[] = ['barrel', 'scope', 'magazine', 'stock', 'muzzle', 'tactical', 'grip', 'handguard'];

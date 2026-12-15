@@ -128,3 +128,66 @@
 - **증상**: 롱배럴 장착 시 총열이 핸드가드 아래로 어긋나거나 기본 핸드가드를 지우고, 굵기가 .50 BMG처럼 과장되어 보임.
 - **조치**: `ArmoryWorkbench.tsx`에 총열 중심선(`boreY = 0.35 * drawH`), 동적 끝단 연동(`dynamicBarrelTipX`, `dynamicHgEndX`), 그리고 전 66정 본체 크기 대비 슬롯 비례 정규화(`computeNormalizedModSize`)를 적용하고 실제 브라우저에서 9파츠 풀모딩 M4A1 스크린샷 검증 완료.
 - **향후 `v1.1` 확장 백로그 (인간 디렉터 계획)**: 원작 인게임에서 총기별 부착물 조합 완성형 스크린샷 또는 개별 리시버/부품 원본 레이어 PNG를 추가 수집할 경우, `public/sprites/mods_named/<mod_id>.png` 및 `weapon_verified_map.json` 구조에 파일 교체만으로 무중단 업그레이드 가능하도록 아키텍처 확보 완료.
+
+---
+
+### [ECO-004] 스팀 창작마당 화이트리스트 4대 모드 통합 & 원작 동일 1× 픽셀 모듈러 착탈 워크벤치 (`v1.1.0`, Closed)
+- **요청 배경**: 바닐라 66정 + HK G11 2종 범위 내에서 4개 창작마당 모드(`3498157079` 오버홀, `3586179887` ROF, `3787997812` VSS 리밸런스, `3771153058` HK G11 K2)를 우선순위에 따라 반영하고, 기존 완성 스샷 + 사각형 마스킹의 부자연스러운 착탈 버그를 실제 ZERO Sievert 워크벤치와 동일한 1× 리시버+파츠 레이어 합성 구조로 개편.
+- **시뮬레이션·설계 판단 (인간-AI 협업 결정)**:
+  1. `3498157079`에서 `15newweapon.script` / `Dummies.script` 제외 시 남은 55정 `_base_game` + 132종 `_game` 파츠가 기존 `ZeroWeb Data` ID와 100% 일치함을 사전 검증. 미포함 11정 및 119종 파츠는 `public/sprites/` 폴백 + 타입별 실측 축소비·피벗 정규화(`WORKBENCH_MODULAR_TUNING`) 적용.
+  2. `3787997812`의 VSS(`vintar_bc`)는 `init.script`의 핸드가드 `(28,13)` 해금에 더해, 지정 그립 3종 호환을 실제 워크벤치에서 장착할 수 있도록 옵션 (B) `grip` 슬롯 `(17,17)`을 추가 해금(단, 통합 썸홀 스톡 리시버 특성상 그립 장착 시 스톡 손잡이 부위와 겹침은 정상 동작으로 허용).
+  3. 기존 `ArmoryWorkbench.tsx`의 `SLOT_MASK_RECTS` `destination-out` 및 빨간 점선 `-SLOT` 박스가 스코프 미제거/리시버 파먹기 원인이었음을 규명하고, 네이티브 57정에 대해 순수 리시버+독립 파츠 레이어 합성(해제 시 레이어 즉시 소멸)으로 전면 교체.
+- **조치 내용**:
+  1. `Tools/sync_workshop_mods.mjs`: 바닐라(`ZeroWeb Data/`) → `3498157079` → `3586179887` → `3787997812` → `3771153058` 순차 컴파일 및 `public/sprites/overhaul/`, `public/sprites/mods_g11/`(33 PNG), `workshop_overlay.json`, `workshop_catalog.ts` 생성.
+  2. `sprite_catalog.ts`, `WorkbenchEngine.ts`, `ArmoryWorkbench.tsx`, `Types.ts`, `items.ts`, `AudioEngine.ts`: 68정·265파츠 통합, 원작 좌표·피벗·총열끝단·레일오프셋 정밀 조립/착탈 구현, `HK_G11` 2종 단발/연사 레이드 연동.
+- **검증**: `Tools/sync_txt.ps1`(13/13) → `Tools/verify_compile.ps1`(0 Errors) → `Tools/check_integrity.ps1`(85 paths & Vitest **28/28 PASS**) + 로컬 브라우저 QA(M4A1·VSS·HK G11 2종 이미지 누락 0건, 콘솔 에러 0건) 통과.
+
+---
+
+### [ECO-005] 모바일 · PC 웹 화면 비율 적응형 어댑터 & 반응형 UI 구축 (`v1.1.5`, Closed)
+- **요청 배경**: 기존 PC(16:9) 고정 레이아웃과 세로 기준 `d = 9.2` 직교 카메라를 모바일 세로/가로, 태블릿, PC, 울트라와이드 화면 비율에 자동 대응하도록 개선 요청.
+- **조치 내용**:
+  1. `src/CoreEngine/ViewportAdapter.ts` (L1, `.txt` 미러 동기화): `VIEWPORT_TUNING` 중앙화, `classifyViewport`, `computeAdaptiveOrthoFrustum`(모바일 세로 최소 가로 시야 보장 & 울트라와이드 과확장 캡), `applyViewportCssVars`, `useViewportMetrics` 훅 구현.
+  2. `index.html`, `src/index.css`, `src/App.tsx`: `viewport-fit=cover`, `100dvh`, Safe-Area 패딩, 터치 최적화 적용.
+  3. `WorldRenderer25D.tsx`, `BunkerAndUI.tsx`, `ArmoryWorkbench.tsx`: `ResizeObserver`·`orientationchange` 카메라 동기화, 반응형 벙커/상인/저널/사격장/HUD/워크벤치 레이아웃, `aspect-[520/172]` 비례 캔버스 및 터치 원탭 장착 지원.
+- **검증**: `tests/viewport.test.ts` 3건 포함 `sync_txt`(14/14) → `verify_compile`(0 Errors) → `check_integrity`(87 paths, **Vitest 31/31 PASS**) + PC(`1440×900`)·모바일(`390×844`) 브라우저 QA 통과(콘솔 에러 0, 이미지 누락 0, 가로 넘침 0).
+
+---
+
+### [NCR-007] AR-15 등 폴백 탄창 인벤토리 스프라이트 직접 부착 오류 수정 (Closed)
+- **발생 증상 (인간 디렉터 직접 지적)**: M4A1 등 AR-15 호환 총기에 `mod_ar15_magazine_*` 인벤토리 스프라이트를 그대로 부착해 급탄 립/삽탄부가 노출되고 탄창이 개머리판 쪽으로 거꾸로 휘어 보이는 부자연스러움 발생.
+- **원인 분석**: 인벤토리 탄창 아이콘(`73×133`)에는 매거진웰 내부로 삽입되는 상단 40% 구간이 포함되어 있고, `mod_ar15_magazine_30`/`30_2`/`pmag`/`pmag_green`은 인벤토리 아이콘 자체가 왼쪽으로 휘어져 있음(`curveDx ≈ -0.139`). 또한 하단 삽탄 총기에서 탄창 레이어가 `BASE_RECEIVER` 위에 그려지고 있었음.
+- **조치 및 검증**: `WorkbenchEngine.ts`(`fallbackMagTopCropRatio: 0.40`, `fallbackMagFlipXIds`) + `ArmoryWorkbench.tsx`(상단 40% 절단, `flipX`, 하단 삽탄 총기 `magazine → BASE_RECEIVER` Z-Order 적용) 수정 후 `sync_txt` → `verify_compile` → `check_integrity`(**32/32 PASS**) 및 M4A1·SCAR-L·AK-74 브라우저 육안 QA 통과.
+
+---
+
+### [ECO-006] QHD(2560×1440) 워크벤치 무기·파츠 시인성 확대 & 강조 박스 제거 (`v1.1.6`, Closed)
+- **요청 배경**: 2560×1440 고해상도 모니터에서 워크벤치 총기와 파츠 아이콘이 너무 작게 보이고, 캔버스 초록색 선택 박스가 가시성을 해친다는 디렉터 피드백 반영.
+- **조치 및 검증**: `ArmoryWorkbench.tsx`에서 캔버스 초록색 강조 사각형·십자 마커 제거, `840×280` 캔버스 + 1× 알파 여백 트리밍 정수 배율 확대, 파츠 카드(`h-16 xl:h-20`, `w-full h-full`)·장착 칸(`h-24 xl:h-28`) 업스케일 적용. `sync_txt` → `verify_compile`(0 Errors) → `check_integrity`(**32/32 PASS**) 및 `2560×1440` 브라우저 QA 통과.
+
+---
+
+### [ECO-007] Hi-Res 2-Pass 워크벤치 합성, 핸드가드 레일 원점 교정, VSS 그립 제거 및 전 총기 파츠 정합성 고증 (`v1.1.7`, Closed)
+- **요청 배경**: 14종 총기 CRASH(시각 깨짐/폴백 오정렬)·VSS 그립 슬롯 버그·폴백 파츠 뭉개짐(AK 그립/머즐, PWS CQB, KAC NT4 2종, Annihilator, BCM Mod 3, DD M-LOK, 녹색 레이저, VSS 핸드가드)·AR-15 탄창 과삽입 및 D-60 볼륨·아이언 사이트 중앙 오배치·DD RIS II 3종(BLACK/FDE/GREEN) 짧은 핸드가드 포어그립 오배치 일괄 개선.
+- **원인 분석**:
+  1. Path A 1× `scratch` 캔버스에 `mods_named/` 고해상도 PNG를 먼저 그린 뒤 재확대해 4×4px 이하로 픽셀·색상이 훼손됨.
+  2. `yorig !== 0` 핸드가드(DD RIS II 3종 `orig(0,2)` 등 18종)에서 레일 부착 좌표를 `hgPlaced.ax/ay` 대신 `hgPlaced.x/y`로 계산해 포어그립/상단 레이저가 위로 2px(확대 시 ~30px) 밀림.
+  3. `fallbackMagTopCropRatio: 0.40`과 2px 총열 중심선 미반영, 중앙 `scope` 기준 아이언 사이트 배치, `vintar_bc` 옵션(B) `grip` 슬롯, Path B 일반 AR-15 마스크 공용화.
+- **조치 및 검증**:
+  - `Tools/sync_workshop_mods.mjs`, `WorkbenchEngine.ts`(`v4` 키 + `fallbackModOverrides`), `ArmoryWorkbench.tsx`(2-Pass Hi-Res 합성, `hgPlaced.ax/ay`, `PATH_B_WEAPON_PROFILES`, `getOpaqueCropRect`), `tests/workshop_mods.test.ts` 수정.
+  - `sync_txt`(14/14) → `verify_compile`(0 Errors) → `check_integrity`(87 paths, **32/32 PASS**) 및 전체 보고 총기·파츠 조합 라이브 브라우저 QA(콘솔 에러 0, 이미지 깨짐/오배치 0) 통과.
+
+---
+
+### [ECO-008] G36A1 1×(`6×7`) AR-15 탄창 실루엣 추출·전 호환 총기 적용 및 FDE/Green 위치 보정 (`v1.1.8`, Closed)
+- **요청 배경**: `G36A1` 기본 탄창 크기·위치를 기준으로 `G36A1`의 FDE·Green·Black PMAG 위치 오차를 바로잡고, `M4A1`·`ADAR`·`SCAR-L` 등 AR-15 호환 총기 전체에 동일한 `G36A1` 탄창 레이어 형태 적용 요청.
+- **조치 및 검증**: `public/sprites/mods_ar15_game/`에 `6×7` PNG 4종(`s_mod_ar15_magazine_30_game.png`, `pmag`, `30_2` FDE, `pmag_green`) 생성 → `sprite_catalog.ts` `BUILT_IN_INGAME_MOD_SPRITES` 연결 → `ArmoryWorkbench.tsx` Path B `g36` 탄창 마스크(`[0.50, 0.56, 0.20, 0.44]`) 및 좌표(`0.585 / 0.568`) 보정. `tests/workshop_mods.test.ts` 회귀 테스트 추가 후 3단 검증(`sync_txt` 14/14 → `verify_compile` 0 Errors → `check_integrity` **33/33 PASS**) 및 `G36A1`·`M4A1`·`ADAR`·`SCAR-L` 4종 라이브 브라우저 육안 QA 통과.
+
+---
+
+### [ECO-009] 인게임 `Portofolio` 스샷 기반 M4A1 호환 22종 1× `_game` 실측 추출 & 레일 `flipY` 미러링 (`v1.2.0`, Closed)
+- **요청 배경**: 제공된 실제 ZERO Sievert 인게임 워크벤치 스샷(`Portofolio/*.jpg`)에서 기존 오버홀에 이미 존재하는 스톡·핸드가드·총열은 제외하고, 조립용 1× PNG가 없던 M4A1 호환 파츠만 추출해 원작과 동일한 외형/위치 구현 및 호환 총기 일괄 개선 요청.
+- **조치 및 검증**:
+  1. [extract_portofolio_sprites.ps1](file:///c:/Users/dufug/Desktop/ZeroWeb_Zakov/Tools/extract_portofolio_sprites.ps1): 2560×1440 스샷(`step = 32/3`) 리시버 템플릿 매칭(`meanRGBDiff 1.58~1.83`)으로 22종 순수 1× PNG(`public/sprites/mods_ingame_extracted/*.png`) 및 피벗 매니페스트(`Tools/extracted_m4a1_manifest.json`) 추출.
+  2. [sprite_catalog.ts](file:///c:/Users/dufug/Desktop/ZeroWeb_Zakov/src/Data/generated/sprite_catalog.ts), [ArmoryWorkbench.tsx](file:///c:/Users/dufug/Desktop/ZeroWeb_Zakov/src/CoreEngine/ArmoryWorkbench.tsx): `BUILT_IN_INGAME_MOD_SPRITES` 22종 연결 및 원작 측면/하단 레일(`att_2`, `att_3`) 레이저·플래시라이트 수직 미러링(`flipY`) 구현.
+  3. [workshop_mods.test.ts](file:///c:/Users/dufug/Desktop/ZeroWeb_Zakov/tests/workshop_mods.test.ts): 22종 실존 검증 추가 후 `sync_txt`(14/14) → `verify_compile`(0 Errors) → `check_integrity`(**33/33 PASS**) 및 5개 M4A1 스샷 재현 조합 + `G36A1`/`SCAR-L`/`AK-12` 브라우저 QA(콘솔 에러 0) 통과.

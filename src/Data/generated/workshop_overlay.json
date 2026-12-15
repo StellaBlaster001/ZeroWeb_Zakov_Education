@@ -1,0 +1,3492 @@
+{
+  "summary": {
+    "syncedAt": "2026-12-14T19:17:24.658Z",
+    "whitelistOrder": [
+      "3498157079",
+      "3586179887",
+      "3787997812",
+      "3771153058"
+    ],
+    "overhaul3498157079": {
+      "weaponsWithOverhaulSprites": 55,
+      "modsWithOverhaulInv": 78,
+      "modsWithOverhaulIngame": 132,
+      "weaponModDataOverrides": 130,
+      "itemNamesMapped": 313,
+      "excludedScripts": [
+        "15newweapon.script",
+        "15newweapon_attach.script",
+        "Dummies.script"
+      ]
+    },
+    "realisticRof3586179887": {
+      "weaponsRofOverridden": 64,
+      "fireModesOverridden": 2
+    },
+    "vssRebalance3787997812": {
+      "weaponStats": [
+        "as_val.damage=20",
+        "vintar_bc.ergo=75",
+        "vintar_bc.rate_of_fire=3",
+        "vintar_bc.recoil=40"
+      ],
+      "slotsUnlocked": [
+        "vintar_bc.handguard(28,13)"
+      ],
+      "compatUpdated": [
+        "mod_val_handguard_1",
+        "mod_val_magazine_1",
+        "mod_val_magazine_2",
+        "mod_val_magazine_3",
+        "mod_ak74_grip_2_b",
+        "mod_ak74_grip_2_y",
+        "mod_ar15_grip_3"
+      ],
+      "magsConfigured": [
+        "mod_val_magazine_1(0,20,-25)",
+        "mod_val_magazine_2(0,30,0)",
+        "mod_val_magazine_3(4,10,-40)"
+      ]
+    },
+    "hkG113771153058": {
+      "weaponsAdded": [
+        "HK_G11",
+        "HK_G11_special"
+      ],
+      "modsAdded": [
+        "G11K2_40mag",
+        "G11K2_50mag",
+        "G11K2_20mag_127x55",
+        "G11K2_40mag_127x55",
+        "G11K2_handguard_orig",
+        "G11K2_handguard_modern",
+        "G11K2_handguard_orig_tan",
+        "G11K2_handguard_modern_tan",
+        "G11K2_stockbase",
+        "G11K2_stock2",
+        "G11K2_stockbase_tan",
+        "G11K2_stock2_tan",
+        "G11K2_barrel",
+        "G11K2_barrel_long"
+      ],
+      "pngAssetsStaged": 33,
+      "burstFireExcluded": true
+    },
+    "totals": {
+      "vanillaWeapons": 66,
+      "modWeapons": 2,
+      "playableWeapons": 68,
+      "vanillaMods": 251,
+      "modWeaponMods": 14,
+      "totalWeaponMods": 265
+    }
+  },
+  "weaponSprites": {
+    "scar_h_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_scar_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_scar_base_game_f1_x21_y18_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 21,
+        "yorig": 18
+      }
+    },
+    "sr_25": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_sr25_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_sr25_base_game_f1_x18_y18_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 18,
+        "yorig": 18
+      }
+    },
+    "m1a": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_m1a_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_m1a_base_game_f1_x22_y17_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 22,
+        "yorig": 17
+      }
+    },
+    "svd": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_svd_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_svd_base_game_f1_x19_y17_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 19,
+        "yorig": 17
+      }
+    },
+    "tapco": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_tapco_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_tapco_base_game_f1_x22_y18_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 22,
+        "yorig": 18
+      }
+    },
+    "pistol_50bmg": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_pistol_50bmg_base.png",
+        "w": 32,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_pistol_50bmg_base_game.png",
+        "w": 32,
+        "h": 32,
+        "xorig": 6,
+        "yorig": 18
+      }
+    },
+    "m45a1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_m45a1_base_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_m45a1_base_game_f1_x6_y9_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 6,
+        "yorig": 9
+      }
+    },
+    "fn57": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_fn_base_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_fn_base_game_f1_x6_y9_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 6,
+        "yorig": 9
+      }
+    },
+    "glock_17_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_glock_base_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_glock_base_game_f1_x6_y10_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 6,
+        "yorig": 10
+      }
+    },
+    "makarov": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_pm_base_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_pm_base_game_f1_x6_y9_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 6,
+        "yorig": 9
+      }
+    },
+    "aps": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_aps_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_aps_base_game_f1_x16_y9_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 16,
+        "yorig": 9
+      }
+    },
+    "tt_tokarev": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_tt_base_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_tt_base_game_f1_x7_y10_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 7,
+        "yorig": 10
+      }
+    },
+    "ak_74_voss": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ak_voss_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ak_voss_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 20
+      }
+    },
+    "ash12": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ash12_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ash12_base_game_f1_x20_y18_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 20
+      }
+    },
+    "adar": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_m4_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_m4_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 20
+      }
+    },
+    "as_val": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_val_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_val_base_game_f1_x24_y17_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 24,
+        "yorig": 17
+      }
+    },
+    "mk47": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_mk47_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_mk47_base_game_f1_x21_y17_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 21,
+        "yorig": 17
+      }
+    },
+    "m4a1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_m4_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_m4_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 20
+      }
+    },
+    "scar_l": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_scar_l_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_scar_l_base_game_f1_x22_y18_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 22,
+        "yorig": 18
+      }
+    },
+    "ak_101": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ak74_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ak74_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 17
+      }
+    },
+    "ak_12": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ak12_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ak12_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 17
+      }
+    },
+    "ak_15": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ak12_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ak12_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 17
+      }
+    },
+    "ak_308": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ak308_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ak308_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 17
+      }
+    },
+    "ak_74": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ak74_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ak74_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 17
+      }
+    },
+    "akm": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ak74_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ak74_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 17
+      }
+    },
+    "ak_74u_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ak74u_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ak74u_base.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 22,
+        "yorig": 18
+      }
+    },
+    "pkm": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_pkm_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_pkm_base_game_f1_x22_y17_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 22,
+        "yorig": 17
+      }
+    },
+    "groza_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_groza_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_groza_base_game_f1_x20_y19_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 20,
+        "yorig": 19
+      }
+    },
+    "groza_4": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_groza_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_groza_base_game_f1_x20_y19_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 20,
+        "yorig": 19
+      }
+    },
+    "aug": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/sc_mod_aug_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/sc_mod_aug_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 20
+      }
+    },
+    "vintar_bc": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_vintar_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_vintar_base_game_f1_x17_y17_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 17
+      }
+    },
+    "aug_9x19": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/sc_mod_aug_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/sc_mod_aug_base_game.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 20
+      }
+    },
+    "saiga12": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_saiga12_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_saiga12_base_game_f1_x23_y16_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 23,
+        "yorig": 16
+      }
+    },
+    "aa12": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_aa12_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_aa12_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 20,
+        "yorig": 17
+      }
+    },
+    "protecta_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_protecta_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_protecta_base_game_f1_x22_y17_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 22,
+        "yorig": 17
+      }
+    },
+    "mp_133": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mp133_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mp133_game_f1_x18_y10_b1.png",
+        "w": 64,
+        "h": 16,
+        "xorig": 18,
+        "yorig": 10
+      }
+    },
+    "mp153": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_mp153_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_mp153_base_game_f1_x21_y18_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 21,
+        "yorig": 18
+      }
+    },
+    "spas_12_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_spas_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_spas_base_game_f1_x23_y19_b1.png",
+        "w": 80,
+        "h": 16,
+        "xorig": 23,
+        "yorig": 10
+      }
+    },
+    "ppsh_41_rot": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ppsh_rot_base.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ppsh_rot_base_game.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 15,
+        "yorig": 16
+      }
+    },
+    "mp9_45": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/sc_mod_mp9_45_base.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/sc_mod_mp9_45_base.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 18,
+        "yorig": 15
+      }
+    },
+    "mp9_9x19": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/sc_mod_mp9_919_base.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/sc_mod_mp9_919_base.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 18,
+        "yorig": 15
+      }
+    },
+    "p90": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_p90_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_p90_base_game_f1_x19_y18_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 19,
+        "yorig": 18
+      }
+    },
+    "mp5": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_mp5_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_mp5_base_game_f1_x16_y19_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 16,
+        "yorig": 19
+      }
+    },
+    "ump_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ump_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ump_base_game_f1_x16_y16_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 16,
+        "yorig": 16
+      }
+    },
+    "vector": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_vector_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_vector_base_game_f1_x17_y16_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 16
+      }
+    },
+    "vector_9x19": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_vector_9x19_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_vector_9x19_base_game_f1_x17_y16_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 17,
+        "yorig": 16
+      }
+    },
+    "pp19_bizon": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_bizon_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_bizon_base_game_f1_x20_y18_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 20,
+        "yorig": 18
+      }
+    },
+    "pp19_bizon_9x19": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_bizon_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_bizon_base_game_f1_x20_y18_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 20,
+        "yorig": 18
+      }
+    },
+    "ppsh_41_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_ppsh_base_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_ppsh_base_game_f1_x15_y16_b1.png",
+        "w": 48,
+        "h": 32,
+        "xorig": 15,
+        "yorig": 16
+      }
+    },
+    "barret_m82": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_m82a1m_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_m82a1m_base_game_f1_x23_y17_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 23,
+        "yorig": 17
+      }
+    },
+    "dvl": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_dvl_base_f1_x0_y0_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_dvl_base_game_f1_x21_y18_b1.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 11,
+        "yorig": 18
+      }
+    },
+    "r700_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_r700_1_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_r700_1_base_game_f1_x20_y17_b1.png",
+        "w": 80,
+        "h": 16,
+        "xorig": 20,
+        "yorig": 9
+      }
+    },
+    "r700_modern": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_r700_2_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_r700_2_base_game_f1_x20_y18_b1.png",
+        "w": 80,
+        "h": 32,
+        "xorig": 20,
+        "yorig": 18
+      }
+    },
+    "mosin": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_mosin_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_mosin_base_game_f1_x16_y11_b1.png",
+        "w": 80,
+        "h": 16,
+        "xorig": 16,
+        "yorig": 11
+      }
+    },
+    "sv98_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/weapons/s_mod_sv98_base_f1_x0_y0_b1.png",
+        "w": 80,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/weapons/s_mod_sv98_base_game_f1_x21_y18_b1.png",
+        "w": 80,
+        "h": 16,
+        "xorig": 21,
+        "yorig": 8
+      }
+    },
+    "HK_G11": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/HK_G11.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/HK_G11.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 21,
+        "yorig": 17
+      }
+    },
+    "HK_G11_special": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/HK_G11.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/HK_G11.png",
+        "w": 64,
+        "h": 32,
+        "xorig": 21,
+        "yorig": 17
+      }
+    }
+  },
+  "modSprites": {
+    "mod_aug_foregrip": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/sc_mod_aug_foregrip.png",
+        "w": 16,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/sc_mod_aug_foregrip_game.png",
+        "w": 6,
+        "h": 5,
+        "xorig": 2,
+        "yorig": 0
+      }
+    },
+    "mod_foregrip_5": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_foregrip_5_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_foregrip_5_game_f1_x2_y0_b1.png",
+        "w": 6,
+        "h": 5,
+        "xorig": 2,
+        "yorig": 0
+      }
+    },
+    "mod_foregrip_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_cqr_foregrip_1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_cqr_foregrip_1_game_f1_x4_y0_b1.png",
+        "w": 10,
+        "h": 5,
+        "xorig": 4,
+        "yorig": 0
+      }
+    },
+    "mod_foregrip_1_desert": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_cqr_foregrip_1_desert.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_cqr_foregrip_1_desert_game_f1_x4_y0_b1.png",
+        "w": 10,
+        "h": 5,
+        "xorig": 4,
+        "yorig": 0
+      }
+    },
+    "mod_foregrip_1_green": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_foregrip_1.png",
+        "w": 16,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_foregrip_1_game.png",
+        "w": 7,
+        "h": 5,
+        "xorig": 3,
+        "yorig": 0
+      }
+    },
+    "mod_ak74u_handguard_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74u_handguard_2_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74u_handguard_2_game_f1_x0_y0_b1.png",
+        "w": 15,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak74u_handguard_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74u_handguard_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74u_handguard_1_game_f1_x0_y0_b1.png",
+        "w": 11,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_aug_handguard": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_aug_tac_handguard.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_aug_tac_handguard_game.png",
+        "w": 6,
+        "h": 5,
+        "xorig": 1,
+        "yorig": 1
+      }
+    },
+    "mod_saiga_12_handguard_4": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_handguard_aggressor.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_handguard_aggressor_game.png",
+        "w": 20,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_saiga_12_handguard_3": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_handguard_long.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_handguard_long_game.png",
+        "w": 17,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_saiga_12_handguard_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_handguard_short.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_handguard_short_game.png",
+        "w": 17,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_saiga_12_handguard_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_handguard_1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_handguard_1_game.png",
+        "w": 12,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_handguard_aggressor": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak_handguard_aggressor.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak_handguard_aggressor_game.png",
+        "w": 17,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_handguard_hexagon": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak_handguard_b30+b31s.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak_handguard_b30+b31s_game.png",
+        "w": 20,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_handguard_3": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_handguard_3.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_handguard_3_game.png",
+        "w": 18,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_handguard_zhukov_desert": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak_handguard_zhukov_desert.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak_handguard_zhukov_desert_game.png",
+        "w": 18,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_handguard_kac": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_kac.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_kac_game.png",
+        "w": 21,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_handguard_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_2.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_2_game.png",
+        "w": 22,
+        "h": 4,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_handguard_smr": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_smr.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_smr_game.png",
+        "w": 21,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_handguard_4": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_4.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_4_game.png",
+        "w": 21,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_p90_handguard": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_p90_handguard_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_p90_handguard_game_f1_x0_y0_b1.png",
+        "w": 20,
+        "h": 10,
+        "xorig": 13,
+        "yorig": 6
+      }
+    },
+    "mod_scar_handguard_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scar_handguard_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scar_handguard_1_game_f1_x0_y2_b1.png",
+        "w": 11,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 2
+      }
+    },
+    "mod_scar_handguard_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scar_handguard_2_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scar_handguard_2_game_f1_x0_y2_b1.png",
+        "w": 19,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 2
+      }
+    },
+    "mod_m1a_handguard_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_m1a_handguard_1_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_m1a_handguard_1_game_f1_x35_y0_b1.png",
+        "w": 36,
+        "h": 10,
+        "xorig": 15,
+        "yorig": 5
+      }
+    },
+    "mod_m1a_handguard_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_m1a_handguard_2_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_m1a_handguard_2_game_f1_x36_y0_b1.png",
+        "w": 37,
+        "h": 10,
+        "xorig": 16,
+        "yorig": 5
+      }
+    },
+    "mod_m1a_handguard_3": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_m1a_handguard_3_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_m1a_handguard_3_game_f1_x36_y1_b1.png",
+        "w": 56,
+        "h": 12,
+        "xorig": 16,
+        "yorig": 6
+      }
+    },
+    "mod_svd_handguard_3": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_svd_handguard_3_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_handguard_3_game_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_aug_magazine_30_desert": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_aug_desert_magazine_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_aug_desert_magazine_game_f1_x0_y0_b1.png",
+        "w": 5,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_aug_magazine_30": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_aug_black_magazine_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_aug_black_magazine_game_f1_x0_y0_b1.png",
+        "w": 5,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_aug_magazine_60": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_mod_aug_magazine_60_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mod_aug_magazine_60_game_f1_x0_y0_b1.png",
+        "w": 5,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ash12_brake_standard": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_brake_ash12_standard_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_brake_ash12_standard_game_f1_x0_y0_b1.png",
+        "w": 6,
+        "h": 3,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ash12_silencer_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_brake_ash12_silencer_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_brake_ash12_silencer_1_game_f1_x0_y1_b1.png",
+        "w": 11,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 1
+      }
+    },
+    "mod_ash12_silencer_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_brake_ash12_silencer_2_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_brake_ash12_silencer_2_game_f1_x0_y1_b1.png",
+        "w": 20,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 1
+      }
+    },
+    "mod_brake_762x51_vendetta": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_brake_556x45_vendetta_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_brake_556x45_vendetta_game_f1_x0_y1_b1.png",
+        "w": 12,
+        "h": 4,
+        "xorig": 0,
+        "yorig": 1
+      }
+    },
+    "mod_brake_556x45_vendetta": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_brake_556x45_vendetta_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_brake_556x45_vendetta_game_f1_x0_y1_b1.png",
+        "w": 12,
+        "h": 4,
+        "xorig": 0,
+        "yorig": 1
+      }
+    },
+    "mod_silencer_57x28": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_silencer_57x28_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_silencer_57x28_game_f1_x0_y0_b1.png",
+        "w": 13,
+        "h": 3,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_silencer_45": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_silencer_45_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_silencer_45_game_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 4,
+        "xorig": 0,
+        "yorig": 1
+      }
+    },
+    "mod_scope_kobra": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_kobra_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_kobra_game_f1_x3_y3_b1.png",
+        "w": 9,
+        "h": 4,
+        "xorig": 3,
+        "yorig": 3
+      }
+    },
+    "mod_scope_pso": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_pso_2_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_pso_2_game_f1_x4_y6_b1.png",
+        "w": 19,
+        "h": 5,
+        "xorig": 9,
+        "yorig": 4
+      }
+    },
+    "mod_scope_elcan": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_elcan_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_elcan_game_f1_x4_y5_b1.png",
+        "w": 10,
+        "h": 6,
+        "xorig": 4,
+        "yorig": 5
+      }
+    },
+    "mod_scope_vuduu": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_vuduu_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_vuduu_game_f1_x5_y4_b1.png",
+        "w": 14,
+        "h": 5,
+        "xorig": 5,
+        "yorig": 4
+      }
+    },
+    "mod_scope_eotech_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_eotech_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_eotech_1_game_f1_x3_y3_b1.png",
+        "w": 8,
+        "h": 4,
+        "xorig": 3,
+        "yorig": 3
+      }
+    },
+    "mod_scope_holosun": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_holosun_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_holosun_game_f1_x3_y2_b1.png",
+        "w": 6,
+        "h": 3,
+        "xorig": 3,
+        "yorig": 2
+      }
+    },
+    "mod_scope_leupold": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_leupold_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_leupold_game_f1_x4_y6_b1.png",
+        "w": 24,
+        "h": 7,
+        "xorig": 4,
+        "yorig": 6
+      }
+    },
+    "mod_scope_bravo": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_bravo_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_bravo_game_f1_x4_y6_b1.png",
+        "w": 9,
+        "h": 7,
+        "xorig": 4,
+        "yorig": 6
+      }
+    },
+    "mod_scope_mrs": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_mrs_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_mrs_game_f1_x3_y3_b1.png",
+        "w": 7,
+        "h": 4,
+        "xorig": 3,
+        "yorig": 3
+      }
+    },
+    "mod_scope_spec": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scope_spec_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scope_spec_game_f1_x4_y6_b1.png",
+        "w": 24,
+        "h": 7,
+        "xorig": 4,
+        "yorig": 6
+      }
+    },
+    "mod_ak12_stock_standard": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak12_stock_standard_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak12_stock_standard_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 7,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_stock_3": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_3_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_3_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 8,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_stock_4": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_4_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_4_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 8,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_stock_s_3": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_s_3_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_s_3_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 7,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_stock_s_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_s_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_s_1_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 7,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_stock_s_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_s_2_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_s_2_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 7,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_stock_uas": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_uas_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_uas_game_f1_x13_y1_b1.png",
+        "w": 14,
+        "h": 9,
+        "xorig": 13,
+        "yorig": 1
+      }
+    },
+    "mod_ar15_stock_wm": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_wm_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_wm_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 8,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_stock_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_1_game_f1_x10_y0_b1.png",
+        "w": 11,
+        "h": 8,
+        "xorig": 10,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_stock_ctr_black": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_ctr_black_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_ctr_black_game_f1_x10_y0_b1.png",
+        "w": 11,
+        "h": 8,
+        "xorig": 10,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_stock_3": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_3_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_3_game_f1_x10_y0_b1.png",
+        "w": 11,
+        "h": 8,
+        "xorig": 10,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_stock_green": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_green_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_green_game_f1_x10_y0_b1.png",
+        "w": 11,
+        "h": 8,
+        "xorig": 10,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_stock_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_2_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_2_game_f1_x12_y1_b1.png",
+        "w": 13,
+        "h": 9,
+        "xorig": 12,
+        "yorig": 1
+      }
+    },
+    "mod_ar15_stock_tactical_grey": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_tactical_grey_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_tactical_grey_game_f1_x10_y0_b1.png",
+        "w": 11,
+        "h": 7,
+        "xorig": 10,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_stock_tactical_desert": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_tactical_desert_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_stock_tactical_desert_game_f1_x10_y0_b1.png",
+        "w": 11,
+        "h": 7,
+        "xorig": 10,
+        "yorig": 0
+      }
+    },
+    "mod_scar_stock_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scar_stock_1_inv.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scar_stock_1_game.png",
+        "w": 12,
+        "h": 9,
+        "xorig": 10,
+        "yorig": 1
+      }
+    },
+    "mod_scar_stock_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_scar_stock_2_inv.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scar_stock_2_game.png",
+        "w": 14,
+        "h": 9,
+        "xorig": 13,
+        "yorig": 1
+      }
+    },
+    "mod_mp5_stock_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_stock_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_stock_1_game_f1_x9_y0_b1.png",
+        "w": 10,
+        "h": 8,
+        "xorig": 9,
+        "yorig": 0
+      }
+    },
+    "mod_mp5_stock_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_stock_2_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_stock_2_game_f1_x9_y0_b1.png",
+        "w": 10,
+        "h": 7,
+        "xorig": 9,
+        "yorig": 0
+      }
+    },
+    "mod_mosin_stock_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_mosin_stock_1_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mosin_stock_1_game_f1_x24_y0_b1.png",
+        "w": 41,
+        "h": 8,
+        "xorig": 24,
+        "yorig": 0
+      }
+    },
+    "mod_mosin_stock_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_mosin_stock_2_f1_x0_y0_b1.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mosin_stock_2_game_f1_x25_y0_b1.png",
+        "w": 37,
+        "h": 8,
+        "xorig": 25,
+        "yorig": 0
+      }
+    },
+    "mod_mp153_stock_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_mp153_stock_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp153_stock_1_game_f1_x13_y0_b1.png",
+        "w": 14,
+        "h": 7,
+        "xorig": 13,
+        "yorig": 0
+      }
+    },
+    "mod_mp153_stock_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_mp153_stock_2_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 32,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp153_stock_2_game_f1_x13_y1_b1.png",
+        "w": 16,
+        "h": 9,
+        "xorig": 13,
+        "yorig": 1
+      }
+    },
+    "mod_svd_stock_1": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_svd_stock_1_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_stock_1_game_f1_x13_y2_b1.png",
+        "w": 16,
+        "h": 9,
+        "xorig": 13,
+        "yorig": 2
+      }
+    },
+    "mod_svd_stock_3": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_svd_stock_3_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_stock_3_game_f1_x15_y2_b1.png",
+        "w": 17,
+        "h": 9,
+        "xorig": 15,
+        "yorig": 2
+      }
+    },
+    "mod_svd_stock_4": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_svd_stock_4_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_stock_4_game_f1_x14_y2_b1.png",
+        "w": 16,
+        "h": 9,
+        "xorig": 14,
+        "yorig": 2
+      }
+    },
+    "mod_aug_stock_desert": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/sc_mod_aug_stock_desert.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/sc_mod_aug_stock_desert.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_aug_stock_black": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/sc_mod_aug_stock_black.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/sc_mod_aug_stock_black.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_aug_stock_green": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/sc_mod_aug_stock_green.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/sc_mod_aug_stock_green.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_stock_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_2_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_stock_2_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 7,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "mod_svd_stock_2": {
+      "source": "overhaul",
+      "inv": {
+        "path": "sprites/overhaul/mods/s_mod_svd_stock_2_f1_x0_y0_b1.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_stock_2_game_f1_x13_y2_b1.png",
+        "w": 16,
+        "h": 9,
+        "xorig": 13,
+        "yorig": 2
+      }
+    },
+    "mod_ak74_barrel_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_barrel_1_game.png",
+        "w": 17,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 3
+      }
+    },
+    "mod_ak74_barrel_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_barrel_2_game.png",
+        "w": 20,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 3
+      }
+    },
+    "mod_ar15_barrel_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_barrel_1_game.png",
+        "w": 18,
+        "h": 2,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_barrel_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_barrel_2_game.png",
+        "w": 22,
+        "h": 2,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_scar_barrel_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scar_barrel_1_game_f1_x0_y3_b1.png",
+        "w": 14,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 3
+      }
+    },
+    "mod_scar_barrel_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_scar_barrel_2_game_f1_x0_y0_b1.png",
+        "w": 22,
+        "h": 2,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_mk47_barrel_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mk47_barrel_1_game_f1_x0_y0_b1.png",
+        "w": 16,
+        "h": 2,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_mk47_barrel_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mk47_barrel_2_game_f1_x0_y0_b1.png",
+        "w": 23,
+        "h": 2,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ar15_grip_3": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_grip_3_game_f1_x4_y0_b1.png",
+        "w": 5,
+        "h": 6,
+        "xorig": 4,
+        "yorig": 0
+      }
+    },
+    "mod_protecta_grip": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_protecta_grip_game_f1_x3_y0_b1.png",
+        "w": 4,
+        "h": 5,
+        "xorig": 3,
+        "yorig": 0
+      }
+    },
+    "mod_val_grip_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_val_grip_1_game_f1_x3_y0_b1.png",
+        "w": 4,
+        "h": 5,
+        "xorig": 3,
+        "yorig": 0
+      }
+    },
+    "mod_dvl_grip": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_dvl_grip_game_f1_x4_y0_b1.png",
+        "w": 5,
+        "h": 6,
+        "xorig": 4,
+        "yorig": 0
+      }
+    },
+    "mod_mp5_grip": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_grip_game_f1_x4_y0_b1.png",
+        "w": 5,
+        "h": 5,
+        "xorig": 4,
+        "yorig": 0
+      }
+    },
+    "mod_ak_wooden_grip": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak_wooden_foregrip_game_f1_x0_y0_b1.png",
+        "w": 11,
+        "h": 10,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak_wooden_grip_rail": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak_wooden_foregrip_rail_game_f1_x0_y0_b1.png",
+        "w": 11,
+        "h": 10,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_handguard_s_3": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_handguard_s_3_game_f1_x0_y0_b1.png",
+        "w": 11,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_handguard_s_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_handguard_s_1_game_f1_x0_y0_b1.png",
+        "w": 11,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ak74_handguard_s_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ak74_handguard_s_2_game_f1_x0_y0_b1.png",
+        "w": 11,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_pistol_50bmg_handguard": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_pistol_50bmg_handguard_game.png",
+        "w": 9,
+        "h": 2,
+        "xorig": -2,
+        "yorig": -1
+      }
+    },
+    "mod_ar15_handguard_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_1_game.png",
+        "w": 13,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 2
+      }
+    },
+    "mod_ar15_handguard_3": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_3_game.png",
+        "w": 13,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 2
+      }
+    },
+    "mod_ar15_handguard_black": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_black_game.png",
+        "w": 13,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 2
+      }
+    },
+    "mod_ar15_handguard_green": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_green_game.png",
+        "w": 13,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 2
+      }
+    },
+    "mod_ar15_handguard_qd_rail": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ar15_handguard_qd_rail_game.png",
+        "w": 21,
+        "h": 4,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_mp5_handguard_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_handguard_1_game_f1_x-1_y0_b1.png",
+        "w": 8,
+        "h": 5,
+        "xorig": -1,
+        "yorig": 0
+      }
+    },
+    "mod_mp5_handguard_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_handguard_2_game_f1_x-1_y0_b1.png",
+        "w": 9,
+        "h": 5,
+        "xorig": -1,
+        "yorig": 0
+      }
+    },
+    "mod_svd_handguard_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_handguard_1_game_f1_x0_y0_b1.png",
+        "w": 14,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_svd_handguard_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_handguard_2_game_f1_x0_y0_b1.png",
+        "w": 14,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_tapco_handguard_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_tapco_handguard_1_game_f1_x0_y0_b1.png",
+        "w": 9,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_tapco_handguard_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_tapco_handguard_2_game_f1_x0_y0_b1.png",
+        "w": 13,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ash12_magazine_10": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ash12_magazine_10_game_f1_x0_y0_b1.png",
+        "w": 6,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_ash12_magazine_20": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_ash12_magazine_20_game_f1_x0_y0_b1.png",
+        "w": 7,
+        "h": 8,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_aa12_magazine_3": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_aa12_magazine_3_game_f1_x0_y1_b1.png",
+        "w": 4,
+        "h": 8,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_aa12_magazine_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_aa12_magazine_2_game_f1_x0_y1_b1.png",
+        "w": 4,
+        "h": 9,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_aa12_magazine_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_aa12_magazine_1_game_f1_x0_y1_b1.png",
+        "w": 4,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_protecta_magazine6": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_protecta_magazine6_game_f1_x0_y0_b1.png",
+        "w": 5,
+        "h": 7,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_protecta_magazine12": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_protecta_magazine12_game_f1_x0_y0_b1.png",
+        "w": 5,
+        "h": 7,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_m82_magazine_5": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/mod_m82_magazine_5_game.png",
+        "w": 7,
+        "h": 7,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_m82_magazine_10": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/mod_m82_magazine_10_game.png",
+        "w": 7,
+        "h": 7,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_vector_magazine_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_vector_magazine_1_game.png",
+        "w": 5,
+        "h": 5,
+        "xorig": 1,
+        "yorig": 1
+      }
+    },
+    "mod_vector_magazine_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_vector_magazine_2_game.png",
+        "w": 5,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 1
+      }
+    },
+    "mod_mp5_magazine_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_magazine_1_game_f1_x0_y0_b1.png",
+        "w": 5,
+        "h": 7,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_mp5_magazine_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_mp5_magazine_2_game_f1_x0_y0_b1.png",
+        "w": 6,
+        "h": 9,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_saiga_12_magazine5": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_magazine_1_game_f1_x0_y0_b1.png",
+        "w": 6,
+        "h": 7,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_saiga_12_magazine10": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_magazine_2_game_f1_x0_y0_b1.png",
+        "w": 8,
+        "h": 9,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_saiga_12_magazine20": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_saiga12_magazine_3_game_f1_x0_y0_b1.png",
+        "w": 8,
+        "h": 10,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_svd_magazine_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_magazine_1_game_f1_x0_y0_b1.png",
+        "w": 6,
+        "h": 5,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_svd_magazine_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_svd_magazine_2_game_f1_x0_y0_b1.png",
+        "w": 6,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_val_magazine_3": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_val_magazine_3_game_f1_x0_y0_b1.png",
+        "w": 5,
+        "h": 4,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_val_magazine_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_val_magazine_1_game_f1_x0_y0_b1.png",
+        "w": 6,
+        "h": 6,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_val_magazine_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_val_magazine_2_game_f1_x0_y0_b1.png",
+        "w": 7,
+        "h": 8,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_brake_9x19_1": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_brake_9x19_1_game.png",
+        "w": 3,
+        "h": 2,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_brake_9x19_2": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_brake_9x19_2_game.png",
+        "w": 3,
+        "h": 2,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "mod_spas_stock": {
+      "source": "overhaul",
+      "ingame": {
+        "path": "sprites/overhaul/mods/s_mod_spas_stock_game_f1_x11_y0_b1.png",
+        "w": 12,
+        "h": 8,
+        "xorig": 11,
+        "yorig": 0
+      }
+    },
+    "G11K2_40mag": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_40mag.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_40mag_ingame.png",
+        "w": 10,
+        "h": 1,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_50mag": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_50mag.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_50mag_ingame.png",
+        "w": 12,
+        "h": 1,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_20mag_127x55": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_40mag.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_40mag_ingame.png",
+        "w": 10,
+        "h": 1,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_40mag_127x55": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_50mag.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_50mag_ingame.png",
+        "w": 12,
+        "h": 1,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_handguard_orig": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_handguard_orig.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_handguard_orig_ingame.png",
+        "w": 13,
+        "h": 5,
+        "xorig": -2,
+        "yorig": -1
+      }
+    },
+    "G11K2_handguard_modern": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_handguard_modern.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_handguard_modern_ingame.png",
+        "w": 16,
+        "h": 7,
+        "xorig": -2,
+        "yorig": 1
+      }
+    },
+    "G11K2_handguard_orig_tan": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_handguard_orig_tan.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_handguard_orig_tan_ingame.png",
+        "w": 13,
+        "h": 5,
+        "xorig": -2,
+        "yorig": -1
+      }
+    },
+    "G11K2_handguard_modern_tan": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_handguard_modern_tan.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_handguard_modern_tan_ingame.png",
+        "w": 16,
+        "h": 7,
+        "xorig": -2,
+        "yorig": 1
+      }
+    },
+    "G11K2_stockbase": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_stockbase.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_stockbase_ingame.png",
+        "w": 14,
+        "h": 8,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_stock2": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_stock2.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_stock2_ingame.png",
+        "w": 14,
+        "h": 7,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_stockbase_tan": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_stockbase_tan.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_stockbase_tan_ingame.png",
+        "w": 14,
+        "h": 8,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_stock2_tan": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_stock2_tan.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_stock2_tan_ingame.png",
+        "w": 14,
+        "h": 7,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_barrel": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_xbarrel.png",
+        "w": 32,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_xbarrel_ingame.png",
+        "w": 25,
+        "h": 4,
+        "xorig": 0,
+        "yorig": 0
+      }
+    },
+    "G11K2_barrel_long": {
+      "source": "g11",
+      "inv": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_xbarrel_long.png",
+        "w": 48,
+        "h": 16,
+        "xorig": 0,
+        "yorig": 0
+      },
+      "ingame": {
+        "path": "sprites/mods_g11/items/attachments/G11K2_xbarrel_long_ingame.png",
+        "w": 33,
+        "h": 4,
+        "xorig": 0,
+        "yorig": 0
+      }
+    }
+  },
+  "itemNames": {
+    "mod_aug_foregrip": "Steyr AUG vertical foregrip",
+    "mod_foregrip_5": "A3 Tactical MVF001 KeyMod vertical foregrip",
+    "mod_foregrip_3": "BCM GUNFIGHTER MOD 3 vertical foregrip",
+    "mod_foregrip_2": "Daniel Defense Enhanced M-LOK vertical foregrip",
+    "mod_foregrip_1": "Hera Arms CQR tactical foregrip",
+    "mod_foregrip_1_desert": "Hera Arms CQR tactical foregrip (FDE)",
+    "mod_foregrip_7": "Magpul M-LOK AFG tactical foregrip",
+    "mod_foregrip_7_desert": "Magpul M-LOK AFG tactical foregrip (FDE)",
+    "mod_foregrip_7_green": "Magpul M-LOK AFG tactical foregrip (Green)",
+    "mod_foregrip_1_green": "Stark SE-5 Express forward foregrip",
+    "mod_torch_2": "Steiner LAS/TAC 2 tactical flashlight",
+    "mod_torch_1": "Ultrafire WF-501B flashlight",
+    "mod_foregrip_6": "Zenit RK-6 foregrip",
+    "mod_laser_verde": "Zero Sievert tactical green laser",
+    "mod_laser_rosso": "Zero Sievert tactical red laser",
+    "mod_foregrip_4": "Zero Sievert notch foregrip",
+    "mod_ak74_barrel_1": "AK series 16 inch barrel",
+    "mod_ak74_barrel_2": "AK series 20 inch barrel",
+    "mod_ar15_barrel_1": "AR-15 5.56x45 14.5 inch barrel",
+    "mod_ar15_barrel_2": "AR-15 5.56x45 20 inch barrel",
+    "mod_scar_barrel_1": "FN SCAR 13 inch barrel",
+    "mod_scar_barrel_2": "FN SCAR 20 inch barrel",
+    "mod_g36_barrel_1": "HK G36 5.56x45 228mm barrel",
+    "mod_g36_barrel_2": "HK G36 5.56x45 480mm barrel",
+    "mod_mk47_barrel_1": "Mk47 254mm barrel",
+    "mod_mk47_barrel_2": "Mk47 409mm barrel",
+    "scar_h_1": "SCAR-H",
+    "sr_25": "SR-25",
+    "sks": "SKS",
+    "m1a": "M1A",
+    "svd": "SVD",
+    "tapco": "TAPCO SKS",
+    "svt_40": "SVT-40",
+    "avt_40": "AVT-40",
+    "mod_ak74_grip_s_2": "AK bakelite pistol grip",
+    "mod_ak74_grip_s_3": "AK polymer pistol grip",
+    "mod_ak74_grip_2_b": "AK TAPCO SAW-Style pistol grip",
+    "mod_ak74_grip_2_y": "AK TAPCO SAW-Style pistol grip (FDE)",
+    "mod_ar15_grip_1": "AR-15 Colt A2 pistol grip",
+    "mod_ar15_grip_3": "AR-15 Naroh Arms GRAL-S pistol grip",
+    "mod_protecta_grip": "Armsel Striker pistol grip",
+    "mod_val_grip_1": "AS VAL pistol grip",
+    "mod_dvl_grip": "DVL-10 pistol grip",
+    "mod_famas_grip_1": "FAMAS F1 pistol grip",
+    "mod_famas_grip_2": "FAMAS G2 pistol grip",
+    "mod_scar_grip_1": "FN SCAR pistol grip",
+    "mod_mp5_grip": "HK MP5 pistol grip",
+    "mod_ar15_grip_2": "Hogue OverMolded rubber grip (FDE)",
+    "mod_ar15_grip_green": "Hogue OverMolded rubber grip (Green)",
+    "mod_rpk_grip": "RPK-16 pistol grip",
+    "mod_ak74_handguard_2_b": "AK Magpul MOE handguard",
+    "mod_ak74_handguard_2_y": "AK Magpul MOE handguard (FDE)",
+    "mod_ak74_handguard_moe_grey": "AK Magpul MOE handguard (Grey)",
+    "mod_ak_wooden_grip": "WASR-10/63 CAF wooden foregrip",
+    "mod_ak_wooden_grip_rail": "WASR-10/63 CAF wooden foregrip with picatinny rails",
+    "mod_ak74_handguard_s_3": "AK polymer handguard",
+    "mod_ak74_handguard_s_1": "AK polymer handguard (Plum)",
+    "mod_ak74u_handguard_2": "AKS-74U Alfa Arms Goliaf handguard",
+    "mod_ak74u_handguard_1": "AKS-74U Zenit B-11 handguard",
+    "mod_ak74_handguard_s_2": "AK wooden handguard",
+    "mod_aug_handguard": "Steyr AUG Corvus Defensio KeyMod Forward Accessory Rail",
+    "mod_saiga_12_handguard_4": "Saiga-12 long handguard",
+    "mod_saiga_12_handguard_3": "SOK-12 Leapers UTG PRO MTU002 Long Top aluminum handguard",
+    "mod_saiga_12_handguard_2": "SOK-12 Leapers UTG PRO MTU002 Short Top aluminum handguard",
+    "mod_saiga_12_handguard_1": "SOK-12 polymer handguard",
+    "mod_pistol_50bmg_handguard": "Noreen ULR Pistol handguard",
+    "mod_adar_handguard_wooden": "ADAR wooden handguard",
+    "mod_ak74_handguard_aggressor": "AK 5.45 Design Aggressor handguard",
+    "mod_ak74_handguard_hexagon": "AK Zenit B-30 handguard with B-31S upper handguard rail",
+    "mod_ak74_handguard_3": "AK Magpul Zhukov-U handguard",
+    "mod_ak74_handguard_zhukov_desert": "AK Magpul Zhukov-U handguard (FDE)",
+    "mod_ar15_handguard_kac": "AR-15 KAC 'URX 3.1' 10.75 inch handguard",
+    "mod_ar15_handguard_2": "AR-15 War Sport LVOA-C handguard",
+    "mod_ar15_handguard_1": "AR-15 M4 carbine handguard",
+    "mod_ar15_handguard_3": "AR-15 Daniel Defense RIS II 9.5 handguard (FDE)",
+    "mod_ar15_handguard_black": "AR-15 Daniel Defense RIS II 9.5 handguard",
+    "mod_ar15_handguard_green": "AR-15 Daniel Defense RIS II 9.5 handguard (Green)",
+    "mod_ar15_handguard_qd_rail": "AR-15 SAI 10 inch QD Rail handguard",
+    "mod_ar15_handguard_smr": "AR-15 Geissele SMR MK16 13.5 inch M-LOK handguard (DDC)",
+    "mod_ar15_handguard_4": "AR-15 Lone Star Ion Lite handguard",
+    "mod_val_handguard_1": "AS VAL handguard",
+    "mod_mp153_handguard_1": "ETMI-019 shotgun rail mount",
+    "mod_famas_handguard_1": "FAMAS RAIFI picatinny rails",
+    "mod_famas_handguard_2": "FAMAS ARES advanced picatinny rails",
+    "mod_p90_handguard": "FN P90/PS90 Picatinny 1913 Mount with QD Sockets",
+    "mod_scar_handguard_1": "FN SCAR standard handguard",
+    "mod_scar_handguard_2": "FN SCAR Vltor CASV handguard with handguard extender",
+    "mod_groza_handguard_1": "Groza single picatinny rail",
+    "mod_groza_handguard_2": "Groza double picatinny rails",
+    "mod_g36_handguard_1": "HK G36 2-vent handguard",
+    "mod_g36_handguard_1_desert": "HK G36 2-vent handguard (FDE)",
+    "mod_g36_handguard_2": "HK G36 6-vent handguard",
+    "mod_g36_handguard_2_desert": "HK G36 6-vent handguard (FDE)",
+    "mod_mp5_handguard_1": "HK MP5 Wide Tropical polymer handguard",
+    "mod_mp5_handguard_2": "HK MP5 B&T TL-99 aluminum handguard",
+    "mod_m1a_handguard_1": "M1A SOCOM 16 stock",
+    "mod_m1a_handguard_2": "M1A ProMag Archangel chassis",
+    "mod_m1a_handguard_3": "M14 SAGE International M14ALCS chassis",
+    "mod_pp91_handguard": "PP-91 Kedr Rotor 43 RIS mount",
+    "mod_rpk_handguard_1": "RPK-16 handguard",
+    "mod_svd_handguard_1": "SVD wooden handguard",
+    "mod_svd_handguard_2": "SVD modernization kit handguard",
+    "mod_svd_handguard_3": "SVD SAG MK1 chassis",
+    "mod_protecta_handguard": "Armsel Striker picatinny rails",
+    "mod_tapco_handguard_1": "SKS short handguard for the TAPCO Intrafuse chassis",
+    "mod_tapco_handguard_2": "SKS long handguard for the TAPCO Intrafuse chassis",
+    "mod_sks_handguard_1": "SKS picatinny rails",
+    "mod_spas_handguard": "SPAS-12 picatinny rails",
+    "mod_svt_handguard": "SVT-40 handguard",
+    "mod_ash12_magazine_10": "Ash-12 10 round magazine",
+    "mod_ash12_magazine_20": "Ash-12 20 round magazine",
+    "mod_aug_magazine_30_desert": "Steyr AUG 5.56x45 30-round magazine (FDE)",
+    "mod_aug_magazine_30": "Steyr AUG 5.56x45 30-round magazine (black)",
+    "mod_aug_magazine_60": "Steyr AUG 5.56x45 60-round drum magazine",
+    "mod_aa12_magazine_1": "AA-12 12ga 5-round magazine",
+    "mod_aa12_magazine_2": "AA-12 12ga 10-round magazine",
+    "mod_aa12_magazine_3": "AA-12 12ga 22-round drum magazine",
+    "mod_ak101_magazine_standard": "AK-101 5.56x45 6L29 30-round magazine",
+    "mod_ak101_magazine_tactical": "AK-101 5.56x45 C-10 tactical 30-round magazine",
+    "mod_ak74_magazine_60": "AK 6L31 60-round magazine",
+    "mod_ak74_magazine_pmag": "AK Magpul PMAG GEN M3 30-round magazine",
+    "mod_ak74_magazine_s_2": "AK bakelite 30-round magazine",
+    "mod_ak74_magazine_s_3": "AK polymer 30-round magazine",
+    "mod_ak74_magazine_y": "AK Magpul PMAG GEN M3 30-round magazine (FDE)",
+    "mod_ar15_magazine_30": "AR-15 5.56x45 Colt STANAG 30-round magazine",
+    "mod_ar15_magazine_60": "AR-15 5.56x45 Magpul PMAG D-60 60-round magazine",
+    "mod_ar15_magazine_pmag": "AR-15 5.56x45 Magpul PMAG GEN M3 30-round magazine",
+    "mod_ar15_magazine_30_2": "AR-15 5.56x45 Magpul PMAG GEN M3 30-round magazine (FDE)",
+    "mod_ar15_magazine_pmag_green": "AR-15 5.56x45 Magpul PMAG GEN M3 30-round magazine (Green)",
+    "mod_protecta_magazine6": "Armsel Striker 12ga 6-round magazine",
+    "mod_protecta_magazine12": "Armsel Striker 12ga 12-round magazine",
+    "mod_svt_magazine_15": "AVT-40 7.62x54R 15-round magazine",
+    "mod_m82_magazine_5": "Barrett M82 .50 BMG 5-round magazine",
+    "mod_m82_magazine_10": "Barrett M82 .50 BMG 10-round magazine",
+    "mod_dvl_magazine_1": "DVL-10 7.62x51 5-round magazine",
+    "mod_dvl_magazine_2": "DVL-10 7.62x51 10-round magazine",
+    "mod_famas_mag_20": "FAMAS 5.56x45 20-round magazine",
+    "mod_famas_mag_30": "FAMAS 5.56x45 30-round magazine",
+    "mod_famas_mag_60": "FAMAS 5.56x45 60-round magazine",
+    "mod_vector_magazine_1": "Glock 9x19 Magpul PMAG GL9 21-round magazine",
+    "mod_vector_magazine_2": "Glock 9x19 SGM Tactical 50-round magazine",
+    "mod_groza_magazine_20": "Groza 20-round magazine",
+    "mod_groza_magazine_30": "Groza 30-round magazine",
+    "mod_groza_magazine_50": "Groza 50-round drum magazine",
+    "mod_mp5_magazine_1": "HK MP5 9x19 20-round magazine",
+    "mod_mp5_magazine_2": "HK MP5 30-round magazine",
+    "mod_mp9_magazine_20": "MP9 9x19 20-round magazine",
+    "mod_mp9_magazine_30": "MP9 9x19 30-round magazine",
+    "mod_mp9_magazine_40": "MP9 9x19 40-round magazine",
+    "mod_m1a_magazine_1": "M1A 7.62x51 20-round magazine",
+    "mod_m1a_magazine_30": "M14 7.62x51 30-round magazine",
+    "mod_m1a_magazine_50": "M14 7.62x51 X Products X-14 50-round drum magazine",
+    "mod_r700_magazine_1": "M700 7.62x51 AI AICS 5-round magazine",
+    "mod_r700_magazine_2": "M700 7.62x51 AI AICS 10-round magazine",
+    "mod_pp91_magazine_1": "PP-91 Kedr 9x18PM 20-round magazine",
+    "mod_pp91_magazine_2": "PP-91 Kedr 9x18PM 30-round magazine",
+    "mod_ppsh_magazine_1": "PPSh-41 7.62x25 35-round magazine",
+    "mod_ppsh_magazine_2": "PPSh-41 7.62x25 71-round drum magazine",
+    "mod_rpk_magazine": "RPK-16 5.45x39 95-round drum magazine",
+    "mod_sks_magazine_10": "SKS 7.62x39 10-round internal box magazine",
+    "mod_sks_magazine_20": "SKS 7.62x39 TAPCO 6610 20-round magazine",
+    "mod_sks_magazine_35": "SKS 7.62x39 ProMag AALVX 35-round magazine",
+    "mod_saiga_12_magazine5": "SOK-12 12ga Sb.5 5-round magazine",
+    "mod_saiga_12_magazine10": "SOK-12 12ga SAI-02 10-round magazine",
+    "mod_saiga_12_magazine20": "SOK-12 12ga MD Arms 20-round drum magazine",
+    "mod_sv98_magazine5": "SV-98 7.62x54R 5-round magazine",
+    "mod_sv98_magazine10": "SV-98 7.62x54R 10-round magazine",
+    "mod_svd_magazine_1": "SVD 7.62x54R 10-round magazine",
+    "mod_svd_magazine_2": "SVD 7.62x54R 20-round magazine",
+    "mod_svt_magazine_10": "SVT-40 7.62x54R 10-round magazine",
+    "mod_val_magazine_3": "VSS/VAL 9x39 6L24 10-round magazine",
+    "mod_val_magazine_1": "VSS/VAL 9x39 6L25 20-round magazine (Plum)",
+    "mod_val_magazine_2": "VSS/VAL 9x39 SR3M.130 30-round magazine",
+    "mod_ash12_brake_standard": "shAK-12 12.7x55 muzzle brake-compensator",
+    "mod_ash12_silencer_2": "shAK-12 12.7x55 full-size sound suppressor",
+    "mod_ash12_silencer_1": "shAK-12 12.7x55 quick-detachable sound suppressor",
+    "mod_silencer_9x19": "AAC Illusion 9 9x19 sound suppressor",
+    "mod_silencer_545x39": "AK-74 Hexagon 5.45x39 sound suppressor",
+    "mod_brake_545x39_pws": "AK-74 PWS CQB 74 5.45x39 muzzle brake",
+    "mod_brake_545x39_srvv": "AK-74 SRVV MBR Jet 5.45x39 muzzle brake",
+    "mod_brake_545x39_rrd": "AK-74 thread type JMac Customs RRD-4C multi-caliber muzzle brake",
+    "mod_silencer_762x39": "AKM Zenit DTK-4M 7.62x39 sound suppressor",
+    "mod_silencer_545x39_pbs": "AKS-74U PBS-4 5.45x39 sound suppressor",
+    "mod_brake_556x45_pws": "AR-15 PWS CQB 5.56x45 muzzle brake",
+    "mod_ar15_brake_1": "AR-15 AAC Blackout 51T 5.56x45 flash hider",
+    "mod_brake_762x51_vendetta": "AR-10 AWC PSR 7.62x51 muzzle brake",
+    "mod_brake_556x45_vendetta": "AR-15 AWC PSR 5.56x45 muzzle brake",
+    "mod_silencer_57x28": "FN P90 Attenuator 5.7x28 sound suppressor",
+    "mod_groza_barrel_1": "Groza short barrel",
+    "mod_groza_barrel_2": "Groza barrel with foregrip",
+    "mod_groza_barrel_3": "Groza barrel with foregrip and integrated suppressor",
+    "mod_silencer_762x51": "KAC PRS/QDC 7.62x51 sound suppressor",
+    "mod_ar15_silencer_1": "KAC QDSS NT4 5.56x45 sound suppressor",
+    "mod_ar15_silencer_2": "KAC QDSS NT4 5.56x45 sound suppressor (FDE)",
+    "mod_silencer_762x54": "Rotor 43 7.62x54R sound suppressor",
+    "mod_silencer_45": "SilencerCo Omega 45k .45 ACP sound suppressor",
+    "mod_silencer_12x70_1": "SilencerCo Salvo 12 12ga sound suppressor",
+    "mod_silencer_762x25": "TT 7.62x25 makeshift sound suppressor",
+    "mod_brake_annihilator": "Yankee Hill Annihilator multi-caliber flash hider",
+    "mod_silencer_9x18": "Zero Sievert 9x18 sound suppressor",
+    "mod_brake_9x19_1": "Zero Sievert 9x19 muzzle brake type 1",
+    "mod_brake_9x19_2": "Zero Sievert 9x19 muzzle brake type 2",
+    "pistol_50bmg": "ULR .50 BMG Pisto",
+    "m45a1": "M45A1",
+    "fn57": "FN 57",
+    "glock_17_1": "Glock 17",
+    "makarov": "PM",
+    "aps": "APS",
+    "tt_tokarev": "TT-33",
+    "ak_74_voss": "Commander Voss AK 74",
+    "ash12": "ShAK-12",
+    "adar": "ADAR",
+    "as_val": "AS VAL",
+    "mk47": "Mk47 Mutant",
+    "m4a1": "M4A1",
+    "famas": "FAMAS",
+    "scar_l": "FN SCAR-L",
+    "g36": "G36A1",
+    "ak_101": "AK-101",
+    "ak_12": "AK-12",
+    "ak_15": "AK-15",
+    "ak_308": "AK-308",
+    "ak_74": "AK-74",
+    "akm": "AKM",
+    "ak_74u_1": "AKS-74U",
+    "pkm": "PKM",
+    "groza_1": "Groza-1",
+    "groza_4": "Groza-4",
+    "rpk": "RPK-16",
+    "aug": "AUG A3",
+    "vintar_bc": "VSS",
+    "santa_ak": "Santa AK-74",
+    "aug_9x19": "AUG Para",
+    "mod_ak74_sight_1": "AK series iron sight",
+    "mod_ar15_iron_sight": "AR-15 A2 iron sight",
+    "mod_scope_kobra": "Axion Kobra EKP-8-18 reflex sight",
+    "mod_scope_pso": "BelOMO PSO-1 4x24 scope",
+    "mod_scope_elcan": "ELCAN SpecterDR 1x/4x scope",
+    "mod_scope_vuduu": "EOTech Vudu 1-6x24 30mm riflescope",
+    "mod_scope_eotech_1": "EOTech XPS3-0 holographic sight",
+    "mod_scope_holosun": "Holosun HS401G reflex sight",
+    "mod_scope_leupold": "Leupold Mark 4 HD riflescope",
+    "mod_scope_pu": "PU 3.5x riflescope",
+    "mod_ash12_sight": "shAK-12 rear sight carry handle",
+    "mod_scope_bravo": "Sig Sauer BRAVO4 reflex sight",
+    "mod_aug_scope": "Steyr AUG A1 STG77 1.5x optic sight",
+    "mod_scope_mrs": "Walther MRS reflex sight",
+    "mod_scope_spec": "Zero Sievert Spec Scope",
+    "saiga12": "Saiga-12",
+    "aa12": "AA-12",
+    "protecta_1": "Armsel Striker",
+    "mp_133": "MP-133",
+    "mp153": "MP-153",
+    "spas_12_1": "SPAS-12",
+    "toz34": "TOZ-34",
+    "ppsh_41_rot": "Rotking PPSh-41",
+    "mp9_45": "B&T MP45",
+    "mp9_9x19": "B&T MP9",
+    "p90": "FN P90",
+    "mp5": "MP5",
+    "ump_1": "UMP",
+    "vector": "KRISS Vector",
+    "vector_9x19": "KRISS Vector Para",
+    "pp19_bizon": "PP-19 Bizon",
+    "pp19_bizon_9x19": "PP-19 Bizon-2",
+    "pp91": "PP-91 Kedr",
+    "ppsh_41_1": "PPSh-41",
+    "skorpion": "Skorpion",
+    "barret_m82": "M82A1",
+    "dvl": "DVL-10",
+    "r700_1": "M700",
+    "r700_modern": "M24E1",
+    "mosin": "Mosin-Nagant",
+    "sv98_1": "SV-98",
+    "mod_ak12_stock_standard": "AK-12 standard stock",
+    "mod_ak74_stock_3": "AK skeletonized stock",
+    "mod_ak74_stock_4": "AKM/AK-74 Magpul Zhukov-S stock",
+    "mod_ak74_stock_s_3": "AK polymer stock",
+    "mod_ak74_stock_s_1": "AK polymer stock (Plum)",
+    "mod_ak74_stock_s_2": "AK wooden stock",
+    "mod_ak74_stock_uas": "AK FAB Defense UAS stock",
+    "mod_aps_stock": "APB detachable wire stock",
+    "mod_adar_stock_wooden": "AR-15 ADAR 2-15 wooden stock",
+    "mod_ar15_stock_wm": "AR-15 Gauntlet Arms War Hammer stock",
+    "mod_ar15_stock_1": "AR-15 High Standard M4SS Stock",
+    "mod_ar15_stock_ctr_black": "AR-15 Magpul CTR Carbine stock",
+    "mod_ar15_stock_3": "AR-15 Magpul CTR Carbine stock (FDE)",
+    "mod_ar15_stock_green": "AR-15 Magpul CTR Carbine stock (Green)",
+    "mod_ar15_stock_2": "AR-15 Magpul PRS GEN3 stock",
+    "mod_ar15_stock_tactical_grey": "AR-15 KRISS Defiance DS150 stock",
+    "mod_ar15_stock_tactical_desert": "AR-15 KRISS Defiance DS150 stock (FDE)",
+    "mod_scar_stock_1": "FN SCAR retractable polymer stock",
+    "mod_scar_stock_2": "FN SCAR Vltor VSS-11 stock",
+    "mod_g36_stock_1": "HK G36 polymer stock",
+    "mod_g36_stock_2": "HK G36 KV adjustable stock",
+    "mod_g36_stock_2_desert": "HK G36 KV adjustable stock (FDE)",
+    "mod_mp5_stock_1": "HK MP5 A2 stock",
+    "mod_mp5_stock_2": "HK MP5 A3 old model stock",
+    "mod_mosin_stock_1": "Mosin standard stock",
+    "mod_mosin_stock_2": "Mosin Rifle ATI Monte Carlo stock",
+    "mod_mp153_stock_1": "MP-153 plastic stock",
+    "mod_mp153_stock_2": "MP-133/153 Taktika Tula 12003 stock adapter with pistol grip and AR system stock",
+    "mod_rpk_stock": "RPK-16 standard stock",
+    "mod_svd_stock_1": "SVD wooden stock",
+    "mod_svd_stock_3": "SVDS polymer stock",
+    "mod_svd_stock_4": "SVDS Lynx Arms adapter kit with AK series pistol grip and AR system stock",
+    "mod_spas_stock": "SPAS-12 metal stock",
+    "mod_aug_stock_desert": "Steyr Aug stock(FDE)",
+    "mod_aug_stock_black": "Steyr Aug stock(Black)",
+    "mod_aug_stock_green": "Steyr Aug stock(Green)",
+    "mod_adar_stock_modern": "Zero Sievert AR-15 ADAR 2-15 modern stock",
+    "mod_ak74_stock_2": "Zero Sievert AK lightweight stock",
+    "mod_svd_stock_2": "Zero Sievert SVD polymer stock",
+    "HK_G11": "HK G11 K2",
+    "HK_G11_special": "HK G11 K2 12.7mm Special",
+    "G11K2_40mag": "G11 K2 40-Round Magazine",
+    "G11K2_50mag": "G11 K2 50-Round Magazine",
+    "G11K2_20mag_127x55": "G11 K2 20-Round 12.7mm Magazine",
+    "G11K2_40mag_127x55": "G11 K2 40-Round 12.7mm Magazine",
+    "G11K2_handguard_orig": "G11 K2 Stock Handguard",
+    "G11K2_handguard_modern": "G11 K2 Custom Handguard",
+    "G11K2_handguard_orig_tan": "G11 K2 Stock Handguard Tan",
+    "G11K2_handguard_modern_tan": "G11 K2 Custom Handguard Tan",
+    "G11K2_stockbase": "G11 K2 Classic Stock",
+    "G11K2_stock2": "G11 K2 Custom Stock",
+    "G11K2_stockbase_tan": "G11 K2 Classic Stock Tan",
+    "G11K2_stock2_tan": "G11 K2 Custom Stock Tan",
+    "G11K2_barrel": "G11 K2 Original Barrel 21-in",
+    "G11K2_barrel_long": "G11 K2 Barrel 30-in"
+  }
+}

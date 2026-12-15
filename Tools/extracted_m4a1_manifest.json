@@ -1,0 +1,156 @@
+﻿{
+    "mod_ar15_iron_sight":  {
+                                "path":  "sprites/mods_ingame_extracted/mod_ar15_iron_sight_game.png",
+                                "w":  2,
+                                "h":  2,
+                                "xorig":  0,
+                                "yorig":  1
+                            },
+    "mod_ar15_grip_1":  {
+                            "path":  "sprites/mods_ingame_extracted/mod_ar15_grip_1_game.png",
+                            "w":  5,
+                            "h":  6,
+                            "xorig":  4,
+                            "yorig":  0
+                        },
+    "mod_ar15_grip_2":  {
+                            "path":  "sprites/mods_ingame_extracted/mod_ar15_grip_2_game.png",
+                            "w":  5,
+                            "h":  6,
+                            "xorig":  4,
+                            "yorig":  0
+                        },
+    "mod_ar15_grip_green":  {
+                                "path":  "sprites/mods_ingame_extracted/mod_ar15_grip_green_game.png",
+                                "w":  5,
+                                "h":  6,
+                                "xorig":  4,
+                                "yorig":  0
+                            },
+    "mod_ar15_magazine_30":  {
+                                 "path":  "sprites/mods_ingame_extracted/mod_ar15_magazine_30_game.png",
+                                 "w":  5,
+                                 "h":  7,
+                                 "xorig":  0,
+                                 "yorig":  0
+                             },
+    "mod_ar15_magazine_30_2":  {
+                                   "path":  "sprites/mods_ingame_extracted/mod_ar15_magazine_30_2_game.png",
+                                   "w":  5,
+                                   "h":  7,
+                                   "xorig":  0,
+                                   "yorig":  0
+                               },
+    "mod_ar15_magazine_pmag_green":  {
+                                         "path":  "sprites/mods_ingame_extracted/mod_ar15_magazine_pmag_green_game.png",
+                                         "w":  5,
+                                         "h":  7,
+                                         "xorig":  0,
+                                         "yorig":  0
+                                     },
+    "mod_ar15_magazine_60":  {
+                                 "path":  "sprites/mods_ingame_extracted/mod_ar15_magazine_60_game.png",
+                                 "w":  4,
+                                 "h":  7,
+                                 "xorig":  0,
+                                 "yorig":  0
+                             },
+    "mod_ar15_magazine_pmag":  {
+                                   "path":  "sprites/mods_ingame_extracted/mod_ar15_magazine_pmag_game.png",
+                                   "w":  5,
+                                   "h":  7,
+                                   "xorig":  0,
+                                   "yorig":  0
+                               },
+    "mod_ar15_silencer_1":  {
+                                "path":  "sprites/mods_ingame_extracted/mod_ar15_silencer_1_game.png",
+                                "w":  12,
+                                "h":  4,
+                                "xorig":  -1,
+                                "yorig":  1
+                            },
+    "mod_ar15_silencer_2":  {
+                                "path":  "sprites/mods_ingame_extracted/mod_ar15_silencer_2_game.png",
+                                "w":  13,
+                                "h":  3,
+                                "xorig":  -1,
+                                "yorig":  1
+                            },
+    "mod_foregrip_2":  {
+                           "path":  "sprites/mods_ingame_extracted/mod_foregrip_2_game.png",
+                           "w":  3,
+                           "h":  5,
+                           "xorig":  1,
+                           "yorig":  0
+                       },
+    "mod_foregrip_3":  {
+                           "path":  "sprites/mods_ingame_extracted/mod_foregrip_3_game.png",
+                           "w":  3,
+                           "h":  5,
+                           "xorig":  1,
+                           "yorig":  0
+                       },
+    "mod_foregrip_4":  {
+                           "path":  "sprites/mods_ingame_extracted/mod_foregrip_4_game.png",
+                           "w":  4,
+                           "h":  5,
+                           "xorig":  1,
+                           "yorig":  0
+                       },
+    "mod_foregrip_6":  {
+                           "path":  "sprites/mods_ingame_extracted/mod_foregrip_6_game.png",
+                           "w":  6,
+                           "h":  6,
+                           "xorig":  2,
+                           "yorig":  0
+                       },
+    "mod_foregrip_7_desert":  {
+                                  "path":  "sprites/mods_ingame_extracted/mod_foregrip_7_desert_game.png",
+                                  "w":  5,
+                                  "h":  2,
+                                  "xorig":  3,
+                                  "yorig":  -1
+                              },
+    "mod_foregrip_7":  {
+                           "path":  "sprites/mods_ingame_extracted/mod_foregrip_7_game.png",
+                           "w":  7,
+                           "h":  3,
+                           "xorig":  3,
+                           "yorig":  0
+                       },
+    "mod_foregrip_7_green":  {
+                                 "path":  "sprites/mods_ingame_extracted/mod_foregrip_7_green_game.png",
+                                 "w":  7,
+                                 "h":  3,
+                                 "xorig":  3,
+                                 "yorig":  0
+                             },
+    "mod_laser_verde":  {
+                            "path":  "sprites/mods_ingame_extracted/mod_laser_verde_game.png",
+                            "w":  5,
+                            "h":  2,
+                            "xorig":  3,
+                            "yorig":  2
+                        },
+    "mod_laser_rosso":  {
+                            "path":  "sprites/mods_ingame_extracted/mod_laser_rosso_game.png",
+                            "w":  5,
+                            "h":  2,
+                            "xorig":  3,
+                            "yorig":  2
+                        },
+    "mod_torch_1":  {
+                        "path":  "sprites/mods_ingame_extracted/mod_torch_1_game.png",
+                        "w":  6,
+                        "h":  2,
+                        "xorig":  3,
+                        "yorig":  2
+                    },
+    "mod_torch_2":  {
+                        "path":  "sprites/mods_ingame_extracted/mod_torch_2_game.png",
+                        "w":  6,
+                        "h":  2,
+                        "xorig":  3,
+                        "yorig":  2
+                    }
+}

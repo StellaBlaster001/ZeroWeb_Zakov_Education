@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "preview": "vite preview",
     "test": "vitest run",
-    "compile:gamedata": "node Tools/compile_gamedata.mjs"
+    "compile:gamedata": "node Tools/compile_gamedata.mjs",
+    "sync:mods": "node Tools/sync_workshop_mods.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

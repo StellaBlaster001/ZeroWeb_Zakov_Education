@@ -140,3 +140,43 @@ CodeFirst_Rule.txt와 LOG.md, zero_web_zakov.md를 먼저 확인하고, 지난 �
 ### Q3. 다른 PC로 옮기면 저장해둔 무기나 루블이 사라지나요?
 - 인게임 프로필 데이터는 브라우저 내부 `localStorage`에 저장됩니다. PC를 변경하면 브라우저 저장소가 새로워지므로 초기 프로필로 시작됩니다.
 - 그러나 상단 네비게이션의 **`[+1,000,000₽ 치트]`** 버튼을 누르면 언제든지 수천만 루블을 채우고 무기 상점과 바텐더에게 모든 총기와 모딩 파츠를 즉시 재구매할 수 있으므로 테스트에 전혀 지장이 없습니다.
+
+---
+
+## 8. Google Drive 백업 & 학교 PC GitHub Desktop 업로드 가이드 (v1.2.0 반영)
+
+현재 작업 폴더(`ZeroWeb_Zakov`)는 휴대용 압축/이동용으로 구성되어 **로컬 `.git` 폴더가 포함되어 있지 않습니다.** 집 PC에서 Google Drive로 옮긴 뒤 학교 PC의 GitHub Desktop으로 기존 저장소(`StellaBlaster001/ZeroWeb_Zakov_Education`)에 올릴 때는 아래 순서를 따르면 커밋 이력 충돌이나 누락 없이 안전하게 업로드할 수 있습니다.
+
+### 8-1. 집 PC → Google Drive 백업 순서
+1. 루트의 **`프로젝트_압축하기.bat`** (`Tools/pack_project.ps1`)을 실행합니다.
+   - `node_modules/`, `dist/`, `qa_out/`, `.git/`, `.vscode/`, `.gemini/`, `*.zip`은 자동으로 제외됩니다.
+   - `Tools/node/`(휴대용 Node.js)와 `기말과제(인간 파일 보관용)/` 폴더, `docs/PATCH_NOTES_v1.2.0.md`, 새로 추출된 스프라이트(`public/sprites/mods_ingame_extracted/`, `public/sprites/mods_g11/` 등)는 압축 파일에 모두 포함됩니다.
+2. 상위 폴더에 생성된 `ZeroWeb_Zakov_Workspace_YYYYMMDD_HHmm.zip` 파일을 Google Drive에 업로드합니다.
+   - 필요 시 `기말과제(인간 파일 보관용)/` 폴더도 Google Drive에 함께 백업 보관하세요(`.gitignore`에 등록해 두었으므로 GitHub 푸시에서는 자동 제외됩니다).
+
+### 8-2. 학교 PC → GitHub Desktop 안전한 업로드 절차
+> **주의**: 압축을 푼 폴더를 GitHub Desktop에서 바로 `Create a new repository`로 올리면 기존 `ZeroWeb_Zakov_Education` 커밋 이력(`main`)과 연결되지 않아 푸시가 거절되거나 덮어쓰기 위험이 생깁니다. **반드시 기존 저장소의 `.git` 폴더를 유지한 채 파일만 교체하세요.**
+
+1. 학교 PC의 **GitHub Desktop**에서 `StellaBlaster001/ZeroWeb_Zakov_Education` 저장소를 열거나(`Fetch origin` / `Pull origin`으로 `main` 최신화), 없다면 새로 **Clone**합니다.
+2. Clone된 로컬 저장소 폴더에서 **`.git` 폴더만 남기고** 나머지 기존 파일/폴더를 모두 삭제합니다.
+   - 이유: `v1.2.0` 작업 중 구형 `public/sprites/mods_ar15_game/` 폴더가 제거되고 `mods_ingame_extracted/`로 대체되었으므로, 기존 폴더를 한 번 비우고 덮어야 삭제 이력까지 정확히 반영됩니다.
+3. Google Drive에서 내려받은 `ZeroWeb_Zakov_Workspace_*.zip`의 압축을 풀고, 안의 파일들을 Clone 폴더(2번 위치)로 복사합니다.
+4. GitHub Desktop으로 돌아가 왼쪽 **Changes** 목록을 확인합니다.
+   - ✅ 포함되어야 할 핵심 항목: `docs/PATCH_NOTES_v1.2.0.md`, `src/`, `public/sprites/mods_ingame_extracted/` (22장), `public/sprites/mods_g11/` (33장), `public/sprites/mods_overhaul/`, `Tools/`, `tests/`, `LOG.md`, `.gitignore` 등
+   - ❌ 절대 올라가면 안 되는 항목: `node_modules/`, `Tools/node/`, `dist/`, `*.zip`, `기말과제(인간 파일 보관용)/` (`.gitignore`가 자동 차단하지만 올라가기 전 1회 육안 확인 권장)
+5. 커밋 메시지 작성 후 **Commit to main** → **Push origin**을 클릭합니다.
+   - 권장 커밋 메시지 예시: `v1.2.0: Workshop 4-mod integration, responsive UI, workbench alignment & patch notes`
+
+### 8-3. 이번 업로드 관련 핵심 조언 · 피드백
+1. **GitHub Actions 자동 배포(`deploy.yml`) 연동 유의**:
+   - `main` 브랜치에 푸시하면 `.github/workflows/deploy.yml`이 자동으로 `npm ci` → `npm run typecheck` → `npm test` → `npm run build`를 수행한 뒤 GitHub Pages에 배포합니다.
+   - 집 PC에서 3단 검증(`sync_txt.ps1`, `verify_compile.ps1`, `check_integrity.ps1`)을 모두 통과한 상태 그대로 복사해야 CI 빌드가 한 번에 통과합니다.
+2. **`.github/workflows/deploy.yml` vs `vite.config.ts`**:
+   - 현재 `vite.config.ts`에 `base: './'`가 설정되어 있어 GitHub Pages 하위 경로에서도 정적 에셋 경로가 호환됩니다.
+   - 참고: `package-lock.json`이 최신 의존성과 일치하므로 학교 PC에서 굳이 `npm install`로 `package-lock.json`을 다시 덮어쓰지 않는 편이 CI(`npm ci`) 안정성에 좋습니다.
+3. **Steam 경로 의존 스크립트 주의**:
+   - `Tools/sync_workshop_mods.mjs`와 `Tools/extract_portofolio_sprites.ps1`은 집 PC의 Steam 창작마당/스크린샷 경로(`C:\Program Files (x86)\Steam\...`)를 참조합니다.
+   - 이미 추출된 JSON(`src/Data/generated/`)과 PNG(`public/sprites/`)가 함께 커밋되므로 **GitHub Actions(Linux) 및 학교 PC 실행에는 Steam 설치가 전혀 필요하지 않습니다.**
+4. **다음 작업(총기 1정씩 인게임 스크린샷 대조) 권장 팁**:
+   - 앞으로 총기 1정씩 모딩 보정을 진행할 때는 **작업 전/후 커밋 단위도 총기 1정 단위로 작게 쪼개어** GitHub Desktop에 기록해 두면, 문제가 생겼을 때 특정 총기 수정만 되돌리기 훨씬 수월합니다.
+

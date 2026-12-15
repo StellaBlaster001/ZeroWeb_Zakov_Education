@@ -98,8 +98,8 @@ class AudioEngineClass {
     // Punchy low-end sub oscillator
     const osc = this.ctx.createOscillator();
     const oscGain = this.ctx.createGain();
-    osc.type = caliber === '12ga' || caliber === '762x54' ? 'sawtooth' : 'triangle';
-    const baseFreq = caliber === '12ga' ? 85 : caliber === '762x39' || caliber === '762x54' ? 110 : 140;
+    osc.type = caliber === '12ga' || caliber === '762x54' || caliber === '127x55' ? 'sawtooth' : 'triangle';
+    const baseFreq = caliber === '12ga' ? 85 : caliber === '762x39' || caliber === '762x54' || caliber === '127x55' ? 110 : 140;
     osc.frequency.setValueAtTime(baseFreq, now);
     osc.frequency.exponentialRampToValueAtTime(30, now + (isSuppressed ? 0.06 : 0.16));
 

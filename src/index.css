@@ -8,6 +8,10 @@
   --zk-accent: #c8b45a;
   --zk-red: #c0473a;
   --zk-green: #6fa35a;
+  --zk-sat: env(safe-area-inset-top, 0px);
+  --zk-sab: env(safe-area-inset-bottom, 0px);
+  --zk-sal: env(safe-area-inset-left, 0px);
+  --zk-sar: env(safe-area-inset-right, 0px);
 }
 
 html,
@@ -16,11 +20,13 @@ body,
   margin: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: var(--zk-bg);
   font-family: 'Segoe UI', 'Malgun Gothic', system-ui, sans-serif;
   color: #e4e2d6;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .zk-panel {
@@ -36,6 +42,7 @@ body,
   color: #e4e2d6;
   cursor: pointer;
   transition: background 0.12s;
+  touch-action: manipulation;
 }
 .zk-btn:hover:not(:disabled) {
   background: #3d4a33;

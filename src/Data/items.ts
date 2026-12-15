@@ -13,9 +13,9 @@ type W = Omit<ItemDef, 'category' | 'maxStack' | 'glyph' | 'color'> & { glyph?: 
 const weapon = (d: W) => add({ category: 'weapon', maxStack: 1, color: '#8a8f7a', glyph: d.glyph ?? d.name.slice(0, 4), ...d });
 
 weapon({ id: 'pm', name: 'PM 권총', w: 2, h: 1, price: 6000, tier: 1, glyph: 'PM', desc: '9x18 마카로프. 값싸고 믿을 만한 보조무기.',
-  weapon: { caliber: '9x18', platform: 'pistol', modes: ['semi'], rpm: 380, damageMul: 1, spread: 7, adsSpread: 2.4, recoil: 1.6, ergonomics: 82, magSize: 8, reloadTime: 1.6, range: 22, noise: 30, slots: PISTOL_SLOTS, wear: 0.05 } });
+  weapon: { caliber: '9x18', platform: 'pistol', modes: ['semi'], rpm: 600, damageMul: 1, spread: 7, adsSpread: 2.4, recoil: 1.6, ergonomics: 82, magSize: 8, reloadTime: 1.6, range: 22, noise: 30, slots: PISTOL_SLOTS, wear: 0.05 } });
 weapon({ id: 'glock', name: 'Glock-17', w: 2, h: 1, price: 16000, tier: 2, glyph: 'G17', desc: '9x19 서방제 권총. 대용량 탄창.',
-  weapon: { caliber: '9x19', platform: 'pistol', modes: ['semi'], rpm: 450, damageMul: 1, spread: 6.5, adsSpread: 2.0, recoil: 1.3, ergonomics: 86, magSize: 17, reloadTime: 1.5, range: 24, noise: 31, slots: PISTOL_SLOTS, wear: 0.04 } });
+  weapon: { caliber: '9x19', platform: 'pistol', modes: ['semi'], rpm: 600, damageMul: 1, spread: 6.5, adsSpread: 2.0, recoil: 1.3, ergonomics: 86, magSize: 17, reloadTime: 1.5, range: 24, noise: 31, slots: PISTOL_SLOTS, wear: 0.04 } });
 weapon({ id: 'mp5', name: 'MP5', w: 3, h: 2, price: 30000, tier: 2, glyph: 'MP5', desc: '9x19 기관단총. 낮은 반동과 높은 연사력.',
   weapon: { caliber: '9x19', platform: 'smg', modes: ['semi', 'auto'], rpm: 800, damageMul: 1, spread: 8, adsSpread: 2.6, recoil: 1.0, ergonomics: 76, magSize: 30, reloadTime: 2.2, range: 28, noise: 32, slots: ALL_SLOTS, wear: 0.03 } });
 weapon({ id: 'aks74u', name: 'AKS-74U', w: 3, h: 2, price: 34000, tier: 2, glyph: '74U', desc: '5.45x39 단축형 카빈. 근거리 교전용.',
@@ -25,18 +25,22 @@ weapon({ id: 'ak74', name: 'AK-74M', w: 4, h: 2, price: 52000, tier: 2, glyph: '
 weapon({ id: 'akm', name: 'AKM', w: 4, h: 2, price: 56000, tier: 2, glyph: 'AKM', desc: '7.62x39 돌격소총. 강력하지만 반동이 크다.',
   weapon: { caliber: '762x39', platform: 'ak', modes: ['semi', 'auto'], rpm: 600, damageMul: 1, spread: 7.5, adsSpread: 2.0, recoil: 2.2, ergonomics: 46, magSize: 30, reloadTime: 2.6, range: 42, noise: 42, slots: ALL_SLOTS, wear: 0.035 } });
 weapon({ id: 'm4', name: 'M4A1', w: 4, h: 2, price: 92000, tier: 3, glyph: 'M4', desc: '5.56x45 서방 규격 카빈. 크림슨 제식.',
-  weapon: { caliber: '556x45', platform: 'ar', modes: ['semi', 'burst', 'auto'], rpm: 800, damageMul: 1, spread: 6.5, adsSpread: 1.4, recoil: 1.2, ergonomics: 62, magSize: 30, reloadTime: 2.3, range: 44, noise: 40, slots: ALL_SLOTS, wear: 0.03 } });
+  weapon: { caliber: '556x45', platform: 'ar', modes: ['semi', 'burst', 'auto'], rpm: 835, damageMul: 1, spread: 6.5, adsSpread: 1.4, recoil: 1.2, ergonomics: 62, magSize: 30, reloadTime: 2.3, range: 44, noise: 40, slots: ALL_SLOTS, wear: 0.03 } });
 weapon({ id: 'mosin', name: '모신-나강', w: 5, h: 1, price: 22000, tier: 1, glyph: 'MOS', desc: '7.62x54R 볼트액션. 한 발의 무게.',
-  weapon: { caliber: '762x54', platform: 'rifle', modes: ['semi'], rpm: 50, damageMul: 1.1, spread: 6, adsSpread: 0.5, recoil: 5, ergonomics: 40, magSize: 5, reloadTime: 3.2, range: 60, noise: 50, slots: ['scope', 'muzzle', 'stock'], wear: 0.06 } });
+  weapon: { caliber: '762x54', platform: 'rifle', modes: ['semi'], rpm: 75, damageMul: 1.1, spread: 6, adsSpread: 0.5, recoil: 5, ergonomics: 40, magSize: 5, reloadTime: 3.2, range: 60, noise: 50, slots: ['scope', 'muzzle', 'stock'], wear: 0.06 } });
 weapon({ id: 'svd', name: 'SVD', w: 5, h: 2, price: 115000, tier: 3, glyph: 'SVD', desc: '7.62x54R 지정사수 소총. 반자동.',
-  weapon: { caliber: '762x54', platform: 'rifle', modes: ['semi'], rpm: 200, damageMul: 1, spread: 6, adsSpread: 0.6, recoil: 4, ergonomics: 36, magSize: 10, reloadTime: 2.8, range: 62, noise: 50, slots: ALL_SLOTS, wear: 0.05 } });
+  weapon: { caliber: '762x54', platform: 'rifle', modes: ['semi'], rpm: 600, damageMul: 1, spread: 6, adsSpread: 0.6, recoil: 4, ergonomics: 36, magSize: 10, reloadTime: 2.8, range: 62, noise: 50, slots: ALL_SLOTS, wear: 0.05 } });
 weapon({ id: 'toz', name: 'TOZ-34', w: 4, h: 1, price: 9000, tier: 1, glyph: 'TOZ', desc: '12게이지 2연발 산탄총.',
-  weapon: { caliber: '12ga', platform: 'shotgun', modes: ['semi'], rpm: 240, damageMul: 1, spread: 11, adsSpread: 7, recoil: 4, ergonomics: 55, magSize: 2, reloadTime: 2.0, range: 16, noise: 45, slots: ['muzzle', 'stock', 'tactical'], wear: 0.06, pellets: 8 } });
-weapon({ id: 'saiga', name: 'Saiga-12', w: 4, h: 2, price: 40000, tier: 2, glyph: 'S12', desc: '12게이지 반자동 산탄총.',
-  weapon: { caliber: '12ga', platform: 'shotgun', modes: ['semi'], rpm: 300, damageMul: 1, spread: 10, adsSpread: 6, recoil: 3.2, ergonomics: 50, magSize: 8, reloadTime: 2.6, range: 17, noise: 45, slots: ['scope', 'magazine', 'stock', 'muzzle', 'tactical'], wear: 0.05, pellets: 8 } });
+  weapon: { caliber: '12ga', platform: 'shotgun', modes: ['semi'], rpm: 300, damageMul: 1, spread: 11, adsSpread: 7, recoil: 4, ergonomics: 55, magSize: 2, reloadTime: 2.0, range: 16, noise: 45, slots: ['muzzle', 'stock', 'tactical'], wear: 0.06, pellets: 8 } });
+weapon({ id: 'saiga', name: 'Saiga-12', w: 4, h: 2, price: 40000, tier: 2, glyph: 'S12', desc: '12게이지 자동/반자동 산탄총.',
+  weapon: { caliber: '12ga', platform: 'shotgun', modes: ['semi', 'auto'], rpm: 200, damageMul: 1, spread: 10, adsSpread: 6, recoil: 3.2, ergonomics: 50, magSize: 8, reloadTime: 2.6, range: 17, noise: 45, slots: ['scope', 'magazine', 'stock', 'muzzle', 'tactical'], wear: 0.05, pellets: 8 } });
+weapon({ id: 'HK_G11', name: 'HK G11 K2', w: 4, h: 2, price: 85000, tier: 3, glyph: 'G11', desc: '5.7x28mm 모듈러 돌격소총 (단발/연사).',
+  weapon: { caliber: '57x28', platform: 'ar', modes: ['semi', 'auto'], rpm: 460, damageMul: 1, spread: 5.8, adsSpread: 1.2, recoil: 1.1, ergonomics: 58, magSize: 40, reloadTime: 2.5, range: 46, noise: 38, slots: ['barrel', 'scope', 'magazine', 'stock', 'handguard', 'tactical'], wear: 0.03 } });
+weapon({ id: 'HK_G11_special', name: 'HK G11 K2 12.7mm Special', w: 4, h: 2, price: 125000, tier: 3, glyph: 'G11S', desc: '12.7x55mm 대구경 개조형 HK G11 K2 (단발/연사).',
+  weapon: { caliber: '127x55', platform: 'ar', modes: ['semi', 'auto'], rpm: 600, damageMul: 1.15, spread: 6.2, adsSpread: 1.4, recoil: 1.8, ergonomics: 50, magSize: 20, reloadTime: 2.75, range: 52, noise: 48, slots: ['barrel', 'scope', 'magazine', 'stock', 'handguard', 'tactical'], wear: 0.04 } });
 
 // ---------------------------------------------------------------- Ammo
-const CAL_NAME: Record<Caliber, string> = { '9x18': '9x18mm', '9x19': '9x19mm', '545x39': '5.45x39', '556x45': '5.56x45', '762x39': '7.62x39', '762x54': '7.62x54R', '12ga': '12게이지' };
+const CAL_NAME: Record<Caliber, string> = { '9x18': '9x18mm', '9x19': '9x19mm', '545x39': '5.45x39', '556x45': '5.56x45', '762x39': '7.62x39', '762x54': '7.62x54R', '12ga': '12게이지', '57x28': '5.7x28mm', '127x55': '12.7x55mm' };
 const GRADE_NAME: Record<AmmoGrade, string> = { FMJ: '일반탄', PS: 'PS탄', AP: 'AP탄' };
 const GRADE_COLOR: Record<AmmoGrade, string> = { FMJ: '#b08a4a', PS: '#7a9a5a', AP: '#b04a3a' };
 const ammo = (caliber: Caliber, grade: AmmoGrade, damage: number, pen: number, price: number, tier: number, bleed = 0.25) =>
@@ -49,6 +53,8 @@ ammo('556x45', 'FMJ', 36, 22, 80, 2); ammo('556x45', 'PS', 34, 34, 150, 2); ammo
 ammo('762x39', 'FMJ', 40, 24, 70, 1); ammo('762x39', 'PS', 38, 35, 130, 2); ammo('762x39', 'AP', 36, 49, 300, 3);
 ammo('762x54', 'FMJ', 72, 34, 160, 1, 0.4); ammo('762x54', 'PS', 68, 47, 280, 2, 0.4); ammo('762x54', 'AP', 64, 61, 520, 3, 0.45);
 ammo('12ga', 'FMJ', 11, 5, 60, 1, 0.15); ammo('12ga', 'PS', 13, 11, 110, 2, 0.2); ammo('12ga', 'AP', 9, 31, 260, 3, 0.15);
+ammo('57x28', 'FMJ', 28, 16, 45, 1); ammo('57x28', 'PS', 26, 25, 85, 2); ammo('57x28', 'AP', 24, 33, 160, 3);
+ammo('127x55', 'FMJ', 56, 35, 150, 2, 0.35); ammo('127x55', 'PS', 52, 45, 240, 2, 0.4); ammo('127x55', 'AP', 48, 71, 450, 3, 0.45);
 
 // ---------------------------------------------------------------- Weapon parts
 const part = (id: string, name: string, slot: ModSlot, platforms: Platform[], mods: PartMods, price: number, tier: number, desc: string) =>
